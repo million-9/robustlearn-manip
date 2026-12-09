@@ -18,6 +18,10 @@ from robustlearn.bc_policy import (
     BCPolicyConfig,
     resolve_bc_device,
 )
+from robustlearn.bc_representation import (
+    BCRepresentationConfig,
+    representation_from_metadata,
+)
 
 
 def bc_gradient_step(
@@ -333,6 +337,7 @@ def build_bc_training_checkpoint(
     epoch: int,
     best_epoch: int,
     best_validation_loss: float,
+    representation: BCRepresentationConfig | None = None,
 ) -> dict[str, object]:
     """Build a reproducible BC training checkpoint payload."""
 
@@ -359,8 +364,14 @@ def build_bc_training_checkpoint(
     if len(history.validation_losses) != epoch:
         raise ValueError("Training and validation histories must align")
 
-    return {
-        "format_version": 1,
+    if representation is not None and (
+        model.config.observation_dim != representation.observation_dim
+        or model.config.action_dim != 7
+    ):
+        raise ValueError("Model and representation dimensions disagree")
+
+    checkpoint: dict[str, object] = {
+        "format_version": 1 if representation is None else 2,
         "model_config": asdict(model.config),
         "training_config": asdict(training_config),
         "model_state_dict": {
@@ -382,6 +393,11 @@ def build_bc_training_checkpoint(
             "validation_losses": list(history.validation_losses),
         },
     }
+
+    if representation is not None:
+        checkpoint["representation"] = asdict(representation)
+
+    return checkpoint
 
 
 
@@ -417,6 +433,8 @@ def save_bc_training_checkpoint(
 
 def load_bc_training_checkpoint(
     path: str | Path,
+    *,
+    allow_represented: bool = False,
 ) -> dict[str, object]:
     """Load and structurally validate a BC training checkpoint."""
 
@@ -449,10 +467,16 @@ def load_bc_training_checkpoint(
             f"BC training checkpoint missing keys: {sorted(missing)}"
         )
 
-    if type(checkpoint["format_version"]) is not int or (
-        checkpoint["format_version"] != 1
-    ):
+    version = checkpoint["format_version"]
+    supported_versions = (1, 2) if allow_represented else (1,)
+
+    if type(version) is not int or version not in supported_versions:
         raise ValueError("Unsupported BC training checkpoint version")
+
+    if version == 2:
+        representation_from_metadata(checkpoint.get("representation"))
+    elif "representation" in checkpoint:
+        raise ValueError("Unexpected representation in legacy checkpoint")
 
     for key in (
         "model_config",
@@ -501,6 +525,7 @@ def restore_bc_training_checkpoint(
     *,
     device: str | torch.device = "cpu",
     expected_dataset_sha256: str | None = None,
+    allow_represented: bool = False,
 ) -> tuple[
     BCPolicy,
     BCNormalization,
@@ -511,7 +536,10 @@ def restore_bc_training_checkpoint(
     """Restore a trained BC policy and its reproducibility metadata."""
 
     resolved_device = resolve_bc_device(device)
-    checkpoint = load_bc_training_checkpoint(path)
+    checkpoint = load_bc_training_checkpoint(
+        path,
+        allow_represented=allow_represented,
+    )
 
     if (
         expected_dataset_sha256 is not None
@@ -530,6 +558,17 @@ def restore_bc_training_checkpoint(
 
     model_config = BCPolicyConfig(**model_config_data)
     training_config = BCTrainingConfig(**training_config_data)
+
+    if checkpoint["format_version"] == 2:
+        representation = representation_from_metadata(
+            checkpoint["representation"]
+        )
+
+        if (
+            model_config.observation_dim != representation.observation_dim
+            or model_config.action_dim != 7
+        ):
+            raise ValueError("Checkpoint representation dimensions disagree")
 
     normalization_data = cast(
         "dict[str, object]",
@@ -677,8 +716,15 @@ def run_bc_training(
     *,
     dataset_sha256: str,
     output_dir: str | Path,
+    representation: BCRepresentationConfig | None = None,
 ) -> BCTrainingResult:
     """Train BC using validation-only checkpoint selection."""
+
+    if representation is not None and (
+        model.config.observation_dim != representation.observation_dim
+        or model.config.action_dim != 7
+    ):
+        raise ValueError("Model and representation dimensions disagree")
 
     device = resolve_bc_device(config.device)
     output = Path(output_dir)
@@ -741,6 +787,7 @@ def run_bc_training(
                 epoch=epoch,
                 best_epoch=stopping.best_epoch,
                 best_validation_loss=stopping.best_loss,
+                representation=representation,
             )
             save_bc_training_checkpoint(best_checkpoint, best_path)
 
@@ -759,6 +806,7 @@ def run_bc_training(
         epoch=history.epochs_completed,
         best_epoch=stopping.best_epoch,
         best_validation_loss=stopping.best_loss,
+        representation=representation,
     )
     save_bc_training_checkpoint(final_checkpoint, final_path)
 
@@ -766,6 +814,7 @@ def run_bc_training(
         best_path,
         device=device,
         expected_dataset_sha256=dataset_sha256,
+        allow_represented=representation is not None,
     )
 
     return BCTrainingResult(
