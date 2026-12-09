@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "issue": 124,
+  "recovery_method": "deterministic_retraining",
+  "recovery_date": "2026-12-09",
+  "original_checkpoint_lost_from_temporary_storage": true,
+  "original_checkpoint_binary_reproduced": true,
+  "training_configuration": {
+    "experiment": "week13_issue124_reconstructed_baseline",
+    "original_checkpoint_available": false,
+    "original_checkpoint_sha256": "d3497a3438e183130a66646856fc59c3bc406b4663add17b450791558f2c21b9",
+    "dataset_sha256": "eb28d409db76e18c6a8e6f6f0ccb49429f0271d4bf8a6f16881637ae0dd5db3f",
+    "source_commit": "3c0980e",
+    "seed": 42,
+    "device": "cpu",
+    "max_epochs": 50,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "max_grad_norm": 1.0,
+    "loss": "huber",
+    "patience": 10,
+    "min_delta": 0.0001,
+    "purpose": "Reconstruct documented baseline without tuning"
+  },
+  "mlflow_run_id": "318e2a931ec949bb81091c22a596cfa8",
+  "offline_validation_metrics": {
+    "samples": 593,
+    "best_validation_loss": 0.005698061170461659,
+    "mae_rad": 0.000799631068075261,
+    "rmse_rad": 0.0017378288688487825
+  },
+  "comparison": {
+    "checkpoint_sha256": {
+      "historical": "d3497a3438e183130a66646856fc59c3bc406b4663add17b450791558f2c21b9",
+      "reconstructed": "d3497a3438e183130a66646856fc59c3bc406b4663add17b450791558f2c21b9",
+      "exact_match": true
+    },
+    "dataset_sha256": {
+      "historical": "eb28d409db76e18c6a8e6f6f0ccb49429f0271d4bf8a6f16881637ae0dd5db3f",
+      "reconstructed": "eb28d409db76e18c6a8e6f6f0ccb49429f0271d4bf8a6f16881637ae0dd5db3f",
+      "exact_match": true
+    },
+    "seed": {
+      "historical": 2026,
+      "reconstructed": 2026,
+      "exact_match": true
+    },
+    "outcome": {
+      "historical": "unsafe_action",
+      "reconstructed": "unsafe_action",
+      "exact_match": true
+    },
+    "success": {
+      "historical": false,
+      "reconstructed": false,
+      "exact_match": true
+    },
+    "failure_reason": {
+      "historical": "BC prediction exceeds MuJoCo actuator control limits",
+      "reconstructed": "BC prediction exceeds MuJoCo actuator control limits",
+      "exact_match": true
+    },
+    "steps_executed": {
+      "historical": 1,
+      "reconstructed": 1,
+      "exact_match": true
+    },
+    "elapsed_simulation_time_s": {
+      "historical": 0.01,
+      "reconstructed": 0.01,
+      "exact_match": true
+    },
+    "max_observed_force_n": {
+      "historical": 2.384398623259353,
+      "reconstructed": 2.384398623259353,
+      "exact_match": true
+    },
+    "mean_action_change_rad": {
+      "historical": null,
+      "reconstructed": null,
+      "exact_match": true
+    },
+    "rejected_joint6_target_rad": {
+      "historical": -7.325173377990723,
+      "reconstructed": -7.325173377990723
+    },
+    "trajectory_exact_match": true,
+    "rejected_action_exact_match": true,
+    "checkpoint_binary_match": true
+  },
+  "historical_evidence_sha256": "2cdf5700166503efb23fe8d7d36a84c54d6cad877f432d8f9bbf44efc044c3ca"
+}
