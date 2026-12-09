@@ -1,0 +1,236 @@
+{
+  "colliding_body_hierarchies": {
+    "geom_68": [
+      "left_finger",
+      "hand",
+      "link7",
+      "link6",
+      "link5",
+      "link4",
+      "link3",
+      "link2",
+      "link1",
+      "link0"
+    ],
+    "geom_76": [
+      "right_finger",
+      "hand",
+      "link7",
+      "link6",
+      "link5",
+      "link4",
+      "link3",
+      "link2",
+      "link1",
+      "link0"
+    ],
+    "geom_77": [
+      "right_finger",
+      "hand",
+      "link7",
+      "link6",
+      "link5",
+      "link4",
+      "link3",
+      "link2",
+      "link1",
+      "link0"
+    ]
+  },
+  "contact_audit": {
+    "detected_geometry_pairs": 5,
+    "episode": "P6_H0_seed_42__xy_200__seed-128116",
+    "final_peg_tilt_deg": 1.4239069029038962,
+    "first_loaded_contact_time_s": 4.897999999999683,
+    "first_target_time_s": 8.693999999999573,
+    "loaded_geometry_pairs": 5,
+    "maximum_depth_mm": 58.15910356928355,
+    "maximum_peg_tilt_deg": 1.4865783773582442,
+    "maximum_wrist_force_n": 4.074133512818929,
+    "original_artifact_sha256": "564f0005d6531c7293641b911beea6db65c5168033e140d2d35993580b7f2b07",
+    "original_outcome": "timeout",
+    "pair_statistics": [
+      {
+        "contact_samples": 5691,
+        "first_contact_time_s": 4.897999999999683,
+        "first_loaded_depth_mm": 0.20519988871914308,
+        "first_loaded_time_s": 4.897999999999683,
+        "geom1": "fixture_left_collision",
+        "geom2": "peg_collision",
+        "last_loaded_time_s": 23.97399999999759,
+        "loaded_contact_samples": 5691,
+        "loaded_physics_steps": 5588,
+        "loaded_sample_duration_s": 11.176,
+        "loaded_steps_at_or_above_target": 3777,
+        "loaded_steps_before_target": 1811,
+        "maximum_contact_force_n": 4.447462254852262,
+        "maximum_normal_force_n": 4.189052460051013,
+        "maximum_penetration_mm": 0.030286854721586706,
+        "maximum_summed_normal_force_n": 4.189052460051013,
+        "maximum_tangential_force_n": 3.144830719477248
+      },
+      {
+        "contact_samples": 7375,
+        "first_contact_time_s": 19.07000000000031,
+        "first_loaded_depth_mm": 57.95813169501396,
+        "first_loaded_time_s": 19.07000000000031,
+        "geom1": "fixture_left_collision",
+        "geom2": "geom_76",
+        "last_loaded_time_s": 23.999999999997577,
+        "loaded_contact_samples": 7375,
+        "loaded_physics_steps": 2466,
+        "loaded_sample_duration_s": 4.932,
+        "loaded_steps_at_or_above_target": 2466,
+        "loaded_steps_before_target": 0,
+        "maximum_contact_force_n": 14.981507420275534,
+        "maximum_normal_force_n": 14.981500289983432,
+        "maximum_penetration_mm": 0.9173938527557435,
+        "maximum_summed_normal_force_n": 42.01829469859734,
+        "maximum_tangential_force_n": 0.38061493120100026
+      },
+      {
+        "contact_samples": 1699,
+        "first_contact_time_s": 20.78399999999936,
+        "first_loaded_depth_mm": 57.81369314400175,
+        "first_loaded_time_s": 20.78399999999936,
+        "geom1": "fixture_front_collision",
+        "geom2": "peg_collision",
+        "last_loaded_time_s": 23.999999999997577,
+        "loaded_contact_samples": 1699,
+        "loaded_physics_steps": 1531,
+        "loaded_sample_duration_s": 3.0620000000000003,
+        "loaded_steps_at_or_above_target": 1531,
+        "loaded_steps_before_target": 0,
+        "maximum_contact_force_n": 1.015736343855986,
+        "maximum_normal_force_n": 0.891305613522734,
+        "maximum_penetration_mm": 0.007677681086997755,
+        "maximum_summed_normal_force_n": 1.1435074406472867,
+        "maximum_tangential_force_n": 0.6802591627888599
+      },
+      {
+        "contact_samples": 1546,
+        "first_contact_time_s": 18.76000000000048,
+        "first_loaded_depth_mm": 57.25326470213466,
+        "first_loaded_time_s": 18.76000000000048,
+        "geom1": "fixture_right_collision",
+        "geom2": "geom_68",
+        "last_loaded_time_s": 19.84199999999988,
+        "loaded_contact_samples": 1512,
+        "loaded_physics_steps": 542,
+        "loaded_sample_duration_s": 1.084,
+        "loaded_steps_at_or_above_target": 542,
+        "loaded_steps_before_target": 0,
+        "maximum_contact_force_n": 4.285624634677296,
+        "maximum_normal_force_n": 4.283755394349317,
+        "maximum_penetration_mm": 0.43802326042940987,
+        "maximum_summed_normal_force_n": 12.079071753984152,
+        "maximum_tangential_force_n": 0.26181648268796914
+      },
+      {
+        "contact_samples": 359,
+        "first_contact_time_s": 23.283999999997974,
+        "first_loaded_depth_mm": 57.4590303529684,
+        "first_loaded_time_s": 23.283999999997974,
+        "geom1": "fixture_left_collision",
+        "geom2": "geom_77",
+        "last_loaded_time_s": 23.999999999997577,
+        "loaded_contact_samples": 330,
+        "loaded_physics_steps": 330,
+        "loaded_sample_duration_s": 0.66,
+        "loaded_steps_at_or_above_target": 330,
+        "loaded_steps_before_target": 0,
+        "maximum_contact_force_n": 0.028093588858077046,
+        "maximum_normal_force_n": 0.027204327328984,
+        "maximum_penetration_mm": 0.003457303914153342,
+        "maximum_summed_normal_force_n": 0.027204327328984,
+        "maximum_tangential_force_n": 0.007182188595114141
+      }
+    ],
+    "peg_bottom_contact_confirmed": false,
+    "peg_wall_contact_confirmed": true,
+    "replay_discrepancies": {
+      "depth_m": 0.0,
+      "lateral_m": 0.0,
+      "wrist_force_n": 0.0
+    },
+    "replayed_physics_steps": 12000
+  },
+  "episode": "P6_H0_seed_42__xy_200__seed-128116",
+  "findings": [
+    "Peg-wall contact preceded the target insertion depth.",
+    "Finger-fixture collisions occurred at excessive depth.",
+    "No loaded peg-bottom contact was detected.",
+    "The force and torque sensors are attached to peg_tool.",
+    "Finger bodies are outside the peg_tool subtree.",
+    "Peg-tool force monitoring does not directly cover all finger-fixture contact loads."
+  ],
+  "geometry_identification": [
+    {
+      "body": "left_finger",
+      "geometry": "geom_68",
+      "insertion_depth_mm": 57.9799227488349,
+      "lateral_error_mm": 1.1176096819005241,
+      "loaded_pairs": "fixture_left_collision <-> geom_76; fixture_right_collision <-> geom_68",
+      "peak_load_time_s": 19.0880000000003,
+      "peak_summed_normal_load_n": 12.079071753984152,
+      "peg_tilt_deg": 0.22954337311890186,
+      "simultaneous_wrist_force_n": 0.5499387673836926
+    },
+    {
+      "body": "right_finger",
+      "geometry": "geom_76",
+      "insertion_depth_mm": 57.442934769985634,
+      "lateral_error_mm": 1.5073087107130554,
+      "loaded_pairs": "fixture_front_collision <-> peg_collision; fixture_left_collision <-> geom_76; fixture_left_collision <-> geom_77; fixture_left_collision <-> peg_collision",
+      "peak_load_time_s": 23.459999999997876,
+      "peak_summed_normal_load_n": 42.01829469859734,
+      "peg_tilt_deg": 1.3708752837416938,
+      "simultaneous_wrist_force_n": 1.254359854747243
+    },
+    {
+      "body": "right_finger",
+      "geometry": "geom_77",
+      "insertion_depth_mm": 57.401906206211436,
+      "lateral_error_mm": 1.4976041747555335,
+      "loaded_pairs": "fixture_front_collision <-> peg_collision; fixture_left_collision <-> geom_76; fixture_left_collision <-> geom_77; fixture_left_collision <-> peg_collision",
+      "peak_load_time_s": 23.93999999999761,
+      "peak_summed_normal_load_n": 0.027204327328984,
+      "peg_tilt_deg": 1.4185237380537756,
+      "simultaneous_wrist_force_n": 1.1155727148260184
+    }
+  ],
+  "issue": 127,
+  "limitations": [
+    "One deliberately selected extreme timeout was audited.",
+    "Contact occurrence does not establish a unique cause.",
+    "Summed normal loads are not net Cartesian forces.",
+    "Contact loads and wrist sensor readings are different quantities.",
+    "The 0.01 N loaded-contact threshold is diagnostic.",
+    "Simulated penetration is solver-dependent.",
+    "No hardware safety threshold was established.",
+    "Original inline collision audit source was not retained.",
+    "Full contact CSV artifacts remain externally stored."
+  ],
+  "original_artifact_sha256": "564f0005d6531c7293641b911beea6db65c5168033e140d2d35993580b7f2b07",
+  "original_benchmark_changed": false,
+  "purpose": "exploratory_collision_case_study",
+  "schema_version": 1,
+  "selection_rule": "Maximum achieved insertion depth among persistent extended-horizon timeouts",
+  "sensor_locations": [
+    {
+      "attached_body": "peg_tool",
+      "name": "panda_wrist_force",
+      "site": "panda_wrist_ft"
+    },
+    {
+      "attached_body": "peg_tool",
+      "name": "panda_wrist_torque",
+      "site": "panda_wrist_ft"
+    }
+  ],
+  "source_artifact_sha256": {
+    "contacts.csv": "a173931a8a50dc15c6bb46d17b56a0bb168cd1ee8b95fe559ae5a423a202ab88",
+    "physics_steps.csv": "69cc898e8a3527061e6c28d7fae38107f18e35d986846607c9d87ca0510f2605",
+    "summary.json": "27082860b0f27c0be9d86209ea64b627df6eb67d9a3c9ab3ff8a426111024a71"
+  }
+}
