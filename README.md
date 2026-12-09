@@ -1,1663 +1,896 @@
-## Reproducibility Principle
-
-Detailed fresh-clone setup and validation instructions are available in
-[`docs/reproducibility.md`](docs/reproducibility.md).
-
-A project result is not considered complete merely because it works in the original development environment.
-
 # RobustLearn-Manip
 
-Deployment-oriented robot-learning manipulation project for contact-rich assembly.
+**Deployment-oriented robot learning for contact-rich manipulation under uncertainty.**
 
-## Project Goal
+A simulation-first robotics engineering project integrating classical motion
+planning, contact-rich control, imitation learning, reproducible experimentation
+and runtime safety investigation around a Franka Panda manipulator.
 
-RobustLearn-Manip is an end-to-end robotics and robot-learning project built around a Franka Panda-class manipulator performing precision peg/connector insertion under uncertainty.
+![ROS 2](https://img.shields.io/badge/ROS_2-Jazzy-22314E)
+![C++](https://img.shields.io/badge/C%2B%2B-Robotics-00599C)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB)
+![MuJoCo](https://img.shields.io/badge/Physics-MuJoCo-555555)
+![PyTorch](https://img.shields.io/badge/Learning-PyTorch-EE4C2C)
+![MoveIt 2](https://img.shields.io/badge/Planning-MoveIt_2-555555)
+![MLflow](https://img.shields.io/badge/Tracking-MLflow-0194E2)
 
-The project is simulation-first and is being developed incrementally toward a deployment-oriented architecture combining:
+**Current milestone:** Week 13 — Behaviour Cloning benchmark.
 
-- ROS 2 Jazzy
-- modern C++
-- MuJoCo
-- ros2_control
-- MoveIt 2
-- PyTorch
-- Behaviour Cloning
-- DAgger
-- SAC
-- domain randomisation
-- ONNX Runtime
-- reproducible evaluation and CI
+**Project maturity:** Validated simulation and classical ROS 2 manipulation
+infrastructure, with experimentally evaluated state-based learned policies.
+Physical hardware deployment and comprehensive runtime safety validation
+remain future work.
 
-The system separates global collision-free motion planning from local contact-rich control. MoveIt 2 handles the global approach to a pre-insertion configuration, while the classical local expert handles the final contact-rich insertion phase. Learned controllers will be integrated in later milestones.
+[Experimental results](#experimental-results) |
+[Scientific figures](#scientific-figures) |
+[System architecture](#system-architecture) |
+[Failure investigation](#failure-investigation) |
+[Getting started](#getting-started) |
+[Roadmap](#development-roadmap)
 
-## Current Status
+---
 
-**Week 10: completed the deployment-oriented expert infrastructure and
-validated a reproducible 200-episode classical expert benchmark with 197/200
-successful episodes (98.5% success).**
+## Experimental highlights
 
-RobustLearn-Manip now implements the intended deployment-oriented manipulation
-architecture:
+| Metric | Measured result |
+|---|---:|
+| Classical hybrid expert benchmark | **98.5% — 197/200** |
+| BC nominal task success | **100% — 3/3** |
+| BC small-offset task success | **100% — 600/600** |
+| BC primary pooled task success | **79.99% — 2,402/3,003** |
+| BC exploratory extended-horizon success | **88.74% — 2,665/3,003** |
+| Multi-seed training experiments | **39** |
+| Distinct held-out physical scenarios | **1,001** |
+| Verified primary and supplementary evaluation artifacts | **4,514** |
+| Passing Python regression tests | **1,380** |
 
-    MoveIt 2 global approach
-        |
-        v
-    collision-free staging configuration
-        |
-        v
-    measured handoff verification
-        |
-        v
-    phase-based classical local expert
-        |
-        v
-    contact-aware insertion
-        |
-        v
-    task success
+The classical expert and learned-policy benchmarks use different evaluation
+protocols. Their success rates are not a controlled head-to-head comparison.
 
-MoveIt handles global collision-aware motion while the local expert owns the
-fine-alignment and contact-rich insertion phase.
+The nominal BC result covers one deterministic physical initial state and
+three trained checkpoints. The extended-horizon result is exploratory and
+does not replace the primary frozen benchmark.
 
-Both global and local control use the same project-owned runtime stack:
+All results are simulation-based.
 
-    MoveIt 2 / local expert
-            |
-            v
-    panda_arm_controller
-            |
-            v
-    controller_manager
-            |
-            v
-    PandaSystem
-            |
-            v
-    robustlearn_mujoco_hardware/MuJoCoSystem
-            |
-            v
-    MuJoCo Panda
+**Full report:** [Week 13 Behaviour Cloning acceptance report](docs/week13_bc_acceptance.md).
 
-Completed through Week 10:
+---
 
-- Ubuntu 24.04 LTS development environment configured
-- ROS 2 Jazzy installed and verified
-- Git/GitHub issue, branch, pull-request, and project-board workflow established
-- Python 3.12 environment managed with `uv`
-- CMake and `colcon` build workflow verified
-- `rosdep` configured
-- pytest, Ruff, and mypy configured
-- Python CI running in GitHub Actions
-- ROS 2 CI running in GitHub Actions
-- clean-checkout reproducibility workflow established
-- project-specific ROS 2 communication and launch workflows implemented
-- Franka Panda URDF/Xacro and MoveIt robot-description foundation established
-- Franka Panda MuJoCo model vendored with provenance and licensing preserved
-- insertion workcell and stable task geometry implemented
-- deterministic MuJoCo simulation and reset layer implemented
-- seeded Gymnasium Panda insertion environment implemented
-- Panda joint-state, force/torque, RGB, and depth sensing implemented
-- deterministic Jacobian-based scripted insertion controller implemented
-- explicit task configuration and seeded domain randomization implemented
-- stable learned-policy observation and action APIs implemented
-- reproducible seeded multi-episode evaluation implemented
-- 100-episode Week 6 reproducibility milestone completed
-- project-owned `robustlearn_mujoco_hardware` package implemented
-- custom `robustlearn_mujoco_hardware/MuJoCoSystem` plugin implemented
-- real MuJoCo Panda hardware lifecycle integrated with ros2_control
-- MuJoCo position and velocity feedback exposed through ros2_control
-- transactional seven-joint position-command path implemented
-- real `joint_state_broadcaster` bringup implemented
-- real `panda_arm_controller` trajectory controller implemented
-- direct `FollowJointTrajectory` execution through MuJoCo validated
-- all seven Panda position command interfaces verified claimed during execution
-- ROS Panda joints mapped explicitly to MuJoCo joints and actuators
-- project-owned URDF-to-MJCF mapping contract implemented and validated
-- cross-model forward kinematics validated between MoveIt/URDF and MuJoCo/MJCF
-- MoveIt 2 OMPL planning integrated with the real MuJoCo hardware path
-- MoveIt receives complete finite Panda state from MuJoCo
-- MoveIt-planned trajectories execute through `panda_arm_controller`
-- MuJoCo joint feedback verified to change during MoveIt execution
-- exactly one real `PandaSystem` hardware component verified active
-- `mock_components/GenericSystem` verified absent from the real-MuJoCo path
-- existing mock Panda ros2_control bringup preserved
-- existing mock MoveIt demo preserved
-- vendored MuJoCo Menagerie Panda files remain untouched
-- automated Week 8 acceptance runner implemented
-- phase-based deterministic classical insertion expert implemented
-- explicit expert configuration and phase/state model implemented
-- bounded finite local joint commands preserved
-- MuJoCo wrist force/torque exposed through ros2_control
-- six-axis wrist wrench published through `/wrist_ft/wrench`
-- ROS-side classical local insertion expert runner implemented
-- local expert consumes ROS joint-state feedback
-- local expert consumes ROS wrist force/torque feedback
-- local expert commands through `panda_arm_controller`
-- direct MuJoCo actuator bypass avoided in the ROS expert path
-- force-aware local insertion behavior implemented
-- deterministic local-expert timeout and abort behavior implemented
-- hybrid MoveIt-to-local-expert coordinator implemented
-- project-owned planning-scene workcell representation implemented
-- fixed peg represented as an attached planning object
-- deterministic MoveIt staging target implemented
-- measured MuJoCo staging equilibrium characterized
-- explicit measured-state handoff contract implemented
-- strict `0.002 rad` maximum handoff error retained
-- MoveIt global approach and local contact-rich control separated explicitly
-- deterministic planning, execution, handoff, and expert failure paths tested
-- 20-case deterministic Week 9 clean acceptance matrix implemented
-- per-case planning, execution, handoff, task, and force metrics recorded
-- non-finite Week 9 states and metrics rejected
-- project-owned Week 9 acceptance runner implemented
-- Week 9 minimum clean-success gate of 90% exceeded
-- Week 9 target clean-success gate of 95% exceeded
-- final Week 9 result reached 20/20 successful scenarios
-- final Week 9 clean success rate reached 100%
-- complete ROS regression suite passes with zero errors and zero failures
-- deterministic episode-management infrastructure implemented
-- structured per-episode terminal result and failure categorisation implemented
-- project-owned MCAP episode logger implemented
-- expert-rollout dataset writer implemented
-- keyboard teleoperation through ros2_control implemented
-- deterministic Week 10 benchmark configuration implemented
-- 200 unique recorded benchmark seeds implemented
-- seed-derived reproducible Panda start-state perturbations implemented
-- exact benchmark configuration and per-episode results persisted
-- atomic per-episode benchmark checkpointing implemented
-- 200-episode classical hybrid expert benchmark completed
-- final Week 10 benchmark reached 197/200 successful episodes
-- final Week 10 benchmark success rate reached 98.5%
-- Week 9 regression remained 20/20 successful after Week 10 changes
+## Project objective
 
-The Week 9 issues were:
+RobustLearn-Manip investigates how learned local manipulation controllers
+can be developed, evaluated and eventually deployed within a structured
+robotics software architecture.
 
-    #79  Phase-based classical insertion expert
-         COMPLETED
+The flagship task is precision peg insertion into a receptacle under
+positional and rotational uncertainty.
 
-    #80  MuJoCo wrist force/torque through ros2_control
-         COMPLETED
+The central engineering principle is to separate:
 
-    #81  Classical local expert execution through ros2_control
-         COMPLETED
+- Global collision-aware motion planning.
+- Local contact-rich manipulation.
+- Policy training and experiment management.
+- Independent runtime monitoring and failure handling.
+- Reproducible evaluation and deployment validation.
 
-    #82  MoveIt global approach -> classical expert handoff
-         COMPLETED
+The project does not treat a trained neural network as a complete
+robotics system. A learned policy is one component of a larger
+control, sensing, evaluation and safety architecture.
 
-    #83  Week 9 deterministic hybrid acceptance workflow
-         COMPLETED
+## System architecture
 
-The Week 9 milestone gate is:
-
-    MoveIt global approach
-        PASS
-
-    measured staging handoff
-        PASS
-
-    local classical insertion expert
-        PASS
-
-    final insertion task
-        PASS
-
-    >= 90% clean-scenario success
-        PASS
-
-    >= 95% clean-scenario target
-        PASS
-
-    final deterministic acceptance
-        20 / 20 successful
-        100.0%
-
-The real runtime contract now includes:
-
-    hardware component: PandaSystem
-    hardware plugin: robustlearn_mujoco_hardware/MuJoCoSystem
-    hardware lifecycle: active
-    joint_state_broadcaster: active
-    wrist_ft_broadcaster: active
-    panda_arm_controller: active
-    commanded arm joints: 7
-    claimed command interfaces: 7 position interfaces
-    wrist wrench topic: /wrist_ft/wrench
-    MoveIt planning: success
-    MoveIt execution: success
-    measured handoff tolerance: 0.002 rad
-    local expert execution: success
-    GenericSystem in real path: no
-
-The hybrid execution workflow is:
-
-    ros2_ws/src/robustlearn_moveit_config/launch/hybrid_insertion.launch.py
-
-The Week 9 scenario acceptance test is:
-
-    ros2_ws/src/robustlearn_moveit_config/test/test_week9_acceptance_scenario_launch.py
-
-The complete Week 9 acceptance runner is:
-
-    tools/run_week9_acceptance.py
-
-The validated final Week 9 acceptance result is:
-
-    WEEK 9 ACCEPTANCE: PASS
-
-    Scenarios:       20
-    Successes:       20
-    Failures:         0
-    Success rate:   100.0%
-
-    Minimum gate:    PASS
-    Target gate:     PASS
-
-The validated current ROS workspace test result is:
-
-    169 tests
-    0 errors
-    0 failures
-    13 skipped
-
-## Week 10 Expert Benchmark
-
-Week 10 added the infrastructure required to turn the Week 9 classical hybrid
-expert into a reproducible evaluation and data-generation system:
-
-- episode manager with deterministic episode specifications and terminal results
-- MCAP episode logging
-- expert-rollout dataset writing
-- keyboard teleoperation through the same ros2_control command path
-- deterministic 200-episode classical expert benchmark
-- reproducible seed-derived initial Panda joint configurations
-- structured failure categorisation and aggregate benchmark statistics
-- persistent benchmark configuration, raw episode records, and checkpoints
-
-The formal Week 10 benchmark configuration used exactly 200 episodes with
-recorded seeds `0..199`. Each seed deterministically selected one of the 20
-Week 9 scenarios and added a bounded seed-derived perturbation to the seven
-Panda arm joints.
-
-The exact formal benchmark command was:
-
-```bash
-uv run python -m tools.run_week10_benchmark \
-  --timeout-s 90 \
-  --base-domain-id 190 \
-  --domain-pool-size 40 \
-  --output build/week10_benchmark_results.json \
-  2>&1 | tee build/week10_benchmark_run.log
-```
-
-The validated formal result was:
+### Implemented classical execution path
 
 ```text
-WEEK 10 CLASSICAL EXPERT BENCHMARK: PASS
-
-Episodes:       200
-Successes:      197
-Failures:         3
-Success rate:   98.5%
-
-Failure episodes:
-  episode 47   seed 47   week9_case_08   execution_failure
-  episode 57   seed 57   week9_case_18   execution_failure
-  episode 157  seed 157  week9_case_18   execution_failure
+MoveIt 2 global motion planning
+              |
+              v
+Collision-aware approach trajectory
+              |
+              v
+Measured pre-insertion handoff
+              |
+              v
+Phase-based classical local expert
+              |
+              v
+panda_arm_controller
+              |
+              v
+ros2_control / controller_manager
+              |
+              v
+Project-owned C++ MuJoCoSystem hardware plugin
+              |
+              v
+MuJoCo Franka Panda manipulation workcell
+              |
+              +---- Joint-state feedback
+              +---- Peg-tool force/torque feedback
+              +---- RGB and depth sensing
 ```
 
-All three failed episodes completed MoveIt planning successfully and terminated
-during MoveIt trajectory execution. They remain part of the formal benchmark
-result; diagnostic reruns are not substituted for the original measurements.
+The project-owned ros2_control hardware plugin connects the ROS control
+architecture to the actual MuJoCo physics simulation.
 
-The formal benchmark artifacts are:
+The classical local expert commands the robot through the same
+JointTrajectoryController used for global motion execution.
+
+The measured MoveIt-to-expert handoff retains a maximum joint error
+tolerance of 0.002 rad.
+
+### Implemented robot-learning pipeline
 
 ```text
-build/week10_benchmark_results.json
-build/week10_benchmark_run.log
+Scripted expert and manual demonstrations
+                     |
+                     v
+Validated structured state/action dataset
+                     |
+                     v
+Frozen dataset v0.1
+                     |
+                     v
+Episode-level train / validation / test splits
+                     |
+                     v
+PyTorch behaviour cloning training
+                     |
+                     +---- MLflow experiment tracking
+                     +---- Multi-seed training
+                     +---- Representation ablations
+                     +---- Hyperparameter search
+                     |
+                     v
+Frozen selected policy checkpoints
+                     |
+                     v
+Standalone MuJoCo closed-loop evaluation
+                     |
+                     v
+Robustness benchmarks and failure analysis
 ```
 
-The saved result artifact was independently validated for:
+The Week 13 BC benchmark uses the standalone MuJoCo evaluation path.
+Full learned-policy integration through the ROS 2 deployment runtime
+is a subsequent milestone.
 
-- exactly 200 episode records
-- ordered episode indices `0..199`
-- 200 unique recorded seeds
-- exact 197-success / 3-failure aggregate
-- expected failure identities and categories
-- no non-finite numeric values
-
-Post-benchmark regression validation was:
+### Target deployment architecture
 
 ```text
-Week 9 acceptance:
-  20 scenarios
-  20 successes
-  0 failures
-  100.0%
-
-Python:
-  396 passed
-  0 failed
-
-ROS robustlearn_moveit_config:
-  169 tests
-  0 errors
-  0 failures
-  13 skipped
-
-Ruff:
-  PASS
-
-mypy:
-  PASS
-
-git diff --check:
-  PASS
+Global planner
+      |
+      v
+Measured staging handoff
+      |
+      v
+Learned local controller
+      |
+      v
+Independent runtime safety supervisor
+      |
+      v
+ROS 2 / ros2_control execution
+      |
+      v
+Simulation or physical robot
 ```
 
-The 98.5% formal result exceeds the project's classical expert success target
-while retaining the failed episodes as part of the reported evaluation rather
-than cherry-picking reruns.
+The complete learned-controller deployment and independent safety
+supervisor are target capabilities, not claims of completed implementation.
 
-Detailed Week 9 documentation is available in:
+## Technology stack
 
-    docs/week9_acceptance.md
+| Layer | Technologies |
+|---|---|
+| Robot middleware | ROS 2 Jazzy |
+| Robotics implementation | Modern C++, Python 3.12 |
+| Physics simulation | MuJoCo, Gymnasium |
+| Robot representation | URDF, Xacro, MJCF |
+| Motion planning | MoveIt 2, OMPL |
+| Robot control | ros2_control, JointTrajectoryController |
+| Local expert | Jacobian-based and phase-based insertion control |
+| Robot learning | PyTorch, Behaviour Cloning |
+| Experiment tracking | MLflow |
+| Data collection | Scripted expert, keyboard teleoperation, structured JSON |
+| Runtime recording | rosbag2, MCAP |
+| Numerical analysis | NumPy, Matplotlib |
+| Build and dependencies | CMake, ament, colcon, rosdep, uv |
+| Software quality | pytest, Ruff, mypy, GitHub Actions |
+| Planned learning extensions | DAgger, SAC |
+| Planned deployment extensions | ONNX Runtime, Docker, hardware validation |
 
-The Week 8 execution documentation remains available in:
+---
 
-    docs/panda_joint_mapping.md
-    docs/cross_model_fk_validation.md
-    docs/moveit_mujoco_execution.md
-    docs/week8_acceptance.md
+## Dataset and learning
 
-The deterministic simulation, task, policy-interface, reproducibility,
-MuJoCo-hardware, and MoveIt execution foundations from earlier milestones remain
-part of the completed project base.
+### Frozen demonstration dataset v0.1
 
-Work beyond the Week 10 boundary includes:
+The training dataset contains 94 episodes and 3,727 recorded frames.
 
-- scripted and manual demonstration collection
-- dataset statistics, train/validation/test splits, and dataset v0.1 freeze
-- Behaviour Cloning
-- DAgger
-- SAC
-- learned-policy deployment
-- large-scale robustness evaluation
-- ONNX deployment
-- physical-hardware deployment
+| Split | Episodes | Frames |
+|---|---:|---:|
+| Training | 65 | 2,573 |
+| Validation | 15 | 593 |
+| Test | 14 | 561 |
+| **Total** | **94** | **3,727** |
 
-## Development Environment
+The dataset pipeline includes deterministic validation, statistics,
+episode-level splitting and fingerprint-based version control.
 
-- **OS:** Ubuntu 24.04 LTS
-- **ROS:** ROS 2 Jazzy
-- **Python:** 3.12
-- **Python environment:** `uv`
-- **C++ build system:** CMake / ament
-- **ROS workspace tool:** `colcon`
-- **Version control:** Git / GitHub
-- **CI:** GitHub Actions
+Normalization statistics are fitted on training data only.
+The offline test split is not used for model selection.
 
-## Repository Structure
+See:
 
-Current relevant structure:
+- [Dataset v0.1 release](docs/week11_dataset_v01_release.md)
+- [Dataset validation](docs/week11_dataset_validation.md)
+- [Deterministic dataset splitting](docs/week11_dataset_splits.md)
+- [Week 12 BC dataset](docs/week12_bc_dataset.md)
+
+### Behaviour Cloning development
+
+The initial absolute joint-target BC policy exhibited poor closed-loop
+performance despite low offline prediction error.
+
+Week 13 investigated:
+
+- Observation normalization and distribution shift.
+- Absolute versus residual joint-target prediction.
+- Wrench and velocity feature selection.
+- Controller update frequency and command interpolation.
+- Multi-seed sensitivity.
+- Hyperparameter selection.
+- Generalization to previously unseen physical perturbations.
+
+Seven observation/action representations were compared.
+
+| Representation | Input features | Output representation |
+|---|---:|---|
+| P0 — Original | 23 | Absolute joint targets |
+| P1 — Robust normalization | 23 | Absolute joint targets |
+| P2 — No wrench | 17 | Absolute joint targets |
+| P3 — Position only | 10 | Absolute joint targets |
+| P4 — Residual | 23 | Residual joint targets |
+| P5 — Residual without wrench | 17 | Residual joint targets |
+| P6 — Residual position only | 10 | Residual joint targets |
+
+A total of 39 training runs and 480 unique development rollout executions
+supported policy selection.
+
+### Selected policy
+
+**P6_residual_position_only__H0**
+
+```text
+7 joint positions
+       +
+3 relative task-position features
+       |
+       v
+Training-fitted observation normalization
+with explicit scale floors
+       |
+       v
+MLP: 256 -> 256 -> 256
+       |
+       v
+7 residual joint-target predictions
+       |
+       v
+Decoded absolute joint targets
+       |
+       v
+Interpolated MuJoCo actuator commands
+```
+
+| Parameter | Configuration |
+|---|---|
+| Observation dimension | 10 |
+| Action dimension | 7 |
+| Training seeds | 42, 43, 44 |
+| Training loss | Huber |
+| Optimizer | AdamW |
+| Learning rate | 0.0003 |
+| Batch size | 256 |
+| Physics frequency | 500 Hz |
+| Policy frequency | 6.25 Hz |
+| Command interpolation | 100 ms |
+| Primary episode horizon | 8.16 s |
+
+All three checkpoints were frozen before held-out evaluation.
+No checkpoint was retrospectively replaced or excluded.
+
+See the [multi-seed training report](docs/bc_multiseed_training.md)
+and [frozen policy configuration](docs/bc_selected_policy.json).
+
+---
+
+## Experimental results
+
+### Classical hybrid expert
+
+The Week 9 deterministic hybrid acceptance matrix achieved
+20/20 successful scenarios.
+
+The Week 10 classical expert benchmark subsequently evaluated
+200 reproducibly perturbed initial configurations.
+
+| Outcome | Episodes |
+|---|---:|
+| Successful | 197 |
+| Failed | 3 |
+| **Success rate** | **98.5%** |
+
+All three failed episodes terminated during MoveIt trajectory execution.
+
+The original failures remain part of the reported benchmark.
+
+The classical expert benchmark is a separate evaluation protocol from the
+standalone learned-policy benchmark below.
+
+### Primary held-out Behaviour Cloning benchmark
+
+The frozen evaluation matrix contains 1,001 distinct physical scenarios,
+evaluated with all three selected P6 checkpoints and the historical
+Week 12 checkpoint.
+
+| Condition | P6 successes | P6 success rate | Historical BC |
+|---|---:|---:|---:|
+| Clean | 3/3 | 100% | 0/1 |
+| XY +/-0.25 mm | 600/600 | 100% | 0/200 |
+| XY +/-0.50 mm | 554/600 | 92.33% | 0/200 |
+| XY +/-1.00 mm | 387/600 | 64.50% | 0/200 |
+| XY +/-2.00 mm | 287/600 | 47.83% | 0/200 |
+| Yaw +/-10 degrees | 571/600 | 95.17% | 0/200 |
+| **Total** | **2,402/3,003** | **79.99%** | **0/1,001** |
+
+The 600 evaluations per randomized condition represent 200 shared
+physical scenarios across three trained checkpoints.
+
+The pooled success rate describes the experimental matrix rather than
+an assumed real-world deployment distribution.
+
+The historical checkpoint was evaluated using the matched frozen runtime.
+
+### Training-seed sensitivity
+
+| Condition | Seed 42 | Seed 43 | Seed 44 |
+|---|---:|---:|---:|
+| Clean | 100% | 100% | 100% |
+| XY +/-0.25 mm | 100% | 100% | 100% |
+| XY +/-0.50 mm | 100% | 77% | 100% |
+| XY +/-1.00 mm | 53% | 63% | 77.5% |
+| XY +/-2.00 mm | 30.5% | 49% | 64% |
+| Yaw +/-10 degrees | 85.5% | 100% | 100% |
+
+Performance degrades under larger translational disturbances, and
+training-seed sensitivity remains significant.
+
+### Supplementary horizon sensitivity
+
+All 510 original P6 timeout episodes were evaluated with a
+supplementary maximum horizon of 24 seconds.
+
+Every recorded original trajectory prefix was reproduced exactly.
+
+| Horizon | Successful evaluations | Success rate |
+|---|---:|---:|
+| 8.16 s | 2,402/3,003 | 79.99% |
+| 12.80 s | 2,554/3,003 | 85.05% |
+| 16.32 s | 2,577/3,003 | 85.81% |
+| 24.00 s | 2,665/3,003 | 88.74% |
+
+Among the 510 extended episodes:
+
+- 263 eventually succeeded.
+- 195 remained timed out.
+- 52 terminated with geometric failure.
+
+This is a post-hoc exploratory experiment. The primary benchmark remains
+frozen at 8.16 seconds.
+
+---
+
+## Scientific figures
+
+All figures are generated directly from recorded experimental artifacts.
+
+The plotting implementation, numerical inputs, artifact manifests and
+SHA-256 fingerprints are retained in the repository.
+
+### 1. Robustness across unseen physical perturbations
+
+![Primary robustness across training seeds](docs/figures/week13/01_primary_robustness.svg)
+
+The selected policy achieves perfect measured success under small
+translation offsets, while larger positional perturbations expose
+significant generalization and training-seed limitations.
+
+The clean condition represents one physical initial state.
+
+### 2. Execution horizon sensitivity
+
+![Exploratory horizon sensitivity](docs/figures/week13/02_horizon_sensitivity.svg)
+
+Additional execution time recovers 263 of the 510 original timeout
+episodes, but does not eliminate persistent alignment failures.
+
+The extension is exploratory rather than a replacement acceptance gate.
+
+### 3. Offline prediction accuracy versus closed-loop success
+
+![Physical joint-target MAE versus task success](docs/figures/week13/05_physical_mae_vs_success.svg)
+
+Lower offline prediction error does not necessarily imply higher
+closed-loop success.
+
+The figure compares 39 training runs against five reused shifted
+development scenarios per run.
+
+These are development observations rather than independent held-out
+generalization estimates.
+
+### 4. Representative closed-loop trajectories
+
+![Insertion depth lateral error and wrist force trajectories](docs/figures/week13/06_representative_trajectories.svg)
+
+Recorded trajectories expose the interaction between insertion progress,
+lateral alignment and measured wrist force.
+
+Representative episodes were selected using the recorded deterministic
+median-final-depth rule.
+
+### 5. Excessive insertion-depth behaviour
+
+![Excessive-depth exceedance curves](docs/figures/week13/08_excessive_depth.svg)
+
+Persistent timeout episodes can continue inserting far beyond the
+required 10 mm target depth without satisfying lateral alignment.
+
+Even some mathematically successful episodes exhibit substantial
+depth overshoot.
+
+The plotted thresholds are diagnostic, not validated safe operating limits.
+
+<details>
+<summary><strong>6. Terminal outcome distribution</strong></summary>
+
+![Primary versus extended failure outcomes](docs/figures/week13/03_failure_outcomes.svg)
+
+The extended horizon converts some original timeouts into successful
+episodes and others into geometric failures.
+
+</details>
+
+<details>
+<summary><strong>7. Normalized validation loss versus closed-loop success</strong></summary>
+
+![Normalized validation loss versus success](docs/figures/week13/04_normalized_loss_vs_success.svg)
+
+Normalized losses are representation-specific and should not be directly
+compared across different action representations.
+
+</details>
+
+<details>
+<summary><strong>8. Normalized policy feature evolution</strong></summary>
+
+![Normalized observation evolution](docs/figures/week13/07_normalized_feature_evolution.svg)
+
+Persistent failures exhibit larger normalized observation excursions.
+
+Joint 2 position is the dominant normalized feature in all 195
+persistent extended-horizon timeouts.
+
+This observation identifies a diagnostic lead rather than a proven
+causal mechanism.
+
+</details>
+
+[Scientific figure manifest](docs/figures/week13/manifest.json) |
+[Offline/online numerical data](docs/figures/week13/offline_online_data.json) |
+[Plot generation source](scripts/plot_bc_week13.py)
+
+---
+
+## Failure investigation
+
+### Primary failure outcomes
+
+| Outcome | Selected P6 policy | Historical BC |
+|---|---:|---:|
+| Success | 2,402 | 0 |
+| Timeout | 510 | 0 |
+| Geometric failure | 91 | 0 |
+| Excessive-force termination | 0 | 1,001 |
+| Unsafe-action termination | 0 | 0 |
+| Sensor-failure termination | 0 | 0 |
+
+Zero excessive-force terminations do not imply that all executions
+were collision-free or physically safe.
+
+### Excessive insertion depth
+
+Trajectory analysis covered 3,513 recorded P6 trajectories.
+
+The existing task success criterion requires:
+
+- Insertion depth of at least 10 mm.
+- Lateral error of at most 1 mm.
+
+Geometric failure requires positive insertion depth and lateral
+error of at least 2.2 mm.
+
+The absence of an independent maximum-depth condition creates
+a termination gap between successful alignment and geometric failure.
+
+| Persistent timeout diagnostic | Result |
+|---|---:|
+| Episodes | 195 |
+| Reached required insertion depth | 171 |
+| Exceeded 50 mm depth | 150 |
+| Median final insertion depth | 56.126 mm |
+| Median final lateral error | 1.534 mm |
+| Median peak absolute normalized input | 12.551 |
+| Worst sampled wrist force | 47.891 N |
+
+The policy can continue progressing axially without resolving the
+lateral alignment error.
+
+### Contact and collision case study
+
+A targeted replay investigated the persistent timeout with the
+largest achieved insertion depth.
+
+Episode:
+
+```text
+P6_H0_seed_42__xy_200__seed-128116
+```
+
+All 12,000 physics steps were replayed with zero measured discrepancy
+in insertion depth, lateral error and wrist force.
+
+The investigation confirmed:
+
+- Peg-to-receptacle wall contact during initial insertion.
+- Additional gripper-finger collisions at excessive insertion depth.
+- Five loaded collision geometry pairs.
+- No loaded peg-bottom contact in the selected episode.
+
+| Measured quantity | Result |
+|---|---:|
+| Required insertion depth | 10 mm |
+| Maximum observed depth | 58.159 mm |
+| Peak summed right-finger normal contact load | 42.018 N |
+| Simultaneous peg-tool force sensor reading | 1.254 N |
+
+The sensor named `panda_wrist_force` is attached to the `peg_tool` body.
+The colliding finger bodies are outside that measurement subtree.
+
+The peg-tool force/torque sensor therefore does not directly cover all
+finger-fixture contact loads.
+
+Summed contact normal magnitudes and force sensor resultants are
+different physical quantities.
+
+The contact investigation concerns one deliberately selected extreme
+episode. Its findings do not establish collision prevalence across
+the entire evaluation population.
+
+### Engineering implications
+
+The project distinguishes three complementary problems:
+
+| Layer | Identified limitation |
+|---|---|
+| Policy learning | Inadequate alignment recovery under larger disturbances |
+| Local control | Continued insertion despite persistent misalignment |
+| Runtime safety | Incomplete depth monitoring and collision coverage |
+
+Future improvements will investigate DAgger recovery demonstrations,
+alignment-aware progression, retreat behaviour, force measurement scope
+and independent unintended-collision monitoring.
+
+These improvements must be evaluated against the preserved BC reference
+without retrospectively changing its benchmark conditions.
+
+See [collision case study evidence](docs/bc_collision_case_study.json)
+and the [full acceptance report](docs/week13_bc_acceptance.md).
+
+---
+
+## Implemented engineering capabilities
+
+| Subsystem | Current implementation |
+|---|---|
+| Robot model | Franka Panda URDF/Xacro and vendored MuJoCo Menagerie MJCF |
+| Workcell | Project-owned peg, fixture and workstation geometry |
+| Simulation | Deterministic seeded reset and controlled physics stepping |
+| Sensing | Joint states, peg-tool wrench, RGB and depth |
+| Robot control | Project-owned C++ MuJoCo ros2_control hardware plugin |
+| Planning | MoveIt 2 global motion planning and MuJoCo execution |
+| Local expert | Phase-based insertion and measured handoff |
+| Episode management | Structured terminal outcomes and failure categories |
+| Teleoperation | Joint and Cartesian demonstration collection workflows |
+| Recording | MCAP runtime logging and structured episode datasets |
+| Dataset engineering | Validation, statistics, deterministic splits and freeze |
+| Robot learning | PyTorch BC training and multi-seed configuration search |
+| Evaluation | Frozen physical scenarios, lossless traces and artifact verification |
+| Analysis | Robustness curves, trajectory diagnostics and collision investigation |
+
+## Repository structure
 
 ```text
 robustlearn-manip/
-├── .github/
-│   └── workflows/
-│       ├── python-ci.yml
-│       └── ros2-ci.yml
-│
-├── docs/
-│   ├── determinism.md
-│   ├── gymnasium_environment.md
-│   ├── insertion_task.md
-│   ├── reproducibility.md
-│   └── week4_acceptance.md
-│
-├── robot_description/
-│   └── mjcf/
-│       ├── franka_emika_panda/
-│       │   ├── assets/
-│       │   ├── panda.xml
-│       │   ├── LICENSE
-│       │   └── UPSTREAM.md
-│       └── insertion/
-│           ├── fixed_peg.xml
-│           └── workcell.xml
-│
-├── robustlearn/
+├── .github/workflows/       # Automated CI
+├── datasets/v0.1/          # Frozen demonstration dataset
+├── docs/                   # Architecture, experiments and acceptance reports
+│   └── figures/week13/     # Scientific SVG figures and numerical inputs
+├── robot_description/      # Robot and workcell representations
+├── robustlearn/            # Python simulation, learning and evaluation
 │   ├── envs/
-│   │   ├── __init__.py
-│   │   └── panda_insertion.py
-│   └── sim/
-│       ├── __init__.py
-│       ├── insertion.py
-│       ├── panda.py
-│       └── simulation.py
-│
-├── ros2_ws/
-│   └── src/
-│       ├── robustlearn_interfaces/
-│       ├── robustlearn_control/
-│       └── robustlearn_moveit_config/
-│
-├── tests/
-│   ├── integration/
-│   │   └── test_week4_acceptance.py
-│   └── unit/
-│       ├── test_import.py
-│       ├── test_insertion_model.py
-│       ├── test_panda_insertion_env.py
-│       ├── test_panda_model.py
-│       └── test_simulation.py
-│
-├── tools/
-│   └── view_insertion.py
-│
+│   ├── sim/
+│   ├── bc_robustness_protocol.py
+│   ├── bc_robustness_benchmark.py
+│   ├── bc_horizon_sensitivity.py
+│   └── bc_trajectory_analysis.py
+├── ros2_ws/src/            # ROS 2 C++ and Python packages
+├── scripts/               # Scientific reporting and analysis
+├── tests/                 # Unit and integration regression tests
+├── tools/                 # Runtime tools and acceptance runners
 ├── pyproject.toml
 ├── uv.lock
 └── README.md
 ```
 
-The repository separates:
+The MJCF representation is authoritative for MuJoCo physics.
+URDF/Xacro provides the ROS 2 and MoveIt robot representation.
 
-```text
-ROS 2 / MoveIt representation
-        from
-MuJoCo physics / task representation
-```
+Cross-model joint mapping and forward-kinematics consistency have
+been explicitly investigated and validated.
 
-The MJCF model is authoritative for MuJoCo physics and manipulation-task
-simulation, while URDF/Xacro remains responsible for the ROS 2, MoveIt 2, and
-`ros2_control` software representation.
+---
 
-## Python Environment Setup
+## Getting started
 
-Create the virtual environment using Ubuntu's system Python:
+### Development environment
+
+- Ubuntu 24.04 LTS.
+- ROS 2 Jazzy.
+- Python 3.12.
+- uv-managed Python dependencies.
+- CMake, ament and colcon.
+
+Detailed fresh-clone instructions are available in the
+[reproducibility guide](docs/reproducibility.md).
+
+### Python environment
+
+From the repository root:
 
 ```bash
 uv venv \
   --python /usr/bin/python3 \
   --system-site-packages \
   .venv
-```
 
-Activate the environment:
-
-```bash
 source .venv/bin/activate
-```
 
-Prevent `colcon` from scanning the virtual environment:
-
-```bash
 touch .venv/COLCON_IGNORE
-```
 
-Install the locked Python dependencies:
-
-```bash
 uv sync --locked
 ```
 
-## Python Validation
-
-Run the Python quality checks from the repository root:
+### Run Python validation
 
 ```bash
-uv run ruff check .
-uv run mypy robustlearn
-uv run pytest
+uv run --locked ruff check .
+
+uv run --locked mypy robustlearn
+
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run --locked pytest
 ```
 
-These checks are also run automatically by GitHub Actions.
-
-## Week 4 MuJoCo Manipulation Foundation
-
-Week 4 introduces the first complete manipulation-simulation stack in
-RobustLearn-Manip.
-
-The implemented pipeline is:
-
-```text
-vendored Franka Panda MJCF
-          |
-          v
-project-owned insertion workcell
-          |
-          v
-MuJoCo model compilation
-          |
-          v
-deterministic simulation wrapper
-          |
-          v
-Gymnasium environment
-          |
-          v
-seeded deterministic reset and rollout
-```
-
-### Franka Panda MuJoCo Model
-
-The Panda physics model is stored under:
-
-```text
-robot_description/mjcf/franka_emika_panda/
-```
-
-The model is vendored from MuJoCo Menagerie so that simulation does not depend
-on an external checkout or machine-specific paths.
-
-The exact upstream revision is documented in:
-
-```text
-robot_description/mjcf/franka_emika_panda/UPSTREAM.md
-```
-
-and the upstream license is preserved in:
-
-```text
-robot_description/mjcf/franka_emika_panda/LICENSE
-```
-
-The vendored Panda model is not modified with project-specific task geometry.
-
-### Insertion Workcell
-
-Insertion-specific geometry is maintained separately under:
-
-```text
-robot_description/mjcf/insertion/
-```
-
-The current workcell contains:
-
-```text
-fixed Panda-mounted insertion tool
-workstation
-insertion fixture
-square receptacle
-```
-
-Stable task references include:
-
-```text
-peg_tip
-receptacle_center
-insertion_axis
-pre_insertion
-```
-
-### Deterministic Simulation
-
-The deterministic MuJoCo wrapper is:
-
-```text
-robustlearn.sim.MuJoCoSimulation
-```
-
-It owns:
-
-```text
-MjModel
-MjData
-physics stepping
-reset behavior
-project RNG
-controlled-state snapshots
-```
-
-Example:
-
-```python
-from robustlearn.sim import MuJoCoSimulation
-
-simulation = MuJoCoSimulation()
-
-snapshot = simulation.reset(seed=2026)
-
-simulation.step(5)
-```
-
-The reset workflow explicitly clears episode-dependent simulator inputs and
-solver warm-start state before reconstructing the canonical start state.
-
-### Gymnasium Environment
-
-The MuJoCo simulator is exposed through:
-
-```text
-robustlearn.envs.PandaInsertionEnv
-```
-
-Example:
-
-```python
-from robustlearn.envs import PandaInsertionEnv
-
-env = PandaInsertionEnv()
-
-observation, info = env.reset(seed=2026)
-
-action = env.action_space.sample()
-
-observation, reward, terminated, truncated, info = env.step(action)
-
-env.close()
-```
-
-The current Week 4 environment has:
-
-```text
-action shape:       (8,)
-observation shape:  (30,)
-```
-
-The action vector currently corresponds to the MuJoCo actuator controls.
-
-The observation contains:
-
-```text
-qpos
-qvel
-four task-site world positions
-```
-
-This is intentionally a Week 4 scaffold and is not yet the final learned-policy
-state/action interface.
-
-### Week 4 Determinism Acceptance Gate
-
-The complete acceptance test is:
-
-```text
-tests/integration/test_week4_acceptance.py
-```
-
-Run it with:
-
-```bash
-uv run pytest \
-  tests/integration/test_week4_acceptance.py \
-  -v
-```
-
-The test creates two independent environments:
-
-```text
-Environment A                 Environment B
-      |                             |
-      v                             v
-reset(seed=2026)              reset(seed=2026)
-      |                             |
-      v                             v
-snapshot A                    snapshot B
-      |                             |
-      +------------ == -------------+
-```
-
-The same deterministic action sequence is then applied to both environments.
-
-The acceptance requirement is:
-
-```text
-same model
-+ same seed
-+ same reset configuration
-+ same action sequence
-=
-same controlled simulator state
-```
-
-All controlled reset-state comparisons use exact NumPy array equality.
-
-The environment also verifies that simulation state remains finite throughout
-the acceptance rollout.
-
-More details are available in:
-
-```text
-docs/determinism.md
-docs/insertion_task.md
-docs/gymnasium_environment.md
-docs/week4_acceptance.md
-```
-
-## ROS 2 Workspace Setup
-
-Source ROS 2 Jazzy:
+### Build the ROS 2 workspace
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-```
 
-Move into the ROS workspace:
-
-```bash
 cd ros2_ws
-```
 
-Install package dependencies:
-
-```bash
 rosdep install \
   --from-paths src \
   --ignore-src \
   --rosdistro jazzy \
   -r -y
-```
 
-Build the workspace:
-
-```bash
 colcon build --symlink-install
-```
 
-Source the workspace overlay:
-
-```bash
 source install/setup.bash
 ```
 
-Run ROS tests:
+### Run ROS 2 validation
+
+From the ROS workspace:
 
 ```bash
 colcon test
+
 colcon test-result --verbose
 ```
 
-The expected result is zero errors and zero failures.
+### Run the deterministic simulation acceptance test
 
-## ROS 2 Status Demo
-
-The `robustlearn_control` package currently provides the first project-specific ROS 2 C++ communication workflow.
-
-The system contains:
-
-```text
-/status_publisher
-       |
-       | std_msgs/msg/String
-       v
-/system_status
-       ^
-       |
-       |
-/status_subscriber
-```
-
-The publisher sends status messages over `/system_status`, while the subscriber receives and logs them.
-
-### Run the Publisher
-
-After building and sourcing the workspace:
+From the repository root:
 
 ```bash
-ros2 run robustlearn_control status_publisher
+uv run --locked pytest \
+  tests/integration/test_week4_acceptance.py -v
 ```
 
-By default, the publisher sends a message approximately once per second.
+### Training and benchmark reproduction
 
-### Run the Subscriber
+Use the versioned documentation for the exact commands, dataset paths,
+checkpoint identities and required experimental artifacts.
 
-In another sourced terminal:
+- [Behaviour Cloning training](docs/bc_training.md)
+- [MLflow tracking and offline evaluation](docs/bc_experiment_tracking.md)
+- [Multi-seed training and model selection](docs/bc_multiseed_training.md)
+- [Week 13 benchmark reproduction](docs/week13_bc_acceptance.md)
 
-```bash
-ros2 run robustlearn_control status_subscriber
-```
+The complete benchmark is intentionally not executed as part of routine CI.
 
-The subscriber should receive the messages published on `/system_status`.
-
-### Inspect the ROS Graph
-
-List running nodes:
-
-```bash
-ros2 node list
-```
-
-Inspect the publisher:
-
-```bash
-ros2 node info /status_publisher
-```
-
-Inspect the topic:
-
-```bash
-ros2 topic info /system_status
-```
-
-Echo messages directly:
-
-```bash
-ros2 topic echo /system_status
-```
-
-With both nodes running, `/system_status` should report one publisher and one subscriber.
-
-## ROS 2 Parameters
-
-The publisher is configurable through ROS 2 parameters.
-
-Current parameters:
-
-- `message_prefix` — text prepended to each generated status message
-- `publish_period_ms` — publication interval in milliseconds
-
-The default configuration preserves the original publisher behaviour.
-
-### Command-Line Parameter Overrides
-
-For example:
-
-```bash
-ros2 run robustlearn_control status_publisher \
-  --ros-args \
-  -p message_prefix:="Robot OK " \
-  -p publish_period_ms:=500
-```
-
-This runs the same compiled executable with a different message prefix and a 500 ms publication period.
-
-No recompilation is required.
-
-Inspect the active values:
-
-```bash
-ros2 param get /status_publisher message_prefix
-ros2 param get /status_publisher publish_period_ms
-```
-
-The publisher rejects invalid non-positive publication periods rather than creating an invalid timer configuration.
-
-## YAML Parameter Configuration
-
-The publisher configuration is also stored in:
-
-```text
-ros2_ws/src/robustlearn_control/config/status_publisher.yaml
-```
-
-Current configuration:
-
-```yaml
-status_publisher:
-  ros__parameters:
-    message_prefix: "RobustLearn configured status "
-    publish_period_ms: 750
-```
-
-The configuration can be loaded directly:
-
-```bash
-ros2 run robustlearn_control status_publisher \
-  --ros-args \
-  --params-file src/robustlearn_control/config/status_publisher.yaml
-```
-
-This separates runtime configuration from compiled C++ behaviour.
-
-## ROS 2 Launch
-
-The publisher and subscriber can be started together using the project launch file:
-
-```bash
-ros2 launch robustlearn_control status_system.launch.py
-```
-
-The launch file:
-
-- starts `status_publisher`
-- starts `status_subscriber`
-- loads the publisher YAML parameter configuration
-- sends node output to the terminal
-
-This provides the first small multi-node ROS 2 system in the project.
-
-Conceptually:
-
-```text
-status_system.launch.py
-        |
-        +---- status_publisher.yaml
-        |             |
-        |             v
-        +---- /status_publisher
-        |             |
-        |             v
-        |       /system_status
-        |             |
-        |             v
-        +---- /status_subscriber
-```
-## ROS 2 Communication Patterns
-
-RobustLearn-Manip currently demonstrates three ROS 2 communication patterns: topics, services, and actions.
-
-### Topics
-
-Topics are used for continuous or event-driven streams of data.
-
-Current example:
-
-```text
-/status_publisher
-       |
-       | std_msgs/msg/String
-       v
-/system_status
-       |
-       v
-/status_subscriber
-```
-
-Topics are appropriate for data such as:
-
-- joint states
-- force/torque measurements
-- camera frames
-- robot status
-- sensor streams
-
-A topic publisher sends data without waiting for a response from each subscriber.
-
-### Services
-
-Services provide request-response communication.
-
-The project defines:
-
-```text
-robustlearn_interfaces/srv/SetSystemMode
-```
-
-Interface:
-
-```text
-string mode
 ---
-bool success
-string message
-```
 
-The communication pattern is:
+## Software quality and reproducibility
 
-```text
-system_mode_client
-        |
-        | request
-        v
-/set_system_mode
-        |
-        v
-system_mode_server
-        |
-        | response
-        v
-system_mode_client
-```
+Latest Week 13 local Python validation:
 
-Example request:
+| Check | Result |
+|---|---|
+| Ruff | Passed |
+| Production mypy | Passed — 65 source files |
+| pytest | 1,380 passed |
+| Failed tests | 0 |
+| Skipped tests | 3 |
+| Reported warnings | 4 |
+| Verified final benchmark trace fingerprints | 4,514/4,514 |
+| Verified supplementary trajectory prefixes | 510/510 |
 
-```text
-mode: "READY"
-```
+The project uses GitHub Actions for automated Python and ROS 2 validation.
 
-Example response:
+Reproducibility principles include:
 
-```text
-success: true
-message: "System mode set to READY"
-```
+- Locked dependencies.
+- Explicit training and evaluation seeds.
+- Deterministic scenario generation.
+- Versioned dataset and policy definitions.
+- SHA-256 artifact fingerprints.
+- Preserved failed episodes.
+- Recorded experimental configurations.
+- Separation of development and held-out evaluation.
+- Regression tests and issue-based development.
 
-Services are appropriate for relatively short operations where the caller expects a direct response, such as configuration changes, resets, or state queries.
+The repository contains compact experimental evidence, the complete
+frozen scenario manifest and scientific figures.
 
-### Actions
+Full compressed traces and model checkpoints are retained in external
+experiment storage. Their availability is required for complete raw
+experiment reproduction and is not guaranteed by Git alone.
 
-Actions support longer-running operations with goal acceptance, intermediate feedback, final results, and cancellation.
+The preliminary physical feasibility and collision audits retain measured
+evidence but have documented limitations in standalone script reproduction.
 
-The project defines:
+## Development roadmap
 
-```text
-robustlearn_interfaces/action/ExecuteSystemCheck
-```
+| Milestone | Status |
+|---|---|
+| Weeks 1–3 — ROS 2 and robotics foundations | Completed |
+| Weeks 4–6 — Deterministic simulation, sensing and evaluation | Completed |
+| Weeks 7–8 — ros2_control and MoveIt execution | Completed |
+| Weeks 9–10 — Classical expert and episode infrastructure | Completed |
+| Week 11 — Demonstration dataset and v0.1 freeze | Completed |
+| Week 12 — Initial Behaviour Cloning baseline | Completed |
+| Week 13 — BC ablations and robustness benchmark | Implementation and local validation complete |
+| Week 14 — DAgger and recovery-state learning | Planned |
+| SAC reinforcement learning | Planned |
+| Independent runtime safety improvements | Planned |
+| Broader robustness to noise, latency and model mismatch | Planned |
+| Learned-policy ROS 2 deployment | Planned |
+| ONNX export and inference profiling | Planned |
+| Docker-based deployment reproducibility | Planned |
+| Physical hardware validation | Not performed |
 
-Interface:
+Week 13 establishes a credible BC benchmark and a measured reference
+for subsequent learning experiments.
 
-```text
-int32 total_steps
+The clean-condition performance target is achieved descriptively.
+The nominal evaluation does not establish a statistically strong
+population success estimate.
+
+Deployment readiness and comprehensive hardware safety have not been
+established.
+
 ---
-bool success
-string message
+
+## Technical documentation
+
+<details>
+<summary><strong>Simulation and robot control</strong></summary>
+
+- [Deterministic simulation](docs/determinism.md)
+- [Gymnasium environment](docs/gymnasium_environment.md)
+- [Insertion task](docs/insertion_task.md)
+- [Robot sensing](docs/sensing.md)
+- [Camera implementation](docs/cameras.md)
+- [Scripted insertion](docs/scripted_insertion.md)
+- [Domain randomization](docs/week6_randomization.md)
+- [Policy interface](docs/week6_policy_api.md)
+- [MuJoCo hardware integration](docs/mujoco_hardware.md)
+- [Panda joint mapping](docs/panda_joint_mapping.md)
+- [Cross-model forward kinematics](docs/cross_model_fk_validation.md)
+- [MoveIt execution in MuJoCo](docs/moveit_mujoco_execution.md)
+
+</details>
+
+<details>
+<summary><strong>Demonstration collection and learning</strong></summary>
+
+- [Week 11 acceptance](docs/week11_acceptance.md)
+- [Scripted demonstration collection](docs/week11_scripted_collection.md)
+- [Cartesian teleoperation](docs/week11_cartesian_teleop.md)
+- [Dataset curation](docs/week11_dataset_curation.md)
+- [Frozen dataset release](docs/week11_dataset_v01_release.md)
+- [Week 12 BC policy](docs/week12_bc_policy.md)
+- [BC training](docs/bc_training.md)
+- [BC experiment tracking](docs/bc_experiment_tracking.md)
+- [Week 12 closed-loop acceptance](docs/week12_bc_closed_loop_acceptance.md)
+
+</details>
+
+<details>
+<summary><strong>Experimental research and diagnostics</strong></summary>
+
+- [Historical BC benchmark](docs/bc_benchmark.md)
+- [Observation distribution shift](docs/bc_observation_shift.md)
+- [Sensor frame audit](docs/bc_sensor_frame_audit.md)
+- [Normalization and controller ablations](docs/bc_normalization_controller_ablations.md)
+- [Multi-seed training and model selection](docs/bc_multiseed_training.md)
+- [Frozen selected policy](docs/bc_selected_policy.json)
+- [Frozen robustness protocol](docs/bc_robustness_protocol.json)
+- [Frozen physical scenarios](docs/bc_robustness_scenarios.json)
+- [Consolidated Week 13 evidence](docs/bc_week13_evidence.json)
+- [Collision case study](docs/bc_collision_case_study.json)
+- [Week 13 acceptance report](docs/week13_bc_acceptance.md)
+
+</details>
+
+<details>
+<summary><strong>Earlier milestones and historical documentation</strong></summary>
+
+- [Week 4 acceptance](docs/week4_acceptance.md)
+- [Week 5 acceptance](docs/week5_acceptance.md)
+- [Week 6 acceptance](docs/week6_acceptance.md)
+- [Week 8 acceptance](docs/week8_acceptance.md)
+- [Week 9 acceptance](docs/week9_acceptance.md)
+- [Historical README and detailed ROS tutorials](docs/project_history_through_week10.md)
+- [Fresh-clone reproducibility](docs/reproducibility.md)
+
+</details>
+
 ---
-int32 completed_steps
-float32 progress
-```
 
-The communication pattern is:
+## Engineering philosophy
 
-```text
-system_check_action_client
-            |
-            | goal
-            v
-/execute_system_check
-            |
-            v
-system_check_action_server
-            |
-            +---- feedback
-            +---- feedback
-            +---- feedback
-            |
-            +---- result
-```
+A robotics result is not complete merely because it works once.
 
-The server rejects goals with non-positive step counts.
+RobustLearn-Manip prioritizes measurable performance, reproducible
+experiments, explicit failure investigation, documented limitations
+and incremental integration over isolated policy demonstrations.
 
-Accepted goals publish progress feedback while executing and return a final success result when complete.
-
-Clients can also request cancellation while an action is executing.
-
-Actions are appropriate for operations such as:
-
-- trajectory execution
-- motion to a target pose
-- insertion procedures
-- calibration routines
-- other operations that take time and may need cancellation
-
-### Topic vs Service vs Action
-
-| Pattern | Communication | Feedback | Result | Cancellation | Typical use |
-|---|---|---|---|---|---|
-| Topic | streaming | no direct request feedback | no | no | sensors, status, joint states |
-| Service | request-response | no intermediate feedback | yes | generally no | reset, configure, query |
-| Action | goal-based asynchronous operation | yes | yes | yes | motion, trajectory execution, long-running tasks |
-## Week 10 MCAP Episode Logging
-
-Hybrid manipulation episodes can be wrapped with project-owned ROS 2
-`rosbag2` logging using MCAP storage.
-
-The logging path is implemented in:
-
-    robustlearn/mcap_logging.py
-
-Logging is explicitly enabled or disabled through `McapLoggingConfig`.
-When disabled, the underlying episode backend executes unchanged.
-
-A recorded episode uses the deterministic layout:
-
-    <output_root>/
-      <run_id>/
-        episode_<index>__seed_<seed>__<scenario>/
-          mcap/
-            metadata.yaml
-            mcap_0.mcap
-
-Each recording stores metadata for:
-
-- episode index
-- seed
-- scenario
-- git commit
-- recording timestamp
-- ROS domain ID
-
-The default MCAP topic set is:
-
-    /joint_states
-    /wrist_ft/wrench
-    /local_insertion_expert/status
-    /panda_arm_controller/controller_state
-    /execute_trajectory/_action/feedback
-    /execute_trajectory/_action/status
-    /panda_arm_controller/follow_joint_trajectory/_action/feedback
-    /panda_arm_controller/follow_joint_trajectory/_action/status
-
-The action feedback and status streams are hidden ROS 2 topics, so the recorder
-uses `--include-hidden-topics`.
-
-The recorder is started before episode execution and is shut down in a
-`finally` path so episode failures do not leave the recorder running.
-
-### Inspect a Recording
-
-Set the bag directory:
-
-    BAG_DIR="build/week10_mcap_smoke/smoke_run/episode_000000__seed_0__week9_case_01/mcap"
-
-Inspect its metadata and topic counts:
-
-    ros2 bag info "$BAG_DIR"
-
-List only recorded topic names:
-
-    ros2 bag info -t "$BAG_DIR"
-
-The project validator can also verify that the bag is readable, uses MCAP,
-contains messages, and contains every required topic:
-
-    uv run python -c '
-    from pathlib import Path
-    from robustlearn.mcap_logging import validate_mcap_bag
-    result = validate_mcap_bag(
-        Path(
-            "build/week10_mcap_smoke/"
-            "smoke_run/"
-            "episode_000000__seed_0__week9_case_01/"
-            "mcap"
-        )
-    )
-    print(result)
-    '
-
-### Replay a Recording
-
-Source ROS 2 and the workspace before replay:
-
-    source /opt/ros/jazzy/setup.bash
-    source ros2_ws/install/setup.bash
-
-Replay the bag:
-
-    ros2 bag play "$BAG_DIR"
-
-If the episode was recorded on an isolated ROS domain, select the desired
-domain before replay:
-
-    export ROS_DOMAIN_ID=190
-    ros2 bag play "$BAG_DIR"
-
-MCAP recordings are intended for runtime inspection, debugging, and replay.
-They are separate from the training-dataset representation used by later
-learning workflows.
-
-## Week 10 Structured Expert Rollout Dataset Writer
-
-Expert rollout data has a project-owned, versioned structured schema in:
-
-    robustlearn/rollout_dataset.py
-
-This layer is intentionally separate from MCAP logging.
-
-MCAP records the ROS 2 runtime for debugging and replay. The rollout dataset
-writer stores structured state/action examples intended for later imitation
-learning and dataset collection workflows.
-
-### Episode Schema
-
-Each rollout episode records:
-
-- schema version
-- episode index
-- seed
-- scenario
-- source
-- task
-- success/failure
-- explicit failure reason for failed episodes
-- start and end timestamps
-- git commit
-- configuration identifier
-- an explicitly bounded sequence of frames
-
-One episode is written to one deterministic JSON file:
-
-    episode_<index>__seed_<seed>__<scenario>.json
-
-Failed or incomplete episodes may contain zero frames. They are still written
-with their failure reason rather than being silently dropped.
-
-### Frame Schema
-
-Each frame records:
-
-- frame index
-- timestamp
-- 7 Panda joint positions
-- optional 7 Panda joint velocities
-- task-relative state:
-  - lateral error
-  - axial offset
-  - insertion depth
-- 6-axis wrist wrench:
-  - force x/y/z
-  - torque x/y/z
-- 7-dimensional submitted joint-position target in radians (absolute, not delta, for Week 11 collectors)
-- task success flag
-- task failure flag
-- termination flag
-
-All supplied numeric values must be finite, and fixed-size state/action fields
-are shape validated.
-
-Joint velocity is optional because it is available from the simulator sensing
-path but is not yet guaranteed by every live expert rollout path.
-
-### Writer and Reader
-
-A validated episode can be written with:
-
-    from pathlib import Path
-    from robustlearn.rollout_dataset import write_episode
-
-    path = write_episode(
-        Path("build/expert_rollouts"),
-        episode,
-    )
-
-The same file can be read and validated with:
-
-    from robustlearn.rollout_dataset import read_episode
-
-    episode = read_episode(path)
-
-Serialization uses deterministic JSON formatting so identical supplied episode
-records produce identical file contents.
-
-## Week 10 Keyboard Teleoperation
-
-Week 10 adds a project-owned manual teleoperation path for the Panda insertion
-task.
-
-The implementation is split between:
-
-    robustlearn/teleop.py
-    ros2_ws/src/robustlearn_control/scripts/keyboard_teleop.py
-
-`robustlearn/teleop.py` contains the ROS-independent input mapping and safety
-logic. The ROS 2 node consumes joint-state and wrist force/torque feedback and
-routes all motion commands through:
-
-    /panda_arm_controller/follow_joint_trajectory
-
-The teleoperation path therefore uses the existing `ros2_control`
-`JointTrajectoryController`. It does not write MuJoCo actuator values directly.
-
-The current interface uses bounded joint-space jogging for all seven Panda arm
-joints:
-
-    q / a    panda_joint1 + / -
-    w / s    panda_joint2 + / -
-    e / d    panda_joint3 + / -
-    r / f    panda_joint4 + / -
-    t / g    panda_joint5 + / -
-    y / h    panda_joint6 + / -
-    u / j    panda_joint7 + / -
-
-Additional controls are:
-
-    SPACE    refresh deadman/enable lease
-    x        stop teleoperation progression
-    Esc      abort teleoperation
-
-The terminal interface uses a refresh-based deadman rather than relying on key
-release events. By default the operator must refresh the deadman within
-`0.25 s`. If the lease expires, command progression stops and an active
-trajectory goal is cancelled.
-
-The default safety configuration is:
-
-    joint_step_rad = 0.01
-    deadman_timeout_s = 0.25
-    min_command_period_s = 0.05
-
-Each requested joint delta is bounded to the configured step size, the
-resulting target is clamped to the Panda URDF joint limits, and non-finite
-joint state or command data is rejected. The command-rate limiter prevents
-jogs from being issued faster than the configured minimum command period.
-
-The teleoperation node also reports operator-relevant status including the
-task identifier, teleoperation source, deadman state, joint-state readiness,
-wrist force norm, wrist torque norm, and local-expert status when available.
-
-Teleoperation runs identify their data source as:
-
-    source = teleop
-
-This keeps manual trajectories distinguishable from scripted expert rollouts
-for the Week 11 dataset-collection workflow.
-
-The node normally reads directly from an interactive terminal:
-
-    source /opt/ros/jazzy/setup.bash
-    source ros2_ws/install/setup.bash
-
-    uv run ros2 run robustlearn_control keyboard_teleop.py
-
-For automated integration tests and future external input frontends, terminal
-input can be disabled and single-character commands supplied through a ROS 2
-`std_msgs/String` topic:
-
-    -p use_terminal_input:=false
-    -p input_topic:=/keyboard_teleop/input
-
-This injected input path obeys the same deadman, rate-limit, command-bound, and
-joint-limit checks as terminal input.
-
-The Week 10 implementation has been validated against both a fake
-`FollowJointTrajectory` action server and the project-owned MuJoCo-backed
-`ros2_control` Panda trajectory controller. The real-controller smoke test
-confirmed that a teleoperation jog was accepted through
-`panda_arm_controller` and that deadman expiry stopped further teleoperation
-progression.
-
-Gamepad support is intentionally optional in Week 10. No compatible gamepad
-has been validated for this project yet, so the current implementation exposes
-the keyboard interface and reusable input/safety layer without adding an
-untested device-specific gamepad backend.
-
-### Week 11 Demonstration Collection
-
-Week 11 collection will build on this writer rather than defining another
-dataset representation.
-
-The collection layer will be responsible for constructing `RolloutFrame`
-records from the live manipulation signals, including joint state, wrist
-wrench, task-relative geometry, and classical expert action, then passing the
-completed episode to this writer.
-
-Dataset v0.1 freezing, train/validation/test splitting, statistics generation,
-and the large demonstration collection campaign remain separate later
-milestones.
-
-## Continuous Integration
-
-Two GitHub Actions workflows currently validate the repository.
-
-### Python CI
-
-The Python workflow performs:
-
-```text
-dependency installation
-        |
-        v
-      Ruff
-        |
-        v
-      mypy
-        |
-        v
-     pytest
-```
-
-### ROS 2 CI
-
-The ROS 2 workflow runs on Ubuntu 24.04 with ROS 2 Jazzy and performs:
-
-```text
-repository checkout
-        |
-        v
-ROS 2 Jazzy setup
-        |
-        v
-rosdep dependency installation
-        |
-        v
-colcon build
-        |
-        v
-colcon test
-        |
-        v
-colcon test-result
-```
-
-Generated workspace artifacts such as `build/`, `install/`, and `log/` are local build products and are not committed.
-
-## Development Workflow
-
-Project work is organized through GitHub Issues and short-lived feature branches.
-
-The intended workflow is:
-
-```text
-GitHub Issue
-     |
-     v
-feature branch from main
-     |
-     v
-implementation
-     |
-     v
-local build and tests
-     |
-     v
-commit and push
-     |
-     v
-Pull Request
-     |
-     v
-GitHub Actions CI
-     |
-     v
-merge into main
-     |
-     v
-close issue
-     |
-     v
-delete feature branch
-```
-
-Each issue should represent a focused, reviewable unit of work rather than mixing unrelated changes into one branch.
-
-## Planned Project Architecture
-
-The project will progressively add:
-
-1. Franka Panda robot descriptions for ROS 2 and MuJoCo
-2. deterministic MuJoCo manipulation environment
-3. joint, wrench, and camera sensing
-4. randomisation and evaluation infrastructure
-5. `ros2_control` integration
-6. C++ MuJoCo hardware interface
-7. MoveIt 2 global motion planning
-8. classical contact-rich insertion controller
-9. episode management and demonstration logging
-10. Behaviour Cloning
-11. DAgger
-12. SAC reinforcement learning
-13. domain randomisation and robustness evaluation
-14. ONNX policy export and ROS inference
-15. runtime latency and safety evaluation
-16. Docker-based reproducibility
-17. optional secondary Isaac validation
-
-The target architecture is:
-
-```text
-MoveIt 2 / Learned Policy
-           |
-           v
-     ros2_control
-           |
-           v
- MuJoCo Hardware Interface
-           |
-           v
-        MuJoCo
-           |
-           +---- joint state
-           +---- force / torque
-           +---- RGB-D
-           |
-           v
-        ROS 2
-```
-
-Training and evaluation infrastructure will later operate alongside this runtime system using PyTorch, experiment tracking, dataset tooling, and reproducible benchmark configurations.
-
-## Project Scope
-
-The flagship task is precision peg/connector insertion under uncertainty.
-
-The intended control decomposition is:
-
-```text
-random robot configuration
-          |
-          v
-MoveIt 2 global planning
-          |
-          v
-safe pre-insertion pose
-          |
-          v
-local contact-rich controller
-          |
-          v
-successful insertion
-```
-
-The learned policy will not initially be responsible for arbitrary global robot motion. Global collision-free motion and local uncertain contact control are intentionally separated.
-
-The initial learned policy will be state-based. Vision-conditioned policies, diffusion policies, VLAs, and sensor-fusion extensions are outside the core flagship scope and will only be considered after the core system is complete.
-
-## Reproducibility Principle
-
-A project result is not considered complete merely because it works in the original development environment.
-
-Important project milestones should eventually be reproducible through:
-
-- pinned dependencies
-- deterministic configuration where applicable
-- explicit random seeds
-- clean-checkout builds
-- automated tests
-- GitHub Actions
-- documented commands
-- Docker
-- versioned experiment configurations
-- recorded benchmark methodology
-
-Claims about task success, robustness, latency, or learning performance will only be added after they have been experimentally measured.
-
-## Project Status
-
-RobustLearn-Manip has completed the **Week 4 deterministic MuJoCo manipulation
-foundation**.
-
-The repository now demonstrates:
-
-```text
-ROS 2 communication foundations
-        |
-        v
-Franka Panda robot representations
-        |
-        v
-MuJoCo Panda physics model
-        |
-        v
-insertion workcell geometry
-        |
-        v
-deterministic simulation wrapper
-        |
-        v
-Gymnasium manipulation environment
-        |
-        v
-deterministic Week 4 acceptance workflow
-```
-
-The Week 4 milestone is considered successful when:
-
-```text
-Seeded environment reproduces state exactly.
-```
-
-That behavior is covered by automated regression testing.
-
-Current implemented simulation capabilities include:
-
-- committed Panda MJCF assets
-- traceable MuJoCo Menagerie provenance
-- committed insertion workcell assets
-- headless MuJoCo model compilation and stepping
-- deterministic seeded simulator reset
-- controlled-state snapshots
-- project-owned NumPy RNG
-- Gymnasium reset and step APIs
-- explicit action and observation spaces
-- explicit episode truncation
-- deterministic fixed rollouts
-- finite-state smoke validation
-- automated Week 4 integration acceptance testing
-
-The project has **not yet** implemented:
-
-- wrist force/torque sensing
-- RGB or depth cameras
-- final task success/failure logic
-- full scripted insertion completion
-- domain randomization
-- formal task configuration schemas
-- final learned-policy state/action interfaces
-- `ros2_control` execution backed by MuJoCo
-- MoveIt trajectory execution in MuJoCo
-- behavior cloning
-- DAgger
-- SAC reinforcement learning
-- ONNX policy deployment
-- final task-success, robustness, or latency benchmarks
-
-Those capabilities belong to later milestones and will be added only after
-their own acceptance criteria are satisfied.
-
-The project continues to follow the principle that capabilities are not treated
-as complete until they are reproducible, tested, and documented.
-
-## Week 11 Dataset Validation and Statistics
-
-Validate a candidate training dataset:
-
-    uv run python -m robustlearn.dataset_validation PATH_TO_EPISODES
-
-Generate a deterministic JSON statistics report:
-
-    uv run python -m robustlearn.dataset_validation PATH_TO_EPISODES --json-output PATH_TO_REPORTS/statistics.json
-
-Reports must be written outside the canonical episode directory.
-
-The validator detects malformed, duplicate, non-finite, incorrectly
-dimensioned, or incomplete episodes. Rejected episodes are not silently
-removed or repaired.
-
-Zero-frame failure records are valid archival evidence under the Week 10
-schema, but are not accepted by the training-ready dataset validator.
-
-See [Week 11 dataset validation](docs/week11_dataset_validation.md)
-for commands, acceptance rules, and limitations.
-
-## Week 11 Deterministic Dataset Splits
-
-Generate a leakage-aware episode-level split manifest:
-
-    uv run python -m robustlearn.dataset_splits PATH_TO_EPISODES --manifest PATH_TO_REPORTS/splits.json --dataset-ref week11-candidate --seed 42
-
-Verify an existing manifest:
-
-    uv run python -m robustlearn.dataset_splits PATH_TO_EPISODES --manifest PATH_TO_REPORTS/splits.json --check
-
-The default `scenario_initial` policy keeps episodes sharing
-scenario labels or recorded initial joint configurations together.
-
-Split proportions are configurable and may be approximate when
-indivisible groups prevent exact balancing.
-
-See [Week 11 dataset splits](docs/week11_dataset_splits.md)
-for configuration, grouping limitations, and manifest verification.
-
-## Behavior Cloning Training
-
-For reproducible training, checkpoint restoration, and baseline results, see the [Behavior Cloning training guide](docs/bc_training.md).
-
-For local MLflow tracking and offline BC evaluation, see the [BC experiment tracking guide](docs/bc_experiment_tracking.md).
+The objective is to develop a manipulation system whose behaviour
+can be understood, evaluated, improved and eventually deployed
+within a validated robotics architecture.
