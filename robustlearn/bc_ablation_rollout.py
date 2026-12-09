@@ -23,6 +23,11 @@ from robustlearn.bc_control_runtime import (
     validate_actuator_command,
 )
 from robustlearn.bc_inference import BCInference
+from robustlearn.bc_represented_inference import BCRepresentedInference
+from robustlearn.bc_represented_runtime import (
+    predict_represented_targets,
+    validate_represented_runtime,
+)
 from robustlearn.bc_sim_adapter import bc_observation_from_env
 from robustlearn.config import (
     PandaInsertionRandomizationConfig,
@@ -62,6 +67,7 @@ def run_ablation_rollout(
     seed: int = 2026,
     max_force_n: float = 50.0,
     randomization: PandaInsertionRandomizationConfig | None = None,
+    represented_checkpoint: bool = False,
 ) -> dict[str, Any]:
     """Execute one isolated policy and timing configuration."""
     if type(seed) is not int or seed < 0:
@@ -76,10 +82,19 @@ def run_ablation_rollout(
         checkpoint_path.read_bytes()
     ).hexdigest()
 
-    policy = BCInference(
-        checkpoint_path,
-        expected_dataset_sha256=dataset_sha256,
-    )
+    policy: BCInference | BCRepresentedInference
+
+    if represented_checkpoint:
+        validate_represented_runtime(variant)
+        policy = BCRepresentedInference(
+            checkpoint_path,
+            expected_dataset_sha256=dataset_sha256,
+        )
+    else:
+        policy = BCInference(
+            checkpoint_path,
+            expected_dataset_sha256=dataset_sha256,
+        )
 
     config = PandaInsertionTaskConfig(
         frame_skip=1,
@@ -179,11 +194,18 @@ def run_ablation_rollout(
             try:
                 observation = bc_observation_from_env(env)
 
-                prediction = predict_with_ablation(
-                    policy,
-                    observation,
-                    variant,
-                )
+                if isinstance(policy, BCRepresentedInference):
+                    prediction = predict_represented_targets(
+                        policy,
+                        observation,
+                        variant,
+                    )
+                else:
+                    prediction = predict_with_ablation(
+                        policy,
+                        observation,
+                        variant,
+                    )
 
                 attempt["prediction"] = prediction
 

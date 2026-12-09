@@ -1,0 +1,565 @@
+{
+  "all_three_training_seeds_retained": true,
+  "checkpoints": [
+    {
+      "best_epoch": 41,
+      "checkpoint_relative_to_issue126": "representation-matrix/runs/representation__P6_residual_position_only__seed-42__lr-0.0003__batch-256/best.pt",
+      "checkpoint_sha256": "4b51b92064998bb94a81a3386feeaf562f8c66d32612446510b9ae4065e8dbfc",
+      "checkpoint_version": 2,
+      "run_id": "representation__P6_residual_position_only__seed-42__lr-0.0003__batch-256",
+      "training_seed": 42,
+      "validation_metrics": {
+        "mae_rad": 0.00015451049762606314,
+        "max_absolute_error_rad": 0.0031135082244873047,
+        "rmse_rad": 0.0003234446631089457,
+        "samples": 593
+      }
+    },
+    {
+      "best_epoch": 49,
+      "checkpoint_relative_to_issue126": "representation-matrix/runs/representation__P6_residual_position_only__seed-43__lr-0.0003__batch-256/best.pt",
+      "checkpoint_sha256": "b90e299d9ef1eb9e3c199a16d2be63457fee6b7851448a5605c56a0c9841f228",
+      "checkpoint_version": 2,
+      "run_id": "representation__P6_residual_position_only__seed-43__lr-0.0003__batch-256",
+      "training_seed": 43,
+      "validation_metrics": {
+        "mae_rad": 0.00015110700181270495,
+        "max_absolute_error_rad": 0.002629876136779785,
+        "rmse_rad": 0.0003056860435365745,
+        "samples": 593
+      }
+    },
+    {
+      "best_epoch": 44,
+      "checkpoint_relative_to_issue126": "representation-matrix/runs/representation__P6_residual_position_only__seed-44__lr-0.0003__batch-256/best.pt",
+      "checkpoint_sha256": "43b9823c96cd6aca51e475a2003cdc441f81027aa9b8ff4446dd509c3f3dc0a6",
+      "checkpoint_version": 2,
+      "run_id": "representation__P6_residual_position_only__seed-44__lr-0.0003__batch-256",
+      "training_seed": 44,
+      "validation_metrics": {
+        "mae_rad": 0.0001519997222922185,
+        "max_absolute_error_rad": 0.0025115013122558594,
+        "rmse_rad": 0.00031271664250597225,
+        "samples": 593
+      }
+    }
+  ],
+  "dataset_sha256": "eb28d409db76e18c6a8e6f6f0ccb49429f0271d4bf8a6f16881637ae0dd5db3f",
+  "development_results": [
+    {
+      "condition": "nominal",
+      "evaluation_count": 3,
+      "excessive_force_count": 0,
+      "geometric_failure_count": 0,
+      "mean_execution_time_s": 6.772666666666143,
+      "mean_final_depth_m": 0.010002512173169942,
+      "mean_final_lateral_error_m": 0.00041522111537430236,
+      "mean_peak_force_n": 0.6069545300574927,
+      "mean_physics_command_change_rad": 2.9021125850801885e-05,
+      "mean_seed_success_rate": 1.0,
+      "mean_successful_completion_time_s": 6.772666666666143,
+      "outcome_counts": {
+        "success": 3
+      },
+      "per_training_seed": {
+        "42": {
+          "evaluation_count": 1,
+          "excessive_force_count": 0,
+          "geometric_failure_count": 0,
+          "mean_execution_time_s": 6.925999999999459,
+          "mean_final_depth_m": 0.010002651843691479,
+          "mean_final_lateral_error_m": 0.0005626861725476955,
+          "mean_peak_force_n": 0.6133542545646447,
+          "mean_physics_command_change_rad": 2.9447451376058903e-05,
+          "mean_successful_completion_time_s": 6.925999999999459,
+          "outcome_counts": {
+            "success": 1
+          },
+          "sensor_failure_count": 0,
+          "success_count": 1,
+          "success_rate": 1.0,
+          "timeout_count": 0,
+          "total_executed_updates": 44,
+          "total_modified_targets": 0,
+          "total_raw_limit_violations": 0,
+          "unsafe_action_count": 0,
+          "worst_peak_force_n": 0.6133542545646447
+        },
+        "43": {
+          "evaluation_count": 1,
+          "excessive_force_count": 0,
+          "geometric_failure_count": 0,
+          "mean_execution_time_s": 6.73399999999948,
+          "mean_final_depth_m": 0.010004141977247083,
+          "mean_final_lateral_error_m": 0.0002092716123926758,
+          "mean_peak_force_n": 0.6044869875315096,
+          "mean_physics_command_change_rad": 2.8751628966567312e-05,
+          "mean_successful_completion_time_s": 6.73399999999948,
+          "outcome_counts": {
+            "success": 1
+          },
+          "sensor_failure_count": 0,
+          "success_count": 1,
+          "success_rate": 1.0,
+          "timeout_count": 0,
+          "total_executed_updates": 43,
+          "total_modified_targets": 0,
+          "total_raw_limit_violations": 0,
+          "unsafe_action_count": 0,
+          "worst_peak_force_n": 0.6044869875315096
+        },
+        "44": {
+          "evaluation_count": 1,
+          "excessive_force_count": 0,
+          "geometric_failure_count": 0,
+          "mean_execution_time_s": 6.657999999999489,
+          "mean_final_depth_m": 0.010000742698571263,
+          "mean_final_lateral_error_m": 0.00047370556118253576,
+          "mean_peak_force_n": 0.6030223480763238,
+          "mean_physics_command_change_rad": 2.8864297209779442e-05,
+          "mean_successful_completion_time_s": 6.657999999999489,
+          "outcome_counts": {
+            "success": 1
+          },
+          "sensor_failure_count": 0,
+          "success_count": 1,
+          "success_rate": 1.0,
+          "timeout_count": 0,
+          "total_executed_updates": 42,
+          "total_modified_targets": 0,
+          "total_raw_limit_violations": 0,
+          "unsafe_action_count": 0,
+          "worst_peak_force_n": 0.6030223480763238
+        }
+      },
+      "representation": "P6_residual_position_only__H0",
+      "runtime": "R0_raw",
+      "sensor_failure_count": 0,
+      "std_seed_success_rate": 0.0,
+      "success_count": 3,
+      "success_rate": 1.0,
+      "timeout_count": 0,
+      "total_executed_updates": 129,
+      "total_modified_targets": 0,
+      "total_raw_limit_violations": 0,
+      "training_seed_count": 3,
+      "unsafe_action_count": 0,
+      "worst_peak_force_n": 0.6133542545646447
+    },
+    {
+      "condition": "nominal",
+      "evaluation_count": 3,
+      "excessive_force_count": 0,
+      "geometric_failure_count": 0,
+      "mean_execution_time_s": 6.772666666666143,
+      "mean_final_depth_m": 0.010002512173169942,
+      "mean_final_lateral_error_m": 0.00041522111537430236,
+      "mean_peak_force_n": 0.6069545300574927,
+      "mean_physics_command_change_rad": 2.9021125850801885e-05,
+      "mean_seed_success_rate": 1.0,
+      "mean_successful_completion_time_s": 6.772666666666143,
+      "outcome_counts": {
+        "success": 3
+      },
+      "per_training_seed": {
+        "42": {
+          "evaluation_count": 1,
+          "excessive_force_count": 0,
+          "geometric_failure_count": 0,
+          "mean_execution_time_s": 6.925999999999459,
+          "mean_final_depth_m": 0.010002651843691479,
+          "mean_final_lateral_error_m": 0.0005626861725476955,
+          "mean_peak_force_n": 0.6133542545646447,
+          "mean_physics_command_change_rad": 2.9447451376058903e-05,
+          "mean_successful_completion_time_s": 6.925999999999459,
+          "outcome_counts": {
+            "success": 1
+          },
+          "sensor_failure_count": 0,
+          "success_count": 1,
+          "success_rate": 1.0,
+          "timeout_count": 0,
+          "total_executed_updates": 44,
+          "total_modified_targets": 0,
+          "total_raw_limit_violations": 0,
+          "unsafe_action_count": 0,
+          "worst_peak_force_n": 0.6133542545646447
+        },
+        "43": {
+          "evaluation_count": 1,
+          "excessive_force_count": 0,
+          "geometric_failure_count": 0,
+          "mean_execution_time_s": 6.73399999999948,
+          "mean_final_depth_m": 0.010004141977247083,
+          "mean_final_lateral_error_m": 0.0002092716123926758,
+          "mean_peak_force_n": 0.6044869875315096,
+          "mean_physics_command_change_rad": 2.8751628966567312e-05,
+          "mean_successful_completion_time_s": 6.73399999999948,
+          "outcome_counts": {
+            "success": 1
+          },
+          "sensor_failure_count": 0,
+          "success_count": 1,
+          "success_rate": 1.0,
+          "timeout_count": 0,
+          "total_executed_updates": 43,
+          "total_modified_targets": 0,
+          "total_raw_limit_violations": 0,
+          "unsafe_action_count": 0,
+          "worst_peak_force_n": 0.6044869875315096
+        },
+        "44": {
+          "evaluation_count": 1,
+          "excessive_force_count": 0,
+          "geometric_failure_count": 0,
+          "mean_execution_time_s": 6.657999999999489,
+          "mean_final_depth_m": 0.010000742698571263,
+          "mean_final_lateral_error_m": 0.00047370556118253576,
+          "mean_peak_force_n": 0.6030223480763238,
+          "mean_physics_command_change_rad": 2.8864297209779442e-05,
+          "mean_successful_completion_time_s": 6.657999999999489,
+          "outcome_counts": {
+            "success": 1
+          },
+          "sensor_failure_count": 0,
+          "success_count": 1,
+          "success_rate": 1.0,
+          "timeout_count": 0,
+          "total_executed_updates": 42,
+          "total_modified_targets": 0,
+          "total_raw_limit_violations": 0,
+          "unsafe_action_count": 0,
+          "worst_peak_force_n": 0.6030223480763238
+        }
+      },
+      "representation": "P6_residual_position_only__H0",
+      "runtime": "R1_displacement_constrained",
+      "sensor_failure_count": 0,
+      "std_seed_success_rate": 0.0,
+      "success_count": 3,
+      "success_rate": 1.0,
+      "timeout_count": 0,
+      "total_executed_updates": 129,
+      "total_modified_targets": 0,
+      "total_raw_limit_violations": 0,
+      "training_seed_count": 3,
+      "unsafe_action_count": 0,
+      "worst_peak_force_n": 0.6133542545646447
+    },
+    {
+      "condition": "shifted",
+      "evaluation_count": 15,
+      "excessive_force_count": 0,
+      "geometric_failure_count": 0,
+      "mean_execution_time_s": 6.792799999999474,
+      "mean_final_depth_m": 0.010004823418200007,
+      "mean_final_lateral_error_m": 0.00043196560998581325,
+      "mean_peak_force_n": 0.6070742672692223,
+      "mean_physics_command_change_rad": 2.9014488032033124e-05,
+      "mean_seed_success_rate": 1.0,
+      "mean_successful_completion_time_s": 6.792799999999474,
+      "outcome_counts": {
+        "success": 15
+      },
+      "per_training_seed": {
+        "42": {
+          "evaluation_count": 5,
+          "excessive_force_count": 0,
+          "geometric_failure_count": 0,
+          "mean_execution_time_s": 6.929199999999459,
+          "mean_final_depth_m": 0.010006268208553248,
+          "mean_final_lateral_error_m": 0.0005373796747927982,
+          "mean_peak_force_n": 0.6136698381570483,
+          "mean_physics_command_change_rad": 2.9312660449609647e-05,
+          "mean_successful_completion_time_s": 6.929199999999459,
+          "outcome_counts": {
+            "success": 5
+          },
+          "sensor_failure_count": 0,
+          "success_count": 5,
+          "success_rate": 1.0,
+          "timeout_count": 0,
+          "total_executed_updates": 218,
+          "total_modified_targets": 0,
+          "total_raw_limit_violations": 0,
+          "unsafe_action_count": 0,
+          "worst_peak_force_n": 0.6142616173756681
+        },
+        "43": {
+          "evaluation_count": 5,
+          "excessive_force_count": 0,
+          "geometric_failure_count": 0,
+          "mean_execution_time_s": 6.821599999999471,
+          "mean_final_depth_m": 0.010002793526431597,
+          "mean_final_lateral_error_m": 0.00024402556699971352,
+          "mean_peak_force_n": 0.6043586471452908,
+          "mean_physics_command_change_rad": 2.868068046097372e-05,
+          "mean_successful_completion_time_s": 6.821599999999471,
+          "outcome_counts": {
+            "success": 5
+          },
+          "sensor_failure_count": 0,
+          "success_count": 5,
+          "success_rate": 1.0,
+          "timeout_count": 0,
+          "total_executed_updates": 215,
+          "total_modified_targets": 0,
+          "total_raw_limit_violations": 0,
+          "unsafe_action_count": 0,
+          "worst_peak_force_n": 0.605140735486987
+        },
+        "44": {
+          "evaluation_count": 5,
+          "excessive_force_count": 0,
+          "geometric_failure_count": 0,
+          "mean_execution_time_s": 6.627599999999492,
+          "mean_final_depth_m": 0.010005408519615178,
+          "mean_final_lateral_error_m": 0.0005144915881649281,
+          "mean_peak_force_n": 0.6031943165053278,
+          "mean_physics_command_change_rad": 2.905012318551601e-05,
+          "mean_successful_completion_time_s": 6.627599999999492,
+          "outcome_counts": {
+            "success": 5
+          },
+          "sensor_failure_count": 0,
+          "success_count": 5,
+          "success_rate": 1.0,
+          "timeout_count": 0,
+          "total_executed_updates": 210,
+          "total_modified_targets": 0,
+          "total_raw_limit_violations": 0,
+          "unsafe_action_count": 0,
+          "worst_peak_force_n": 0.6036726682593491
+        }
+      },
+      "representation": "P6_residual_position_only__H0",
+      "runtime": "R0_raw",
+      "sensor_failure_count": 0,
+      "std_seed_success_rate": 0.0,
+      "success_count": 15,
+      "success_rate": 1.0,
+      "timeout_count": 0,
+      "total_executed_updates": 643,
+      "total_modified_targets": 0,
+      "total_raw_limit_violations": 0,
+      "training_seed_count": 3,
+      "unsafe_action_count": 0,
+      "worst_peak_force_n": 0.6142616173756681
+    },
+    {
+      "condition": "shifted",
+      "evaluation_count": 15,
+      "excessive_force_count": 0,
+      "geometric_failure_count": 0,
+      "mean_execution_time_s": 6.792799999999474,
+      "mean_final_depth_m": 0.010004823418200007,
+      "mean_final_lateral_error_m": 0.00043196560998581325,
+      "mean_peak_force_n": 0.6070742672692223,
+      "mean_physics_command_change_rad": 2.9014488032033124e-05,
+      "mean_seed_success_rate": 1.0,
+      "mean_successful_completion_time_s": 6.792799999999474,
+      "outcome_counts": {
+        "success": 15
+      },
+      "per_training_seed": {
+        "42": {
+          "evaluation_count": 5,
+          "excessive_force_count": 0,
+          "geometric_failure_count": 0,
+          "mean_execution_time_s": 6.929199999999459,
+          "mean_final_depth_m": 0.010006268208553248,
+          "mean_final_lateral_error_m": 0.0005373796747927982,
+          "mean_peak_force_n": 0.6136698381570483,
+          "mean_physics_command_change_rad": 2.9312660449609647e-05,
+          "mean_successful_completion_time_s": 6.929199999999459,
+          "outcome_counts": {
+            "success": 5
+          },
+          "sensor_failure_count": 0,
+          "success_count": 5,
+          "success_rate": 1.0,
+          "timeout_count": 0,
+          "total_executed_updates": 218,
+          "total_modified_targets": 0,
+          "total_raw_limit_violations": 0,
+          "unsafe_action_count": 0,
+          "worst_peak_force_n": 0.6142616173756681
+        },
+        "43": {
+          "evaluation_count": 5,
+          "excessive_force_count": 0,
+          "geometric_failure_count": 0,
+          "mean_execution_time_s": 6.821599999999471,
+          "mean_final_depth_m": 0.010002793526431597,
+          "mean_final_lateral_error_m": 0.00024402556699971352,
+          "mean_peak_force_n": 0.6043586471452908,
+          "mean_physics_command_change_rad": 2.868068046097372e-05,
+          "mean_successful_completion_time_s": 6.821599999999471,
+          "outcome_counts": {
+            "success": 5
+          },
+          "sensor_failure_count": 0,
+          "success_count": 5,
+          "success_rate": 1.0,
+          "timeout_count": 0,
+          "total_executed_updates": 215,
+          "total_modified_targets": 0,
+          "total_raw_limit_violations": 0,
+          "unsafe_action_count": 0,
+          "worst_peak_force_n": 0.605140735486987
+        },
+        "44": {
+          "evaluation_count": 5,
+          "excessive_force_count": 0,
+          "geometric_failure_count": 0,
+          "mean_execution_time_s": 6.627599999999492,
+          "mean_final_depth_m": 0.010005408519615178,
+          "mean_final_lateral_error_m": 0.0005144915881649281,
+          "mean_peak_force_n": 0.6031943165053278,
+          "mean_physics_command_change_rad": 2.905012318551601e-05,
+          "mean_successful_completion_time_s": 6.627599999999492,
+          "outcome_counts": {
+            "success": 5
+          },
+          "sensor_failure_count": 0,
+          "success_count": 5,
+          "success_rate": 1.0,
+          "timeout_count": 0,
+          "total_executed_updates": 210,
+          "total_modified_targets": 0,
+          "total_raw_limit_violations": 0,
+          "unsafe_action_count": 0,
+          "worst_peak_force_n": 0.6036726682593491
+        }
+      },
+      "representation": "P6_residual_position_only__H0",
+      "runtime": "R1_displacement_constrained",
+      "sensor_failure_count": 0,
+      "std_seed_success_rate": 0.0,
+      "success_count": 15,
+      "success_rate": 1.0,
+      "timeout_count": 0,
+      "total_executed_updates": 643,
+      "total_modified_targets": 0,
+      "total_raw_limit_violations": 0,
+      "training_seed_count": 3,
+      "unsafe_action_count": 0,
+      "worst_peak_force_n": 0.6142616173756681
+    }
+  ],
+  "development_seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "force_limit_n": 50.0,
+  "held_out_scenarios_used_for_selection": false,
+  "held_out_test_used_for_selection": false,
+  "historical_checkpoint_sha256": "d3497a3438e183130a66646856fc59c3bc406b4663add17b450791558f2c21b9",
+  "issue": 126,
+  "model_config": {
+    "action_dim": 7,
+    "activation": "relu",
+    "hidden_dims": [
+      256,
+      256,
+      256
+    ],
+    "observation_dim": 10,
+    "seed": 42
+  },
+  "model_config_seed_is_per_checkpoint": true,
+  "representation": {
+    "action_mode": "residual",
+    "name": "P6_residual_position_only",
+    "observation_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      14,
+      15,
+      16
+    ],
+    "observation_std_floor": [
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.001,
+      0.001,
+      0.001,
+      0.1,
+      0.1,
+      0.1,
+      0.001,
+      0.001,
+      0.001
+    ]
+  },
+  "runtime": {
+    "max_target_displacement_rad": null,
+    "name": "R0_raw",
+    "observation_clip": null,
+    "observation_std_floor": null,
+    "project_actuator_limits": false,
+    "replace_wrench_with_mean": false
+  },
+  "schema_version": 1,
+  "selected_configuration": "P6_residual_position_only__H0",
+  "selection_rule": [
+    "Maximum shifted raw success rate",
+    "Minimum force and unsafe-action failures",
+    "Minimum sensor failures",
+    "Maximum worst-seed success rate",
+    "Minimum mean execution time",
+    "Deterministic configuration-name tie break"
+  ],
+  "selection_rule_finalized_after_development": true,
+  "selection_status": "frozen_for_held_out_evaluation",
+  "source_summary_sha256": {
+    "development": "7a41d0adc63d22b01e06411eb6c1822504c210f75413a814ca35e47378decd07",
+    "historical_reproduction": "b089bb52a3d535c9bce40b936503b982855ae0e0488b5285ff63dce433a7e7f9",
+    "hyperparameter_evaluation": "123c15a1a5bda8bac9d9b47aaccb4d478e2d44d2766184e9b1561f2430ff021c",
+    "hyperparameter_training": "82235c8e53704a2087363a6801c9c194f8cb4d41cf4f24b5d52c1233e92068a5",
+    "representation_audit": "01abf5b42801953a71a69efa7d9bc140fa29855bda7051051e2623b8fa4762ac",
+    "representation_training": "734a880826e6e5fd7cdf6d036d0e3eaa8c6cac79043c602be352a29ff62f8089"
+  },
+  "timing": {
+    "horizon_ms": 8160,
+    "interpolation_ms": 100,
+    "name": "T5_interpolated_160ms",
+    "physics_interval_ms": 2,
+    "policy_interval_ms": 160
+  },
+  "training_config": {
+    "batch_size": 256,
+    "device": "cpu",
+    "learning_rate": 0.0003,
+    "loss_name": "huber",
+    "max_epochs": 50,
+    "max_grad_norm": 1.0,
+    "min_delta": 0.0001,
+    "patience": 10
+  },
+  "training_seeds": [
+    42,
+    43,
+    44
+  ]
+}
