@@ -1,0 +1,32 @@
+[
+  {
+    "artifact_name": "P6_H0_seed_43__xy_025__seed-127120.json.gz",
+    "artifact_sha256": "6f701768180ab1b8121f541e082cba3ec997ba4668abc5d2977f3342a065be74",
+    "evaluation_id": "P6_H0_seed_43__xy_025__seed-127120",
+    "stage": "primary"
+  },
+  {
+    "artifact_name": "P6_H0_seed_42__xy_100__seed-127745.json.gz",
+    "artifact_sha256": "0f849328d568ed25dac092ee092aeadc5bae4f69a042b15b3370546175679e58",
+    "evaluation_id": "P6_H0_seed_42__xy_100__seed-127745",
+    "stage": "primary"
+  },
+  {
+    "artifact_name": "P6_H0_seed_43__xy_100__seed-127744.json.gz",
+    "artifact_sha256": "a980b849e030a52bf407c29b0de0e198688fc7810a6e6cd5c55ed1f86fe6f28d",
+    "evaluation_id": "P6_H0_seed_43__xy_100__seed-127744",
+    "stage": "extended"
+  },
+  {
+    "artifact_name": "P6_H0_seed_44__xy_200__seed-128120.json.gz",
+    "artifact_sha256": "3a006a4333a7b982621b9eafd60ca9ecd3a6d1cc1a7f5e9055210a8f586b7a75",
+    "evaluation_id": "P6_H0_seed_44__xy_200__seed-128120",
+    "stage": "extended"
+  },
+  {
+    "artifact_name": "P6_H0_seed_42__xy_200__seed-128020.json.gz",
+    "artifact_sha256": "2a22debf967abcf1e54007cbf1b1b84cc34954ecfe86965f1d564d8ec5bd94e7",
+    "evaluation_id": "P6_H0_seed_42__xy_200__seed-128020",
+    "stage": "extended"
+  }
+]

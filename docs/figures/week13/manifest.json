@@ -1,0 +1,78 @@
+{
+  "development_evaluations": 195,
+  "development_outcome_counts": {
+    "0": 19,
+    "2": 1,
+    "3": 2,
+    "5": 17
+  },
+  "figure_count": 8,
+  "files": {
+    "01_primary_robustness.svg": "ab42a7b7d55f11f529f7c932d4ab1a3b9d4cbf8857d8882c4bb3e4976b1d24ac",
+    "02_horizon_sensitivity.svg": "becc2422699b46fdc234da28401de4b4d4d7de75ebb312a912109569efc22c4c",
+    "03_failure_outcomes.svg": "42fa0865fadec7503a6893cbafcfa226bc9d350a37d37e689005cc1fde655810",
+    "04_normalized_loss_vs_success.svg": "245a837a0c8229d672383382798036cbbbf71623e1fdda4d3a9ebeae30401282",
+    "05_physical_mae_vs_success.svg": "5d12f9b96d6973c050363f334b5da39d542610694522a0d2ec6c92ef91ef9acb",
+    "06_representative_trajectories.svg": "3fd8fb43bd3458a029f459bd7ec7773d260a5fa68996e8447bda61cdf7b477cf",
+    "07_normalized_feature_evolution.svg": "c9f3de4d6e1ff81d6c88d0c459616ec66e7a6328a74be98ee72cfedbefd81d7b",
+    "08_excessive_depth.svg": "cee298455879330963bf135ab83b5dca94d02af5ee22def48a6157674ebde609",
+    "offline_online_data.json": "bddb51c7fce9be25886218a6eb15bba7d1978f3ca017859d82345511a84710ed",
+    "trajectory_examples.json": "39660f4864ed12996b00a284803c9ef5d58a7fcdbca26d8b88559d3b9e68c9f0"
+  },
+  "limitations": [
+    "Normalized losses are representation-specific.",
+    "Offline/online comparison uses development scenarios.",
+    "Intervals describe fixed checkpoints, not training populations.",
+    "Primary and extended episodes are not independent samples.",
+    "Trajectory examples follow the recorded median-depth rule.",
+    "Goal-space errors are not expert-relative imitation errors.",
+    "Wrist force does not establish collision-specific causes."
+  ],
+  "matplotlib_version": "3.11.2",
+  "numpy_version": "2.5.2",
+  "offline_online_training_runs": 39,
+  "plotting_source_sha256": "57a77df3997886b5a5482076584b224cc0aef8fbc90aa8d246d6130b4178485f",
+  "representative_trajectories": [
+    {
+      "artifact_name": "P6_H0_seed_43__xy_025__seed-127120.json.gz",
+      "artifact_sha256": "6f701768180ab1b8121f541e082cba3ec997ba4668abc5d2977f3342a065be74",
+      "evaluation_id": "P6_H0_seed_43__xy_025__seed-127120",
+      "stage": "primary"
+    },
+    {
+      "artifact_name": "P6_H0_seed_42__xy_100__seed-127745.json.gz",
+      "artifact_sha256": "0f849328d568ed25dac092ee092aeadc5bae4f69a042b15b3370546175679e58",
+      "evaluation_id": "P6_H0_seed_42__xy_100__seed-127745",
+      "stage": "primary"
+    },
+    {
+      "artifact_name": "P6_H0_seed_43__xy_100__seed-127744.json.gz",
+      "artifact_sha256": "a980b849e030a52bf407c29b0de0e198688fc7810a6e6cd5c55ed1f86fe6f28d",
+      "evaluation_id": "P6_H0_seed_43__xy_100__seed-127744",
+      "stage": "extended"
+    },
+    {
+      "artifact_name": "P6_H0_seed_44__xy_200__seed-128120.json.gz",
+      "artifact_sha256": "3a006a4333a7b982621b9eafd60ca9ecd3a6d1cc1a7f5e9055210a8f586b7a75",
+      "evaluation_id": "P6_H0_seed_44__xy_200__seed-128120",
+      "stage": "extended"
+    },
+    {
+      "artifact_name": "P6_H0_seed_42__xy_200__seed-128020.json.gz",
+      "artifact_sha256": "2a22debf967abcf1e54007cbf1b1b84cc34954ecfe86965f1d564d8ec5bd94e7",
+      "evaluation_id": "P6_H0_seed_42__xy_200__seed-128020",
+      "stage": "extended"
+    }
+  ],
+  "schema_version": 1,
+  "source_sha256": {
+    "depth": "54ccb132e31769382adf1bb81be26553001e8fb70ff6c9f7708f7432d433d16f",
+    "development": "7a41d0adc63d22b01e06411eb6c1822504c210f75413a814ca35e47378decd07",
+    "primary": "9d8f726cb902ad93da0dc246b9fb828f07b66bc9e92a13911a40bff34585d8fc",
+    "recovery": "2bca26ab8cb8d7e11c487e21fab893add25993755f99b80475544d30c19e1357",
+    "search": "82235c8e53704a2087363a6801c9c194f8cb4d41cf4f24b5d52c1233e92068a5",
+    "training": "734a880826e6e5fd7cdf6d036d0e3eaa8c6cac79043c602be352a29ff62f8089",
+    "trajectory": "9e63361c3bc87691a57b73032aad3e7d7d1c43a9195846555a754b6613fb3f12",
+    "tuned": "123c15a1a5bda8bac9d9b47aaccb4d478e2d44d2766184e9b1561f2430ff021c"
+  }
+}
