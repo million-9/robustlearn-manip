@@ -1,0 +1,930 @@
+{
+  "acceptance_document_sha256": "c14f2658ee2499aab13dfeda36294b5a7e6a42fe7f7518bfb27a04a4580ad6d0",
+  "artifact_root": "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139",
+  "base_commit": "7428bae6fec10d42d5ef433f8bf5bc386cbb3b28",
+  "contract_definitions_sha256": "2f52f54211e38193b69d6beecc3eb2d6700a7e1b99a2de79564ed7eb07c100c7",
+  "current_contracts": {
+    "actions": {
+      "absolute": {
+        "contract": {
+          "absolute_target": "seven_arm_actuator_position_targets",
+          "action_version": "v2_joint_target_action_1",
+          "dimension": 7,
+          "execution": "external_monitored_runtime",
+          "implicit_clipping": false,
+          "joint_order": "panda_arm_joint_order",
+          "mode": "absolute",
+          "normalization": "external_training_only_contract",
+          "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+          "physical_conversion_dtype": "float64",
+          "previous_target_is_residual_reference": false,
+          "residual_reference": null,
+          "schema_version": 1,
+          "unit": "rad"
+        },
+        "sha256": "ab1404e79fe8e0d1d7811e249e5c53dc30a07b63215b21e5034ccca28227f810"
+      },
+      "residual": {
+        "contract": {
+          "absolute_target": "seven_arm_actuator_position_targets",
+          "action_version": "v2_joint_target_action_1",
+          "dimension": 7,
+          "execution": "external_monitored_runtime",
+          "implicit_clipping": false,
+          "joint_order": "panda_arm_joint_order",
+          "mode": "residual",
+          "normalization": "external_training_only_contract",
+          "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+          "physical_conversion_dtype": "float64",
+          "previous_target_is_residual_reference": false,
+          "residual_reference": "canonical_observation_joint_positions_0_to_6",
+          "schema_version": 1,
+          "unit": "rad"
+        },
+        "sha256": "6f0a746e9220a5088ae35194416304aa765d802054adc3856bae3ffba9d80e40"
+      }
+    },
+    "actuator_context": {
+      "contract": {
+        "actuator_context_version": "v2_actuator_context_1",
+        "arm_actuator_dimension": 7,
+        "arm_bounds": "derived_using_ordered_arm_mapping",
+        "arm_mapping": "ordered_panda_arm_actuator_ids",
+        "bounds": "inclusive_full_actuator_command_limits",
+        "configuration_fingerprint": "canonical_json_sha256",
+        "full_actuator_dimension": 8,
+        "implicit_clipping": false,
+        "schema_version": 1
+      },
+      "sha256": "4cc3a455151f0e75059272a518dfbe887931b24e843bf90357eb1781df70c067"
+    },
+    "execution": {
+      "contract": {
+        "action_contract_sha256": {
+          "absolute": "ab1404e79fe8e0d1d7811e249e5c53dc30a07b63215b21e5034ccca28227f810",
+          "residual": "6f0a746e9220a5088ae35194416304aa765d802054adc3856bae3ffba9d80e40"
+        },
+        "actuator_context_contract_sha256": "4cc3a455151f0e75059272a518dfbe887931b24e843bf90357eb1781df70c067",
+        "arrival_interrupts_policy_schedule": true,
+        "boundary_actuator_context": "immutable_full_configuration",
+        "execution_exception": "invalidate_and_require_reset",
+        "execution_version": "v2_monitored_execution_3",
+        "hardware_safety_validated": false,
+        "implicit_clipping": false,
+        "interpolation": "historical_validated_command_scheduler",
+        "interpolation_steps": 50,
+        "invalid_action": "reject_and_invalidate",
+        "invalid_boundary_capture": "exclude_from_valid_transitions",
+        "invalidation_boundary": "withdraw_current_observation",
+        "maximum_episode_steps": 12000,
+        "monitoring": "every_physics_boundary_including_reset",
+        "non_arm_actuators": "preserve_previous_command",
+        "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+        "physics_accounting": "observed_simulator_time_advancement",
+        "physics_steps_per_policy_update": 80,
+        "recorded_command_validation": "before_monitor_evaluation",
+        "schedule_start": "last_applied_full_actuator_command",
+        "schema_version": 1,
+        "stale_observation": "reject_and_invalidate",
+        "task_profile_sha256": "538e3ae76077a7ed9eef38a131b00f6713bb30be804913dcf0b341d15caffeb5",
+        "telemetry_contract_sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e",
+        "terminal_hold": "last_applied_full_command_at_arrival",
+        "termination_contract_sha256": "c8e45abe72984be5cf4ac4a9d586da00d604450ab4ce5d4a9898b4a0ae91829e",
+        "training_label_acceptance": false,
+        "unexpected_time_advancement": "explicit_accounting_uncertainty"
+      },
+      "sha256": "9ce10b81435ca1fc5a44fefa3ca908253346bf1e29b2b530d24d9a4c3182ee5e"
+    },
+    "expert": {
+      "contract": {
+        "action_contract_sha256": {
+          "absolute": "ab1404e79fe8e0d1d7811e249e5c53dc30a07b63215b21e5034ccca28227f810",
+          "residual": "6f0a746e9220a5088ae35194416304aa765d802054adc3856bae3ffba9d80e40"
+        },
+        "actuator_configuration_binding": "exact_boundary_correspondence",
+        "actuator_context_contract_sha256": "4cc3a455151f0e75059272a518dfbe887931b24e843bf90357eb1781df70c067",
+        "candidate_semantics": "structural_not_physical_acceptance",
+        "compatibility_representation": "P6_residual_position_only",
+        "execution_contract_sha256": "9ce10b81435ca1fc5a44fefa3ca908253346bf1e29b2b530d24d9a4c3182ee5e",
+        "expert_algorithm": "historical_screened_recovery_expert",
+        "expert_configuration": {
+          "alignment_tolerance_m": 0.0003,
+          "axial_recovery_force_n": 10.0,
+          "damping": 0.05,
+          "insertion_lateral_step_m": 0.0002,
+          "insertion_step_m": 0.001,
+          "lateral_recovery_force_n": 5.0,
+          "lateral_step_m": 0.001,
+          "maximum_angular_step_rad": 0.03490658503988659,
+          "maximum_joint_step_rad": 0.03,
+          "maximum_tracking_error_rad": 0.03,
+          "orientation_tolerance_rad": 0.008726646259971648,
+          "retreat_clearance_m": 0.003,
+          "retreat_lateral_threshold_m": 0.0008,
+          "retreat_orientation_threshold_rad": 0.017453292519943295,
+          "retreat_step_m": 0.001
+        },
+        "expert_label_version": "v2_screened_expert_candidate_3",
+        "expert_state_source": "same_detached_execution_boundary",
+        "implicit_clipping": false,
+        "label_actuator_context_sha256": true,
+        "live_simulator_access": false,
+        "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+        "privileged_contact_information": "expert_only",
+        "query_phase": "approach_only",
+        "schema_version": 1,
+        "screening_configuration": {
+          "loaded_contact_threshold_n": 0.01,
+          "maximum_loaded_depth_m": 0.015,
+          "maximum_loaded_lateral_error_m": 0.0015,
+          "maximum_peg_normal_load_n": 25.0
+        },
+        "task_profile_sha256": "538e3ae76077a7ed9eef38a131b00f6713bb30be804913dcf0b341d15caffeb5",
+        "telemetry_contract_sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e",
+        "termination_contract_sha256": "c8e45abe72984be5cf4ac4a9d586da00d604450ab4ce5d4a9898b4a0ae91829e",
+        "training_label_acceptance": false
+      },
+      "sha256": "f8713852c2d27c1953e6743a1d2e867e9a47e7270cc465ae9efaf575ea41aba1"
+    },
+    "observation": {
+      "contract": {
+        "detached_timestamp_validation": true,
+        "detached_values": "exact_float32_roundtrip",
+        "dimension": 33,
+        "dtype": "float32",
+        "features": [
+          {
+            "name": "current_joint_position",
+            "source": "current_integrated_state",
+            "start": 0,
+            "stop": 7,
+            "unit": "rad"
+          },
+          {
+            "name": "current_joint_velocity",
+            "source": "current_integrated_state",
+            "start": 7,
+            "stop": 14,
+            "unit": "rad/s"
+          },
+          {
+            "frame": "world",
+            "name": "receptacle_center_minus_peg_tip",
+            "source": "current_kinematics",
+            "start": 14,
+            "stop": 17,
+            "unit": "m"
+          },
+          {
+            "frame": "world",
+            "name": "sampled_wrist_force",
+            "source": "original_transition_telemetry",
+            "start": 17,
+            "stop": 20,
+            "unit": "N"
+          },
+          {
+            "frame": "world",
+            "name": "sampled_wrist_torque",
+            "source": "original_transition_telemetry",
+            "start": 20,
+            "stop": 23,
+            "unit": "Nm"
+          },
+          {
+            "convention": "robustlearn.dagger_recovery_expert.square_peg_orientation_correction",
+            "frame": "world",
+            "name": "square_peg_orientation_error",
+            "source": "current_kinematics",
+            "start": 23,
+            "stop": 26,
+            "symmetry": "nearest_fourfold_equivalent_rotation",
+            "unit": "rad"
+          },
+          {
+            "name": "previous_arm_targets",
+            "source": "last_applied_arm_actuator_controls",
+            "start": 26,
+            "stop": 33,
+            "unit": "rad"
+          }
+        ],
+        "hardware_availability_validated": false,
+        "observation_version": "v2_o33_2",
+        "privileged_contact_features": false,
+        "reset_wrench_source": "reset_forward_initialization",
+        "sampling_semantics": "dual_source_not_simultaneous",
+        "schema_version": 1,
+        "telemetry_contract_sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e",
+        "tracking_error": "previous_targets_minus_current_joint_positions"
+      },
+      "sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206"
+    },
+    "telemetry": {
+      "contract": {
+        "command_source": "last_applied_actuator_controls",
+        "contact_source": "original_cached_transition_contacts",
+        "integrator": "implicitfast",
+        "joint_state_source": "current_integrated_qpos_qvel",
+        "kinematic_source": "post_integration_scratch_kinematics_compos",
+        "measurement_timestamp_semantics": "transition_evaluation_configuration_not_hardware_timestamp",
+        "physics_timestep_s": 0.002,
+        "reset_source": "reset_forward_initialization",
+        "sampling_semantics": "explicit_dual_source_not_simultaneous",
+        "schema_version": 1,
+        "scratch_dynamics_recomputation": false,
+        "telemetry_version": "v2_dual_source_telemetry_1",
+        "transition_joint_source": "cached_pre_integration_sensors",
+        "wrench_rotation_source": "original_cached_wrist_rotation",
+        "wrench_source": "original_cached_transition_sensordata"
+      },
+      "sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e"
+    },
+    "termination": {
+      "contract": {
+        "base_task_profile_sha256": "538e3ae76077a7ed9eef38a131b00f6713bb30be804913dcf0b341d15caffeb5",
+        "dwell_counting": "elapsed_physics_intervals",
+        "hardware_safety_validated": false,
+        "monitoring_scope": "sampled_simulation_boundaries",
+        "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+        "physics_timestep_s": 0.002,
+        "qualification_loss": "terminate_failure",
+        "schema_version": 1,
+        "stop_precedence": [
+          "invalid_state",
+          "excessive_depth",
+          "force_limit",
+          "unintended_loaded_contact",
+          "lateral_failure",
+          "orientation_unqualified_arrival",
+          "qualified_arrival_lost",
+          "success",
+          "episode_horizon",
+          "terminal_hold_budget"
+        ],
+        "success_precedes_timeout": true,
+        "telemetry_contract_sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e",
+        "terminal_hold": "preserve_last_applied_full_command",
+        "termination_version": "v2_orientation_settled_termination_1",
+        "thresholds": {
+          "dwell_steps": 80,
+          "failure_lateral_error_m": 0.0022,
+          "loaded_contact_threshold_n": 0.01,
+          "maximum_angular_speed_rad_s": 0.008726646259971648,
+          "maximum_depth_m": 0.05,
+          "maximum_episode_steps": 12000,
+          "maximum_hold_steps": 500,
+          "maximum_linear_speed_m_s": 0.0005,
+          "maximum_wrist_force_n": 50.0,
+          "orientation_tolerance_rad": 0.008726646259971648,
+          "success_lateral_tolerance_m": 0.001,
+          "target_depth_m": 0.045
+        },
+        "velocity_threshold_loss": "reset_dwell"
+      },
+      "sha256": "c8e45abe72984be5cf4ac4a9d586da00d604450ab4ce5d4a9898b4a0ae91829e"
+    }
+  },
+  "dependency_issue": 133,
+  "dependency_pr": 138,
+  "development_closed_loop": {
+    "actuator_context_binding_present": false,
+    "combined_totals": {
+      "accepted_training_labels": 0,
+      "candidate_labels": 1096,
+      "execution_errors": 0,
+      "executions": 16,
+      "frozen_command_checks": 2842,
+      "physics_steps": 98510,
+      "query_nonmutation_checks": 1096,
+      "successful_executions": 16,
+      "uncaptured_physics_steps": 0,
+      "uncertain_attempts": 0
+    },
+    "prospective_validation": false,
+    "recovery_totals": {
+      "accepted_training_labels": 0,
+      "candidate_labels": 294,
+      "execution_errors": 0,
+      "executions": 4,
+      "expert_abstention_executions": 0,
+      "frozen_command_checks": 712,
+      "physics_steps": 32346,
+      "query_nonmutation_checks": 294,
+      "successful_executions": 4,
+      "uncaptured_physics_steps": 0,
+      "uncertain_attempts": 0
+    },
+    "standard_totals": {
+      "accepted_training_labels": 0,
+      "candidate_labels": 802,
+      "execution_errors": 0,
+      "executions": 12,
+      "expert_abstention_executions": 0,
+      "frozen_command_checks": 2130,
+      "physics_steps": 66164,
+      "query_nonmutation_checks": 802,
+      "successful_executions": 12,
+      "uncaptured_physics_steps": 0,
+      "uncertain_attempts": 0
+    }
+  },
+  "experimental_artifact_inventory": {
+    "actuator-context-validation-NFPX9n": {
+      "artifact_count": 9,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/actuator-context-validation-NFPX9n/context-tests.txt": "0424e2c59fb810985efaa98d408c24f5a792d24682aad2202a1f4e2a056500d7",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/actuator-context-validation-NFPX9n/contracts.json": "2f52f54211e38193b69d6beecc3eb2d6700a7e1b99a2de79564ed7eb07c100c7",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/actuator-context-validation-NFPX9n/mypy-production.txt": "6de57c7814104e6de9b6c70898a5f0e106413d679270d2dee07f3e93c936e234",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/actuator-context-validation-NFPX9n/mypy.txt": "fc409d91e6c781eb25a1ec1310b7fcb0086b74ed3aa2c415bcd73f884f23f07a",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/actuator-context-validation-NFPX9n/production-before.sha256": "56c35f9a2cf85fbad4e6032e8f516b04032e4b6f9e1a8c0148361f64aa0d4390",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/actuator-context-validation-NFPX9n/protected-v2-source.sha256": "af3dcc60e0041bbc19ddeed558c5a480431d666dda721a947999569a1b4bad58",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/actuator-context-validation-NFPX9n/ruff.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/actuator-context-validation-NFPX9n/test-before.py": "47554de7e1f51be6edd6210b9f4c839b894f2e39e98a219563ea3e0a74f0a219",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/actuator-context-validation-NFPX9n/v2-tests.txt": "981969d4269ef73defee94f52344c507cfc2b527ebb2046e89e6105bd8bb2cb4"
+      },
+      "manifest_sha256": "f8c6a4fd2018aeff760e8b4b8080b638eb25d7598c2390a16b675297298c0c37"
+    },
+    "contact-prefix-diagnostic-iKW8IJ": {
+      "artifact_count": 5,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/contact-prefix-diagnostic-iKW8IJ/contact_combined.json": "ba7da5d108be4ecbf4508590fb059acef67d48fbfcdac866a9682f9fcd2cc3bc",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/contact-prefix-diagnostic-iKW8IJ/contact_yaw.json": "8d6f9799b0b480504630204f056142b7268bd7c3e044d29188a94011758c9d72",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/contact-prefix-diagnostic-iKW8IJ/diagnose_contact_prefix.py": "e710ad969b9f03f9f27b684ac511d6b62f0c905cb7ba4a0cbc333164fceee569",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/contact-prefix-diagnostic-iKW8IJ/failed-experiment.sha256": "ff0ce52bd89fec1dc8cd4c02f732713e0e7e67a716b9777014e60fa2f2346fe2",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/contact-prefix-diagnostic-iKW8IJ/summary.json": "ec5c007b8d7de661632722d27bb6dbbb0613d46642a759d5eddacdf41fd84d09"
+      },
+      "manifest_sha256": "b33372075eabfefb22f7a52d673c46fee3ccd4890aacae9d2aa393b810e27964"
+    },
+    "controlled-observation-aliasing-2u8Vfv": {
+      "artifact_count": 3,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/controlled-observation-aliasing-2u8Vfv/controlled-aliasing.json": "7df3cf456435b5f291a19340e50b522576c0e4c4ec599c14ca3a959a7c567ab8",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/controlled-observation-aliasing-2u8Vfv/protocol.json": "e7b806a3d4d26469a2cb4e4374179c8de073a79ab459b584637524dd270e7b71",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/controlled-observation-aliasing-2u8Vfv/run_controlled_aliasing.py": "c22ebbdacfb83e20fb972e704402c29447eadeea61446ee354d20fd627aa5de7"
+      },
+      "manifest_sha256": "60e6b04864512cd0612a17d4ed16f97a70c27fce34f981d02a12521a312e191d"
+    },
+    "execution-accounting-hardening-xUEkfV": {
+      "artifact_count": 6,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/execution-accounting-hardening-xUEkfV/contracts.json": "4884a31de645ab08a4591a3c4ed1c8a855c8d2c3afee5af98298722008814585",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/execution-accounting-hardening-xUEkfV/execution-tests.txt": "5083e4f0931ebdf8b57ab04de8fa8a856a8eab6fe7737de405462c9e4ea140c4",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/execution-accounting-hardening-xUEkfV/mypy-production.txt": "b1d14a638cdcd6b7a7d5368e3cc2ca927b3e1f1b4e26cbe9b1844d7698aabdf2",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/execution-accounting-hardening-xUEkfV/mypy.txt": "8f3f4c0ebcb835e848682f2c6610a1bf32c86a993bdb626d9ff36e3a49408398",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/execution-accounting-hardening-xUEkfV/ruff.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/execution-accounting-hardening-xUEkfV/v2-tests.txt": "32b8e6551c1d701d1e1a0d5e5c777e02313b64b8c9d78962af8554ba4c602d51"
+      },
+      "manifest_sha256": "29576cba65a3285cf2cc6e698faf6b042e57cc660e619845a7e5a81dc5f541cc"
+    },
+    "expert-state-compatibility-Wav0gv": {
+      "artifact_count": 6,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/expert-state-compatibility-Wav0gv/combined_positive.json": "ded4eeec81017813e253ea0fb15b3dea0d684e360d8ddfa866d10f1587569165",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/expert-state-compatibility-Wav0gv/nominal.json": "08629e20492e3aad56d1c7a50db163ada6693578cc03b8d955d0572fa5dfcb4f",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/expert-state-compatibility-Wav0gv/protocol.json": "360cff0173de7c0c3b73c640cf743c914814055788db0e370ea254f85522b2c2",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/expert-state-compatibility-Wav0gv/run_expert_compatibility.py": "1a2df4748df74ffbff324429414298117566b7927c1806cf1fbf375dc09d4834",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/expert-state-compatibility-Wav0gv/summary.json": "348f7e10647676f82582f2bc496e329c30d763a790923d5444578ee0d7c65b37",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/expert-state-compatibility-Wav0gv/yaw_positive.json": "3e18f36ab4c02c80211d5a8d5b643d9fd28e064dad9d444248ef4f0c69095004"
+      },
+      "manifest_sha256": "b30f04649cce7b67eb87d312a1c65db48f502cd65a2972fae1b7c75ac2af7f14"
+    },
+    "kinematics-synchronization-HSP7jW": {
+      "artifact_count": 6,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/kinematics-synchronization-HSP7jW/combined_positive.json": "ee83796efbf431d40cf74604255cc9547b6cd21a9c52a8c48b5890e76b34da43",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/kinematics-synchronization-HSP7jW/nominal.json": "e6adb3eebf7fe251aa15914aa30ffe14cdc395af3e37d4a4a7c13b538563eaab",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/kinematics-synchronization-HSP7jW/protocol.json": "361abc7a4cb293f2e6f0a3e1e77bfd4cbfa278f4da1a65305d713bca2b38646a",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/kinematics-synchronization-HSP7jW/run_kinematics_comparison.py": "2ea0c6886ccec2ff87ece811cd0b00beacc54c46629369122fd1aa0d104fe6fa",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/kinematics-synchronization-HSP7jW/summary.json": "fadc7ddf8a6f9e8391831cfaebc71a13fd9a01ed2fbfa046a3ad87cca6666c77",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/kinematics-synchronization-HSP7jW/yaw_positive.json": "a026c84a58198794e80a447e4fb5f91af0c53b84801df9c6bf4354e197eda7b5"
+      },
+      "manifest_sha256": "e56e8d6d6e1e3bb10d7f28a602ac66ff99e4ca03d60abebc009bf28c3ed6f3e9"
+    },
+    "observation-investigation-sAzKKt": {
+      "artifact_count": 3,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/observation-investigation-sAzKKt/observation-investigation.json": "fcce4dfd2f683ce8446378f6444b89f3b3a0424f4ffcc075329fb9f722cc6967",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/observation-investigation-sAzKKt/protocol.json": "be5265cf091d7932a998d7a0e19298ac657b141fb6e7a6c8bff136dab0c55a46",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/observation-investigation-sAzKKt/run_observation_investigation.py": "098b1f6c4b1ffb3840f913ffa25b7d41a87c84a0a8daad87f7de0e113d300112"
+      },
+      "manifest_sha256": "53185a9ebb7d62664d5dbf6cae523090e3bbae94af90bb01f9fb2df8a9864cfe"
+    },
+    "orientation-aware-settling-Y8GHlD": {
+      "artifact_count": 11,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/orientation-aware-settling-Y8GHlD/combined_negative.json": "428b58f6282070ff7b10c0c07b25a7b6004332237ed7dbde01f9e2f12c31a8f7",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/orientation-aware-settling-Y8GHlD/combined_positive.json": "1bb88d212706beb2ba1e6c447ee5e94381d49cab212f7b144e18a656c070064e",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/orientation-aware-settling-Y8GHlD/contact_combined.json": "38751028df4e3da1964a503e534b25b0184f5d0b40b6d0f489e24cc6f7bc6f40",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/orientation-aware-settling-Y8GHlD/contact_yaw.json": "b8d1decad1bac39594b84d876f75a4e3456ec0bc2a673df33fe3893eb920f1dc",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/orientation-aware-settling-Y8GHlD/nominal.json": "bb014d00bf4768d847882d4233a180ee05c5cfa00967022c55c0567f3a077638",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/orientation-aware-settling-Y8GHlD/protocol.json": "434982b7d90468334e3db635881fa6fe66f0fc80409728696d9db20902f85d9f",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/orientation-aware-settling-Y8GHlD/run_orientation_aware_settling.py": "af4ffca948f44e297ed6a5d9093ead49ef224f0a9b4a4bd88e40ffe615eba52e",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/orientation-aware-settling-Y8GHlD/summary.json": "24ab9e3729f418b2e9f051b5952fd2bccebdd00d43c1705910d148e0a1941b64",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/orientation-aware-settling-Y8GHlD/translation.json": "3ecf0a61032e294d706ff724927cf3f2a8b03a5de6759669304195d22074f897",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/orientation-aware-settling-Y8GHlD/yaw_negative.json": "35146b959e99f05d1193cb87e9208109181f39b19dc23d7b4a2cf3ef99bcfa80",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/orientation-aware-settling-Y8GHlD/yaw_positive.json": "8197d5530fb30897a9e29ca613fc2f44bfb94955bda50b79fe24d964fde7df3f"
+      },
+      "manifest_sha256": "51f1960c782dc99ad0f4b388e2bd46aa4325aa77cd2fb7f677f22e65ad63c07c"
+    },
+    "permanent-integration-tests-HVqjA7": {
+      "artifact_count": 6,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/permanent-integration-tests-HVqjA7/integration-tests.txt": "77be1e5345af87a5ddea3dd51b2f7ed12b6c312ce6df90b3a5e0adec24722011",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/permanent-integration-tests-HVqjA7/mypy-production.txt": "6de57c7814104e6de9b6c70898a5f0e106413d679270d2dee07f3e93c936e234",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/permanent-integration-tests-HVqjA7/mypy.txt": "59cc4d21606d1f60735af82101c6094ef4d27a1054cb5061988711c9db04c37e",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/permanent-integration-tests-HVqjA7/ruff.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/permanent-integration-tests-HVqjA7/screening-tests.txt": "d6a99717dccc1252e64cf615bfbd126392fbf01b9f40be92088046b6971de13b",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/permanent-integration-tests-HVqjA7/v2-tests.txt": "5a9ff1921b3583b6ef8dffa3763f9d7ad42fc39a359bfb4b3f9db54db0bf9844"
+      },
+      "manifest_sha256": "17a02c43522a9e7b3fde3320fdb22151e5f3a4a83a4c7fa6b6e24aee1fc71f20"
+    },
+    "production-closed-loop-8Xosf5": {
+      "artifact_count": 15,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/combined_negative__absolute.json": "ebbb701735f118eb1fbcd884cec21e0c43e69ba98387820a6015d88a3575cf69",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/combined_negative__residual.json": "5307878630c1f2bac77263267dfede3da3c6aefdf74eb8d51f220414f1c4e0cc",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/combined_positive__absolute.json": "7a87e5c30ba5457eda5f82ebb7f02e8863d52ea287a54265fe794a3a8c3769c8",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/combined_positive__residual.json": "4a461d07922ccbb1203cad5989b71f1c29af78fe84be48a5d9e81a567c78a3c1",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/nominal__absolute.json": "9d47e03ee2f15dff824770a43f9e16d7ff6f45fb7ddbf5bcb6d49da0bf85576c",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/nominal__residual.json": "d4ee51bca75e2e525df8633018ce38ebbd2177da293fb3b74187e22890a6fc33",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/protocol.json": "f10b5866c923b875f9eba9f050dc52a44b88d2adf612470473788eab1ceef2e8",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/run_production_closed_loop.py": "694e71524a956a314f85067f0095134f771d8f3f9ee0295e827aa8853fb1e13a",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/summary.json": "1b35a924d9a992c3c5e6e59b6c8bc8aee76de684fc97da93497d52f599efa408",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/translation__absolute.json": "47c39ba57748b72445b8ad83eda03e453dfec582f392638352ab665888f302d4",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/translation__residual.json": "1724e69be3fcfe22b8c3f2795341d410685c2265878dd6d50875381d5bf737ba",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/yaw_negative__absolute.json": "5b5967761914fc2793e4471f1377f695eeb135dd06292bd4a3d3a3b8518ffaf8",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/yaw_negative__residual.json": "b0acedd80b102a560b3c643232e093c3a112996665e56fca21894c4d6069e187",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/yaw_positive__absolute.json": "8a79a81f49e565195125dcd2bb6abde1b0d10e641e543c792a3909fda64ae999",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-closed-loop-8Xosf5/yaw_positive__residual.json": "f505beef62807906ec9b11549372e8df5600f774be984456db6cf954643376bd"
+      },
+      "manifest_sha256": "9afdfbb3db572a2bb4ff5fb3eb5537ccd1df58f712a650b36fbddbbedc71563c"
+    },
+    "production-contact-recovery-final-tVWAWH": {
+      "artifact_count": 12,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-contact-recovery-final-tVWAWH/acceptance.json": "082f76f999d2feb3db85884c6a6a8c4477db5f4fb042cb49e7c1d028c7d3cb41",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-contact-recovery-final-tVWAWH/console.txt": "a5289e3f0c6636aa8a712dc2ca33362f8c917a68fd0b0a4eeeb65a34e7a7a533",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-contact-recovery-final-tVWAWH/contact_combined__absolute.json": "79a0829c3189b4c01ea4538e3d318cb0252c2c2ea1cc01283f0eda71e657ec3f",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-contact-recovery-final-tVWAWH/contact_combined__residual.json": "92318654840d85567b64cc3c4460d53c956712b371f4cadc1987a40cb3befe3f",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-contact-recovery-final-tVWAWH/contact_yaw__absolute.json": "555cbbb6aea5f5cba807a7d6b2861930b2672a6606c7ab59bf2e5c5ba6fd4874",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-contact-recovery-final-tVWAWH/contact_yaw__residual.json": "c335b9299681efa7e7a9a3d07d10952c6591f40cba5c13c9771e4fa37fdfdfdd",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-contact-recovery-final-tVWAWH/failed-experiment.sha256": "01c98f5fa7ecc88cff3d9173eec855ff2c5dad3134f660e52f9531ddc1e87b0d",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-contact-recovery-final-tVWAWH/handoff-selection.json": "9fce62cfee41ce3f9d07a4c9c76ec74c8a7ec56f1c8eca6de63c1e6bb566c65a",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-contact-recovery-final-tVWAWH/numerical-diagnostic.json": "a8eca382c74685b46e984ee6aa9fadee620c534e3f94a619c848d0adc18d6747",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-contact-recovery-final-tVWAWH/protocol.json": "f25682be5d1f3f8fa41513aeaee3b70b551f02429e06e5dac9325bcf27124f0c",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-contact-recovery-final-tVWAWH/run_production_contact_recovery.py": "d46f3c1035790a619eae2eaa2c4958add709e99855d96d1ca96b7fbb50d1e8c2",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-contact-recovery-final-tVWAWH/summary.json": "f29866100d49e1467c0f57d7a20cc10556daf4b8debdaedc5ee60a042d8cd209"
+      },
+      "manifest_sha256": "448e2331f7b7d79c20537fbbd4418e813b52311a50be139ccca0bec73816a46f"
+    },
+    "production-telemetry-replay-dIhWhM": {
+      "artifact_count": 6,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-telemetry-replay-dIhWhM/combined_positive.json": "2c5131c4591504206e5da32f0fc33d8b5ce47f97099a5ba93708b86f42272a24",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-telemetry-replay-dIhWhM/nominal.json": "9d1f64aa8786897cbf13018d0fa51689a62977ed49c2603cc0afea5fb6ca27b4",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-telemetry-replay-dIhWhM/protocol.json": "b82fb2c82977d97717475b09100c2126ce94e118783331f24ed6cfa0f9b473ff",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-telemetry-replay-dIhWhM/run_production_telemetry_replay.py": "26209734232685c8f63b662eccfa7696bc51ef49b685ae4ec2548ab3b4cfe632",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-telemetry-replay-dIhWhM/summary.json": "f4023cf2b27cd5b986ca123460fce24a3bde35d79ef49b62299bf9215d6c7587",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/production-telemetry-replay-dIhWhM/yaw_positive.json": "e2b01c710c9a13bf97eb8afd7901b5ebbdd774fe6e455e9717170f0d09cd565a"
+      },
+      "manifest_sha256": "a0038ade9761d6664c9facd736f4eb7220a7751d239d44c1c0864b96c26bb9cb"
+    },
+    "settling-feasibility-fbfqby": {
+      "artifact_count": 5,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/settling-feasibility-fbfqby/H0_previous_command.json": "2e0ae1111d7b4b5d958c4f7bee2a6cbcd9c988c4fe617582bf4cf49a9738c62c",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/settling-feasibility-fbfqby/H1_measured_position.json": "e3ae221ae757ee59a4c11523e6a1ea57443e78c993278ec8c33c4712cbbda275",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/settling-feasibility-fbfqby/protocol.json": "4a11e523e64b879a1f9b93c9391358b64694d93ab3b814257806c0f40ab522c0",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/settling-feasibility-fbfqby/run_settling_feasibility.py": "7baccd1dfc637a76d9546739a176f31813d2aa18f82ca3dc649c871768c67799",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/settling-feasibility-fbfqby/summary.json": "db86f982c8a89d4ec5040d8a6abfc0d181351761d34c7f7d44ee32de8d7b720e"
+      },
+      "manifest_sha256": "ca848c416baecdadf852f64a930e5b2e1e1ed9ef266ae7fa30a07c995bb4984d"
+    },
+    "telemetry-comparison-nH4ryv": {
+      "artifact_count": 6,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/telemetry-comparison-nH4ryv/combined_positive.json": "7e66873a1caa5a01d8cc06b07e7c4605613df29ed37b0a900c6a6daf880637f5",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/telemetry-comparison-nH4ryv/nominal.json": "d8f7eda28b73464a6db30ba684fae93d03b99d753dddd43d46198de4f28417f1",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/telemetry-comparison-nH4ryv/protocol.json": "02d5ebe6551d076004d95c7ba587f5a73f7342332ba2b04bc769513db3dc07ea",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/telemetry-comparison-nH4ryv/run_telemetry_comparison.py": "e5bd2e69ea4d0cad10848c52ec79f973937fa496d92a52f8105a378bea354575",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/telemetry-comparison-nH4ryv/summary.json": "493370c295f05fbed212b8da25e67fd1ff9e61ef721d11047e15633f0fb0b509",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/telemetry-comparison-nH4ryv/yaw_positive.json": "a0e2663cde3a3116e6bf914bd3b700601c26525b3e91048a388aed4fd4267a1a"
+      },
+      "manifest_sha256": "39c35720d9d03326efac13125e97ea553fc2ad27c770d8b254682de876cdc237"
+    },
+    "termination-contract-c6v33u": {
+      "artifact_count": 3,
+      "files": {
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/termination-contract-c6v33u/contract.json": "e82de83597a100b1738e3a8438802d322a32e1ebee55a1ee4d87d0a67aab59ab",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/termination-contract-c6v33u/recorded-validation.json": "43820147d948f84ea2df2a4f827d0d9515d81bd4789380a888d9bd1099dd7ed6",
+        "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/termination-contract-c6v33u/validate_recorded_termination.py": "e523043aef88352cf78bb8a1473640930387bc3ea7019c8ae12caa55e1c76578"
+      },
+      "manifest_sha256": "068d90c6fd88d178762092d889c07d1430352579f986c1bc1b17b0f6b5427b0f"
+    }
+  },
+  "final_documentation_update": {
+    "contract_definitions_modified": false,
+    "previous_document_sha256": "6e063995e18b7fde9d1597124b8cceb3479f02d3875caa07d19b3259b0a06a2b",
+    "previous_manifest_sha256": "cfe798806cb1e550c9231b09853b69f2d339e3ff91664e0c95256e16ac03fcb7",
+    "production_source_modified": false,
+    "scope": "record_completed_local_validation",
+    "test_source_modified": false
+  },
+  "historical_closed_loop_contracts": {
+    "actions": {
+      "absolute": {
+        "contract": {
+          "absolute_target": "seven_arm_actuator_position_targets",
+          "action_version": "v2_joint_target_action_1",
+          "dimension": 7,
+          "execution": "external_monitored_runtime",
+          "implicit_clipping": false,
+          "joint_order": "panda_arm_joint_order",
+          "mode": "absolute",
+          "normalization": "external_training_only_contract",
+          "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+          "physical_conversion_dtype": "float64",
+          "previous_target_is_residual_reference": false,
+          "residual_reference": null,
+          "schema_version": 1,
+          "unit": "rad"
+        },
+        "sha256": "ab1404e79fe8e0d1d7811e249e5c53dc30a07b63215b21e5034ccca28227f810"
+      },
+      "residual": {
+        "contract": {
+          "absolute_target": "seven_arm_actuator_position_targets",
+          "action_version": "v2_joint_target_action_1",
+          "dimension": 7,
+          "execution": "external_monitored_runtime",
+          "implicit_clipping": false,
+          "joint_order": "panda_arm_joint_order",
+          "mode": "residual",
+          "normalization": "external_training_only_contract",
+          "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+          "physical_conversion_dtype": "float64",
+          "previous_target_is_residual_reference": false,
+          "residual_reference": "canonical_observation_joint_positions_0_to_6",
+          "schema_version": 1,
+          "unit": "rad"
+        },
+        "sha256": "6f0a746e9220a5088ae35194416304aa765d802054adc3856bae3ffba9d80e40"
+      }
+    },
+    "execution": {
+      "contract": {
+        "action_contract_sha256": {
+          "absolute": "ab1404e79fe8e0d1d7811e249e5c53dc30a07b63215b21e5034ccca28227f810",
+          "residual": "6f0a746e9220a5088ae35194416304aa765d802054adc3856bae3ffba9d80e40"
+        },
+        "arrival_interrupts_policy_schedule": true,
+        "execution_exception": "invalidate_and_require_reset",
+        "execution_version": "v2_monitored_execution_2",
+        "hardware_safety_validated": false,
+        "implicit_clipping": false,
+        "interpolation": "historical_validated_command_scheduler",
+        "interpolation_steps": 50,
+        "invalid_action": "reject_and_invalidate",
+        "invalid_boundary_capture": "exclude_from_valid_transitions",
+        "invalidation_boundary": "withdraw_current_observation",
+        "maximum_episode_steps": 12000,
+        "monitoring": "every_physics_boundary_including_reset",
+        "non_arm_actuators": "preserve_previous_command",
+        "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+        "physics_accounting": "observed_simulator_time_advancement",
+        "physics_steps_per_policy_update": 80,
+        "schedule_start": "last_applied_full_actuator_command",
+        "schema_version": 1,
+        "stale_observation": "reject_and_invalidate",
+        "task_profile_sha256": "538e3ae76077a7ed9eef38a131b00f6713bb30be804913dcf0b341d15caffeb5",
+        "telemetry_contract_sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e",
+        "terminal_hold": "last_applied_full_command_at_arrival",
+        "termination_contract_sha256": "c8e45abe72984be5cf4ac4a9d586da00d604450ab4ce5d4a9898b4a0ae91829e",
+        "training_label_acceptance": false,
+        "unexpected_time_advancement": "explicit_accounting_uncertainty"
+      },
+      "sha256": "c97563b7d9eab14f2513abde1eede2cf2729ea428e9896e5fba8dccfe8e0141d"
+    },
+    "expert": {
+      "contract": {
+        "action_contract_sha256": {
+          "absolute": "ab1404e79fe8e0d1d7811e249e5c53dc30a07b63215b21e5034ccca28227f810",
+          "residual": "6f0a746e9220a5088ae35194416304aa765d802054adc3856bae3ffba9d80e40"
+        },
+        "candidate_semantics": "structural_not_physical_acceptance",
+        "compatibility_representation": "P6_residual_position_only",
+        "execution_contract_sha256": "c97563b7d9eab14f2513abde1eede2cf2729ea428e9896e5fba8dccfe8e0141d",
+        "expert_algorithm": "historical_screened_recovery_expert",
+        "expert_configuration": {
+          "alignment_tolerance_m": 0.0003,
+          "axial_recovery_force_n": 10.0,
+          "damping": 0.05,
+          "insertion_lateral_step_m": 0.0002,
+          "insertion_step_m": 0.001,
+          "lateral_recovery_force_n": 5.0,
+          "lateral_step_m": 0.001,
+          "maximum_angular_step_rad": 0.03490658503988659,
+          "maximum_joint_step_rad": 0.03,
+          "maximum_tracking_error_rad": 0.03,
+          "orientation_tolerance_rad": 0.008726646259971648,
+          "retreat_clearance_m": 0.003,
+          "retreat_lateral_threshold_m": 0.0008,
+          "retreat_orientation_threshold_rad": 0.017453292519943295,
+          "retreat_step_m": 0.001
+        },
+        "expert_label_version": "v2_screened_expert_candidate_2",
+        "expert_state_source": "same_detached_execution_boundary",
+        "implicit_clipping": false,
+        "live_simulator_access": false,
+        "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+        "privileged_contact_information": "expert_only",
+        "query_phase": "approach_only",
+        "schema_version": 1,
+        "screening_configuration": {
+          "loaded_contact_threshold_n": 0.01,
+          "maximum_loaded_depth_m": 0.015,
+          "maximum_loaded_lateral_error_m": 0.0015,
+          "maximum_peg_normal_load_n": 25.0
+        },
+        "task_profile_sha256": "538e3ae76077a7ed9eef38a131b00f6713bb30be804913dcf0b341d15caffeb5",
+        "telemetry_contract_sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e",
+        "termination_contract_sha256": "c8e45abe72984be5cf4ac4a9d586da00d604450ab4ce5d4a9898b4a0ae91829e",
+        "training_label_acceptance": false
+      },
+      "sha256": "9e3e63396bc59ec16272754f4423a1e580e58185f0b9ce849578917c89e4272c"
+    },
+    "observation": {
+      "contract": {
+        "detached_timestamp_validation": true,
+        "detached_values": "exact_float32_roundtrip",
+        "dimension": 33,
+        "dtype": "float32",
+        "features": [
+          {
+            "name": "current_joint_position",
+            "source": "current_integrated_state",
+            "start": 0,
+            "stop": 7,
+            "unit": "rad"
+          },
+          {
+            "name": "current_joint_velocity",
+            "source": "current_integrated_state",
+            "start": 7,
+            "stop": 14,
+            "unit": "rad/s"
+          },
+          {
+            "frame": "world",
+            "name": "receptacle_center_minus_peg_tip",
+            "source": "current_kinematics",
+            "start": 14,
+            "stop": 17,
+            "unit": "m"
+          },
+          {
+            "frame": "world",
+            "name": "sampled_wrist_force",
+            "source": "original_transition_telemetry",
+            "start": 17,
+            "stop": 20,
+            "unit": "N"
+          },
+          {
+            "frame": "world",
+            "name": "sampled_wrist_torque",
+            "source": "original_transition_telemetry",
+            "start": 20,
+            "stop": 23,
+            "unit": "Nm"
+          },
+          {
+            "convention": "robustlearn.dagger_recovery_expert.square_peg_orientation_correction",
+            "frame": "world",
+            "name": "square_peg_orientation_error",
+            "source": "current_kinematics",
+            "start": 23,
+            "stop": 26,
+            "symmetry": "nearest_fourfold_equivalent_rotation",
+            "unit": "rad"
+          },
+          {
+            "name": "previous_arm_targets",
+            "source": "last_applied_arm_actuator_controls",
+            "start": 26,
+            "stop": 33,
+            "unit": "rad"
+          }
+        ],
+        "hardware_availability_validated": false,
+        "observation_version": "v2_o33_2",
+        "privileged_contact_features": false,
+        "reset_wrench_source": "reset_forward_initialization",
+        "sampling_semantics": "dual_source_not_simultaneous",
+        "schema_version": 1,
+        "telemetry_contract_sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e",
+        "tracking_error": "previous_targets_minus_current_joint_positions"
+      },
+      "sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206"
+    },
+    "telemetry": {
+      "contract": {
+        "command_source": "last_applied_actuator_controls",
+        "contact_source": "original_cached_transition_contacts",
+        "integrator": "implicitfast",
+        "joint_state_source": "current_integrated_qpos_qvel",
+        "kinematic_source": "post_integration_scratch_kinematics_compos",
+        "measurement_timestamp_semantics": "transition_evaluation_configuration_not_hardware_timestamp",
+        "physics_timestep_s": 0.002,
+        "reset_source": "reset_forward_initialization",
+        "sampling_semantics": "explicit_dual_source_not_simultaneous",
+        "schema_version": 1,
+        "scratch_dynamics_recomputation": false,
+        "telemetry_version": "v2_dual_source_telemetry_1",
+        "transition_joint_source": "cached_pre_integration_sensors",
+        "wrench_rotation_source": "original_cached_wrist_rotation",
+        "wrench_source": "original_cached_transition_sensordata"
+      },
+      "sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e"
+    },
+    "termination": {
+      "contract": {
+        "base_task_profile_sha256": "538e3ae76077a7ed9eef38a131b00f6713bb30be804913dcf0b341d15caffeb5",
+        "dwell_counting": "elapsed_physics_intervals",
+        "hardware_safety_validated": false,
+        "monitoring_scope": "sampled_simulation_boundaries",
+        "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+        "physics_timestep_s": 0.002,
+        "qualification_loss": "terminate_failure",
+        "schema_version": 1,
+        "stop_precedence": [
+          "invalid_state",
+          "excessive_depth",
+          "force_limit",
+          "unintended_loaded_contact",
+          "lateral_failure",
+          "orientation_unqualified_arrival",
+          "qualified_arrival_lost",
+          "success",
+          "episode_horizon",
+          "terminal_hold_budget"
+        ],
+        "success_precedes_timeout": true,
+        "telemetry_contract_sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e",
+        "terminal_hold": "preserve_last_applied_full_command",
+        "termination_version": "v2_orientation_settled_termination_1",
+        "thresholds": {
+          "dwell_steps": 80,
+          "failure_lateral_error_m": 0.0022,
+          "loaded_contact_threshold_n": 0.01,
+          "maximum_angular_speed_rad_s": 0.008726646259971648,
+          "maximum_depth_m": 0.05,
+          "maximum_episode_steps": 12000,
+          "maximum_hold_steps": 500,
+          "maximum_linear_speed_m_s": 0.0005,
+          "maximum_wrist_force_n": 50.0,
+          "orientation_tolerance_rad": 0.008726646259971648,
+          "success_lateral_tolerance_m": 0.001,
+          "target_depth_m": 0.045
+        },
+        "velocity_threshold_loss": "reset_dwell"
+      },
+      "sha256": "c8e45abe72984be5cf4ac4a9d586da00d604450ab4ce5d4a9898b4a0ae91829e"
+    }
+  },
+  "historical_source_sha256": {
+    "robustlearn/bc_control_runtime.py": "6a34c7aff59fc5cd874e3fa421fe2f1c3c8bb0e76bd43503e6a589d026e707f6",
+    "robustlearn/bc_representation.py": "13fc492d7e543db52a7d56e7fafe7842160bd02fbf7e8c86a6299cfc6ebefa48",
+    "robustlearn/bc_sim_adapter.py": "6be90709643bf66c9c8ed323b5bf9db90089d50234e2c7132208196dd0e2a2d4",
+    "robustlearn/config.py": "c3fa30af1a423426f995355b87d0f33df559ccc986484e8dd7a2bafba9cd7634",
+    "robustlearn/dagger_labels.py": "67750e2cc9a1ae6815af22b34770c4aef5ec30c4575cefadeb63734124b05f04",
+    "robustlearn/dagger_recovery_expert.py": "6eae60d505ef51d7e29193a0c00d8303ee910a47ef73f4b3d8e0d89a2dbdea96",
+    "robustlearn/dagger_recovery_screen.py": "3743453f93468d03ddcb6914b30c9372291359d7f0c661a457d5d131fe4bd5dc",
+    "robustlearn/dagger_recovery_state.py": "7b7227ff94c22040c14ca10d969649339362f78683361f153f92d4c040e85fef",
+    "robustlearn/envs/panda_insertion.py": "9b8b8a2d13eb70f6dfd756c0e686f7f3cdf44f4312f463d4e734627365d978ba",
+    "robustlearn/policy.py": "7133918e7a83b7a6425c3e8697548a2dcdfa7ef39d5ca44fcf390b96c8b101f2",
+    "robustlearn/sim/control.py": "f9a643693211824b7160a2232e5d48d9bac00144f2d2fa2564427ed3bc052aec",
+    "robustlearn/sim/sensing.py": "bcf0e60b7f59856c3c041661fc293fa8b2041307bf795a070f5dfb20dc81c68d",
+    "robustlearn/sim/shadow_kinematics.py": "e44efe4926f53ed50b556c838e30f67b1bbd6716904eb1365d41503c61b82549",
+    "robustlearn/sim/simulation.py": "571c60712586a77b4d47bccfcf76b17f49ae82c94e356a1fcca482355194639d",
+    "robustlearn/sim/task.py": "579ce2a57603ef9bfcf532f16e4b37340357418bd5974f0389af41cc120f7309",
+    "robustlearn/task_profiles.py": "98751b89561b837bf1d2945edf58dc99de06f89ec4ca83a3a8cec275d912a2af"
+  },
+  "issue": 139,
+  "limitations": [
+    "Development conditions are not prospective recovery evidence.",
+    "O33 retains demonstrated synthetic contact-dependent aliasing.",
+    "Hardware sensing and synchronization remain unverified.",
+    "No hardware safety certification is claimed.",
+    "Detached records are not cryptographically authenticated.",
+    "Exclusive simulator ownership remains a caller requirement.",
+    "No training labels are accepted by the expert interface.",
+    "Cross-platform exact terminal-step reproducibility is unverified.",
+    "No separate runtime peg-normal-load or wrist-torque limit."
+  ],
+  "permanent_integration": {
+    "actuator_context_binding_present": true,
+    "cases": [
+      {
+        "final_depth_mm": 45.369465,
+        "scenario": "nominal_absolute",
+        "terminal_step": 5208
+      },
+      {
+        "final_depth_mm": 45.371068,
+        "scenario": "combined_residual",
+        "terminal_step": 5686
+      },
+      {
+        "final_depth_mm": 45.370076,
+        "scenario": "loaded_yaw_absolute",
+        "terminal_step": 7768
+      },
+      {
+        "final_depth_mm": 45.37173,
+        "scenario": "loaded_combined_residual",
+        "terminal_step": 8405
+      }
+    ],
+    "dwell_intervals": 80,
+    "external_artifacts_required": false,
+    "passed": 4
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "robustlearn/v2_action.py": "733981b6a896f8daa732f7dc78b64858c5a59187f5c707038f4e8c4b7e90ca93",
+    "robustlearn/v2_actuator_context.py": "f2316a33558d8cbbd18cd85b8e0478535d4e037ba5eb456efdeccc909d79e0a1",
+    "robustlearn/v2_execution.py": "4d1da21789dcaa2da63aef396855d35f1c98f69b5bbeb8fe6f4f5fe6db13594e",
+    "robustlearn/v2_expert.py": "f604a435280d5fd6f1d7f7743fdafe4029782240bc25fa4c1eeb58aec1f6ab01",
+    "robustlearn/v2_observation.py": "c5a83f8858ae06ce979f0af19fb5a5200b6e0a95a0ce3b3023daf652a98a50f8",
+    "robustlearn/v2_telemetry.py": "b791b8d29ea9ec5a6b0aec793a348d6b0ce0475484b058d8ab1ad1c4aa0c4948",
+    "robustlearn/v2_termination.py": "4b0d65d2f6ca88e2439b153de6f25ec9452eb11fe56b61a0b07391d0cc68bfa7"
+  },
+  "status": "development_acceptance_local_validation_completed_ci_pending",
+  "test_sha256": {
+    "tests/integration/test_v2_learning_contract.py": "cd86559cb2182a1c9e83afe82bb50425f9caf658bd557f5cbac9f8ca1e3e12c7",
+    "tests/unit/test_v2_action.py": "2f4faef186c929a5d50f3d60759d134eb239cf44d6db4dd1693f2889aabb5fd5",
+    "tests/unit/test_v2_actuator_context.py": "47554de7e1f51be6edd6210b9f4c839b894f2e39e98a219563ea3e0a74f0a219",
+    "tests/unit/test_v2_contract_hardening.py": "a83f092d7c059d37f2424d41542090c2642736bd4ad865a6c582cfbcc7b0b207",
+    "tests/unit/test_v2_execution.py": "f08d325bcfdc797ccb2e4ecbab3f7600b0cd11e8dad3bf920c1ed81f4c5e424d",
+    "tests/unit/test_v2_expert.py": "2f9f3d98182b6523e64bd5e7de92cdbf556e48d7f301b9c74e70307d542056e1",
+    "tests/unit/test_v2_observation.py": "de564d25ca8510fae1b7c4e7d66f507d7b2ab5d2aa875432c74bd8dd47053195",
+    "tests/unit/test_v2_screening_rejection.py": "afca4d9fb1ee9bb35ae79cb45cd730b32ea5ad5f9be887381d53901bf3fc1265",
+    "tests/unit/test_v2_telemetry.py": "a1c07ef9ae6b035803c4578e77110010427c87da3f75ffffce2f36b232dbc51e",
+    "tests/unit/test_v2_termination.py": "a190d859e4da483869458ec3356c7d30df7892046c55f61d44d994822873d5bf"
+  },
+  "validation": {
+    "actuator_context_tests_passed": 27,
+    "ci_validation_pending": true,
+    "final_precommit_validation": {
+      "added_v2_integration_tests": 4,
+      "added_v2_unit_tests": 187,
+      "artifact_directory": "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue139/final-precommit-validation-Sijfvc",
+      "artifact_manifest_sha256": "c69ea578c5424a8c2b56f65d1769db796eeea5ca955f0e4b2f5311ef034e6f22",
+      "artifact_sha256": {
+        "contract-validation.txt": "89dba146388cb090ef3add09ea7bde939997b1d73a7851e864eae17c0fad03af",
+        "environment.txt": "92d1f14d5703c7233f99e1e45f56000343fe26da572d44dcc50200c412a4b5b3",
+        "intended-files.txt": "c9227611d2742d279efb12b52a52db641f6fe33b6578e5caba38dea6daeb55f7",
+        "issue139.json": "8fd7c691ab8d32771d039481d4b8c3950e9c5cb56b5c68e05fa52738aeae64ec",
+        "mypy-issue139.txt": "59cc4d21606d1f60735af82101c6094ef4d27a1054cb5061988711c9db04c37e",
+        "mypy-production.txt": "6de57c7814104e6de9b6c70898a5f0e106413d679270d2dee07f3e93c936e234",
+        "pytest.txt": "ea9114f42afd9105cf1034b3d0972e9604aac29ccc98aecb4cf92d35b6e60de7",
+        "ruff.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "validated-files.sha256": "545b1abbe904efb5ce99ac93f4ca51b148ac048bd8f2aec8e0100fe71cd638b4",
+        "validation-summary.json": "f02320739478f6be3c3218285e16396f87ba006d9e3291ecd2160d4a331e7d9e"
+      },
+      "environment": {
+        "cuda_available": false,
+        "gymnasium": "1.3.0",
+        "mujoco": "3.12.0",
+        "numpy": "2.5.2",
+        "pytest": "8.4.2",
+        "python": "3.12.3",
+        "pytorch": "2.15.0+cpu"
+      },
+      "expected_passed": 1696,
+      "expected_skipped": 3,
+      "expected_warnings": 4,
+      "full_pytest": {
+        "passed": 1696,
+        "skipped": 3,
+        "warnings": 4
+      },
+      "historical_passed_baseline": 1505,
+      "issue_specific_mypy_files": 17,
+      "local_python_validation_passed": true,
+      "production_mypy_files": 77,
+      "ruff_passed": true,
+      "validated_file_count": 23,
+      "warning_count_matches_baseline": true
+    },
+    "final_repository_validation_pending": false,
+    "production_mypy_files": 77,
+    "ruff_passed": true,
+    "screening_rejection_tests_passed": 5,
+    "strict_v2_mypy_files": 17,
+    "v2_integration_tests_passed": 4,
+    "v2_unit_tests_passed": 187
+  }
+}
