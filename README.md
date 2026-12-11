@@ -14,7 +14,7 @@ and runtime safety investigation around a Franka Panda manipulator.
 ![MoveIt 2](https://img.shields.io/badge/Planning-MoveIt_2-555555)
 ![MLflow](https://img.shields.io/badge/Tracking-MLflow-0194E2)
 
-**Current milestone:** Week 13 — Behaviour Cloning benchmark.
+**Current milestone:** Week 14 — Deep-insertion task and recovery expert validation.
 
 **Project maturity:** Validated simulation and classical ROS 2 manipulation
 infrastructure, with experimentally evaluated state-based learned policies.
@@ -31,6 +31,8 @@ remain future work.
 ---
 
 ## Experimental highlights
+
+### Historical 10 mm reference benchmarks
 
 | Metric | Measured result |
 |---|---:|
@@ -54,6 +56,36 @@ does not replace the primary frozen benchmark.
 All results are simulation-based.
 
 **Full report:** [Week 13 Behaviour Cloning acceptance report](docs/week13_bc_acceptance.md).
+
+### Week 14: 45 mm insertion and recovery feasibility
+
+The primary development objective has transitioned from 10 mm
+to 45 mm insertion. Historical datasets, checkpoints and benchmark
+results remain frozen under the original task definition.
+
+| Development experiment | Measured result |
+|---|---:|
+| Controlled orientation-qualified deep insertion | 6/6 |
+| Recovery from classical contact handoffs | 8/8 |
+| Frozen BC diagnostic rollouts on the deeper task | 24 |
+| Learner-visited expert candidate queries | 2,555 |
+| Selected learner-state physical recovery cases | 12 |
+| Successful conditional learner-state recoveries | 3/12 |
+| Successful recoveries within original episode budget | 2/12 |
+| Candidates retained by provisional screening | 1,795/2,555 |
+| Repository-contained physical integration regressions | 3/3 |
+
+The recovery screening thresholds were selected retrospectively
+using development evidence. Eligibility is not a guarantee of
+physical recoverability or robot safety.
+
+The diagnostic BC rollouts reuse policies trained for the historical
+10 mm objective and are not a trained 45 mm BC benchmark.
+
+**Reports:**
+[Versioned insertion task](docs/insertion_task_v2.md) |
+[Recovery expert acceptance](docs/week14_recovery_expert_acceptance.md) |
+[Machine-readable evidence](docs/week14_recovery_expert_evidence.json).
 
 ---
 
@@ -179,6 +211,46 @@ Simulation or physical robot
 
 The complete learned-controller deployment and independent safety
 supervisor are target capabilities, not claims of completed implementation.
+
+### Implemented recovery supervision path
+
+```text
+Live MuJoCo state at decision boundary
+                 |
+                 v
+Read-only recovery-state capture
+                 |
+                 v
+Terminal and invalid-state classification
+                 |
+                 v
+Provisional recovery eligibility screening
+                 |
+                 +---- Unsupported state: action-free abstention
+                 |
+                 v
+Orientation-aware recovery expert
+                 |
+                 +---- Retreat
+                 +---- Orient
+                 +---- Align
+                 +---- Insert
+                 |
+                 v
+Bounded seven-joint action candidate
+                 |
+                 v
+Absolute / residual action representation
+```
+
+The recovery query does not execute its proposed command or advance
+learner physics. Command execution is a separate runtime operation.
+
+The screening interface excludes known unsupported recovery conditions,
+but it does not replace an independent runtime safety supervisor.
+
+DAgger collection, aggregation, training and evaluation remain
+subsequent work.
 
 ## Technology stack
 
@@ -612,14 +684,14 @@ and the [full acceptance report](docs/week13_bc_acceptance.md).
 | Sensing | Joint states, peg-tool wrench, RGB and depth |
 | Robot control | Project-owned C++ MuJoCo ros2_control hardware plugin |
 | Planning | MoveIt 2 global motion planning and MuJoCo execution |
-| Local expert | Phase-based insertion and measured handoff |
+| Local expert | Phase-based insertion, orientation correction, retreat and measured handoff |
 | Episode management | Structured terminal outcomes and failure categories |
 | Teleoperation | Joint and Cartesian demonstration collection workflows |
 | Recording | MCAP runtime logging and structured episode datasets |
 | Dataset engineering | Validation, statistics, deterministic splits and freeze |
-| Robot learning | PyTorch BC training and multi-seed configuration search |
+| Robot learning | PyTorch BC training, multi-seed configuration search and screened recovery supervision |
 | Evaluation | Frozen physical scenarios, lossless traces and artifact verification |
-| Analysis | Robustness curves, trajectory diagnostics and collision investigation |
+| Analysis | Robustness curves, trajectory diagnostics, collision investigation and learner-state recovery feasibility |
 
 ## Repository structure
 
@@ -743,6 +815,19 @@ checkpoint identities and required experimental artifacts.
 
 The complete benchmark is intentionally not executed as part of routine CI.
 
+The Week 14 controlled physical integration regressions can be
+executed without external model checkpoints:
+
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run --locked pytest \
+    tests/integration/test_week14_recovery_acceptance.py -v
+```
+
+These regressions exercise nominal insertion and combined translation
+with positive and negative fixture yaw using the screened expert.
+They are deterministic development regressions, not held-out evaluations.
+
+
 ---
 
 ## Software quality and reproducibility
@@ -759,6 +844,25 @@ Latest Week 13 local Python validation:
 | Reported warnings | 4 |
 | Verified final benchmark trace fingerprints | 4,514/4,514 |
 | Verified supplementary trajectory prefixes | 510/510 |
+
+### Week 14 incremental validation
+
+| Check | Result |
+|---|---|
+| Ruff | Passed |
+| Production mypy | Passed — 70 source files |
+| New recovery source and unit-test mypy | Passed — 10 files |
+| Recovery unit regressions | 122 passed |
+| Physical integration regressions | 3 passed |
+| Physical integration decision queries | 201 |
+| Physical integration physics steps | 16,049 |
+
+The historical full-repository strict mypy audit contains pre-existing
+test and tool diagnostics. The production package and all newly
+introduced recovery tests pass strict type checking.
+
+The final combined Python validation and pull-request CI remain
+to be completed.
 
 The project uses GitHub Actions for automated Python and ROS 2 validation.
 
@@ -794,8 +898,8 @@ evidence but have documented limitations in standalone script reproduction.
 | Weeks 9–10 — Classical expert and episode infrastructure | Completed |
 | Week 11 — Demonstration dataset and v0.1 freeze | Completed |
 | Week 12 — Initial Behaviour Cloning baseline | Completed |
-| Week 13 — BC ablations and robustness benchmark | Implementation and local validation complete |
-| Week 14 — DAgger and recovery-state learning | Planned |
+| Week 13 — BC ablations and robustness benchmark | Completed; frozen historical reference |
+| Week 14 — Deep insertion and recovery-state learning | Recovery expert implemented and locally validated; DAgger pending |
 | SAC reinforcement learning | Planned |
 | Independent runtime safety improvements | Planned |
 | Broader robustness to noise, latency and model mismatch | Planned |
@@ -823,7 +927,8 @@ established.
 
 - [Deterministic simulation](docs/determinism.md)
 - [Gymnasium environment](docs/gymnasium_environment.md)
-- [Insertion task](docs/insertion_task.md)
+- [Historical insertion task](docs/insertion_task.md)
+- [Versioned 45 mm insertion task](docs/insertion_task_v2.md)
 - [Robot sensing](docs/sensing.md)
 - [Camera implementation](docs/cameras.md)
 - [Scripted insertion](docs/scripted_insertion.md)
@@ -865,6 +970,8 @@ established.
 - [Consolidated Week 13 evidence](docs/bc_week13_evidence.json)
 - [Collision case study](docs/bc_collision_case_study.json)
 - [Week 13 acceptance report](docs/week13_bc_acceptance.md)
+- [Week 14 recovery expert acceptance](docs/week14_recovery_expert_acceptance.md)
+- [Week 14 recovery evidence manifest](docs/week14_recovery_expert_evidence.json)
 
 </details>
 
