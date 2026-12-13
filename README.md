@@ -1136,3 +1136,25 @@ DAgger readiness is claimed.
 - [Deterministic acceptance regressions](tests/integration/test_week14_prospective_recovery_acceptance.py)
 
 The complete raw experiment journals remain external to Git.
+
+### Week 14 — Scalable independent evidence verification
+
+Issue #145 adds process-level parallel verification, persistent
+fingerprint-bound checkpoints and resumable collection-readiness
+assessment.
+
+The complete 220-execution primary population, containing
+1,179,654 recorded physics boundaries, achieved a 5.42x parallel
+verification speedup with six workers and a mean 10.19x warm-cache
+speedup in the full-population benchmark.
+
+Final production readiness validation selected eight workers for
+the evaluated workstation. The portable API remains sequential
+by default, with parallel and resumable modes explicitly enabled.
+
+Scientific readiness gates and original experimental evidence
+remain unchanged. Actual V2 learner-visited validation is pending.
+
+See [verification performance and resumability](docs/week14_verification_performance.md)
+for architecture, benchmark methodology, operational usage,
+acceptance evidence and limitations.

@@ -5,7 +5,8 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Any
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, Literal
 
 from robustlearn.prospective_recovery import HandoffRegime
 from robustlearn.prospective_recovery_aggregation import (
@@ -383,9 +384,29 @@ def _assess_recorded_primary_journal(
     return integrity, readiness
 
 
+if TYPE_CHECKING:
+    from robustlearn.prospective_recovery_checkpoint import (
+        VerificationCheckpointStore,
+    )
+    from robustlearn.prospective_recovery_parallel import (
+        ProgressCallback,
+    )
+    from robustlearn.prospective_recovery_resume import (
+        ResumeCallback,
+    )
+
+
 def assess_primary_journal(
     journal: ExecutionJournal,
     scenarios: Sequence[Scenario],
+    *,
+    verification_mode: Literal["legacy", "parallel", "resumable"] = "legacy",
+    workers: int = 1,
+    repository_root: Path | None = None,
+    checkpoint_store: VerificationCheckpointStore | None = None,
+    force_reconstruction: bool = False,
+    parallel_progress: ProgressCallback | None = None,
+    resume_progress: ResumeCallback | None = None,
 ) -> tuple[IntegrityAssessment, ReadinessAssessment]:
     """Require independent evidence before establishing collection support.
 
@@ -394,6 +415,13 @@ def assess_primary_journal(
 
     Independent evidence failures contribute to accounting violations,
     which must block the existing frozen readiness gates.
+
+    Legacy verification remains the default. Parallel and resumable
+    verification require explicit opt-in. Unexpected verification
+    errors propagate without returning a readiness authorization.
+
+    Resumable verification requires a trusted, quiescent journal,
+    repository and runtime throughout the readiness assessment.
     """
     from dataclasses import replace
 
@@ -403,6 +431,34 @@ def assess_primary_journal(
         verify_combined_population,
     )
     from robustlearn.prospective_recovery_integrity import EvidenceIntegrityError
+    from robustlearn.prospective_recovery_parallel import (
+        validate_worker_count,
+        verify_combined_population_parallel,
+    )
+    from robustlearn.prospective_recovery_resume import (
+        verify_population_resumable,
+    )
+
+    if verification_mode not in ("legacy", "parallel", "resumable"):
+        raise ValueError("Unknown verification mode")
+
+    validate_worker_count(workers)
+
+    if verification_mode == "legacy" and workers != 1:
+        raise ValueError("Legacy verification requires one worker")
+
+    if verification_mode == "resumable":
+        if repository_root is None or checkpoint_store is None:
+            raise ValueError("Resumable verification requires repository and checkpoint store")
+
+    elif repository_root is not None or checkpoint_store is not None or force_reconstruction:
+        raise ValueError("Checkpoint options require resumable verification")
+
+    if parallel_progress is not None and verification_mode != "parallel":
+        raise ValueError("Parallel progress requires parallel verification")
+
+    if resume_progress is not None and verification_mode != "resumable":
+        raise ValueError("Resume progress requires resumable verification")
 
     integrity, readiness = _assess_recorded_primary_journal(
         journal,
@@ -412,10 +468,35 @@ def assess_primary_journal(
     if not readiness.complete_primary_population or not readiness.runtime_integrity_passed:
         return integrity, readiness
 
-    reports = verify_combined_population(
-        journal,
-        scenarios,
-    )
+    if verification_mode == "legacy":
+        reports = verify_combined_population(
+            journal,
+            scenarios,
+        )
+
+    elif verification_mode == "parallel":
+        reports = verify_combined_population_parallel(
+            journal,
+            scenarios,
+            workers=workers,
+            progress=parallel_progress,
+        )
+
+    else:
+        if repository_root is None or checkpoint_store is None:
+            raise ValueError("Missing resumable verification configuration")
+
+        verification = verify_population_resumable(
+            journal,
+            scenarios,
+            repository_root=repository_root,
+            checkpoint_store=checkpoint_store,
+            workers=workers,
+            force_reconstruction=force_reconstruction,
+            progress=resume_progress,
+        )
+
+        reports = verification.reports
 
     try:
         require_verified_population(

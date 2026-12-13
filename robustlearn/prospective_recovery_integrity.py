@@ -694,6 +694,44 @@ def verify_execution(
     )
 
 
+def verify_execution_report(
+    journal: ExecutionJournal,
+    identity: str,
+) -> ExecutionIntegrityReport:
+    """Preserve structural verification failure semantics."""
+    try:
+        report = verify_execution(
+            journal,
+            identity,
+        )
+
+    except (
+        ValueError,
+        TypeError,
+        KeyError,
+        IndexError,
+        OSError,
+        OverflowError,
+        AttributeError,
+    ) as error:
+        report = ExecutionIntegrityReport(
+            execution_id=identity,
+            journal_status="verification_failed",
+            outcome=None,
+            interval_files=0,
+            captured_physics_steps=0,
+            generation_steps=0,
+            recovery_steps=0,
+            applied_command_checks=0,
+            final_accounting_reconciled=False,
+            unresolved_interval=False,
+            integrity_passed=False,
+            issues=(f"{type(error).__name__}:{error}",),
+        )
+
+    return report
+
+
 def verify_population(
     journal: ExecutionJournal,
     scenarios: Sequence[Scenario],
@@ -717,36 +755,6 @@ def verify_population(
     reports = []
 
     for identity in identities:
-        try:
-            report = verify_execution(
-                journal,
-                identity,
-            )
-
-        except (
-            ValueError,
-            TypeError,
-            KeyError,
-            IndexError,
-            OSError,
-            OverflowError,
-            AttributeError,
-        ) as error:
-            report = ExecutionIntegrityReport(
-                execution_id=identity,
-                journal_status="verification_failed",
-                outcome=None,
-                interval_files=0,
-                captured_physics_steps=0,
-                generation_steps=0,
-                recovery_steps=0,
-                applied_command_checks=0,
-                final_accounting_reconciled=False,
-                unresolved_interval=False,
-                integrity_passed=False,
-                issues=(f"{type(error).__name__}:{error}",),
-            )
-
-        reports.append(report)
+        reports.append(verify_execution_report(journal, identity))
 
     return tuple(reports)

@@ -1,6 +1,8 @@
 """Regression tests for the independent evidence readiness connection."""
 
 from dataclasses import replace
+from pathlib import Path
+from typing import Literal
 from unittest.mock import Mock
 
 import pytest
@@ -8,7 +10,16 @@ import pytest
 import robustlearn.prospective_recovery_aggregation as aggregation
 import robustlearn.prospective_recovery_evidence as evidence
 import robustlearn.prospective_recovery_gates as gates
+import robustlearn.prospective_recovery_parallel as parallel
+import robustlearn.prospective_recovery_resume as resume
+from robustlearn.prospective_recovery_checkpoint import (
+    CheckpointError,
+    VerificationCheckpointStore,
+)
 from robustlearn.prospective_recovery_evidence import CombinedEvidenceReport
+from robustlearn.prospective_recovery_fingerprint import (
+    FingerprintError,
+)
 from robustlearn.prospective_recovery_journal import ExecutionJournal
 from robustlearn.prospective_recovery_runner import Cohort, Scenario
 
@@ -340,4 +351,361 @@ def test_inconsistent_gate_result_fails_closed(
         gates.assess_primary_journal(
             journal,
             [scenario()],
+        )
+
+
+@pytest.mark.parametrize("mode", ["parallel", "resumable"])
+def test_optimized_verification_preserves_readiness(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    mode: Literal["parallel", "resumable"],
+) -> None:
+    journal = Mock(spec=ExecutionJournal)
+
+    expected = (
+        gates.IntegrityAssessment(),
+        readiness(),
+    )
+
+    monkeypatch.setattr(
+        gates,
+        "_assess_recorded_primary_journal",
+        Mock(return_value=expected),
+    )
+
+    legacy = Mock()
+
+    monkeypatch.setattr(
+        evidence,
+        "verify_combined_population",
+        legacy,
+    )
+
+    parallel_verifier = Mock(
+        return_value=(evidence_report(),),
+    )
+
+    resume_verifier = Mock(
+        return_value=Mock(
+            reports=(evidence_report(),),
+        ),
+    )
+
+    monkeypatch.setattr(
+        parallel,
+        "verify_combined_population_parallel",
+        parallel_verifier,
+    )
+
+    monkeypatch.setattr(
+        resume,
+        "verify_population_resumable",
+        resume_verifier,
+    )
+
+    scenarios = [scenario()]
+    callback = Mock()
+
+    if mode == "parallel":
+        result = gates.assess_primary_journal(
+            journal,
+            scenarios,
+            verification_mode="parallel",
+            workers=1,
+            parallel_progress=callback,
+        )
+
+        parallel_verifier.assert_called_once_with(
+            journal,
+            scenarios,
+            workers=1,
+            progress=callback,
+        )
+
+        resume_verifier.assert_not_called()
+
+    else:
+        store = VerificationCheckpointStore(tmp_path / "checkpoints")
+
+        result = gates.assess_primary_journal(
+            journal,
+            scenarios,
+            verification_mode="resumable",
+            repository_root=tmp_path / "repository",
+            checkpoint_store=store,
+            workers=1,
+            force_reconstruction=True,
+            resume_progress=callback,
+        )
+
+        resume_verifier.assert_called_once_with(
+            journal,
+            scenarios,
+            repository_root=tmp_path / "repository",
+            checkpoint_store=store,
+            workers=1,
+            force_reconstruction=True,
+            progress=callback,
+        )
+
+        parallel_verifier.assert_not_called()
+
+    assert result == expected
+
+    legacy.assert_not_called()
+
+
+@pytest.mark.parametrize("mode", ["parallel", "resumable"])
+@pytest.mark.parametrize("incomplete", [True, False])
+def test_optimized_modes_preserve_early_rejection(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    mode: Literal["parallel", "resumable"],
+    incomplete: bool,
+) -> None:
+    journal = Mock(spec=ExecutionJournal)
+
+    expected = (
+        gates.IntegrityAssessment(
+            nonfinal_executions=int(incomplete),
+            runtime_accounting_errors=int(not incomplete),
+        ),
+        replace(
+            blocked_readiness(),
+            complete_primary_population=not incomplete,
+        ),
+    )
+
+    monkeypatch.setattr(
+        gates,
+        "_assess_recorded_primary_journal",
+        Mock(return_value=expected),
+    )
+
+    parallel_verifier = Mock()
+    resume_verifier = Mock()
+
+    monkeypatch.setattr(
+        parallel,
+        "verify_combined_population_parallel",
+        parallel_verifier,
+    )
+
+    monkeypatch.setattr(
+        resume,
+        "verify_population_resumable",
+        resume_verifier,
+    )
+
+    if mode == "parallel":
+        result = gates.assess_primary_journal(
+            journal,
+            [scenario()],
+            verification_mode=mode,
+        )
+
+    else:
+        result = gates.assess_primary_journal(
+            journal,
+            [scenario()],
+            verification_mode=mode,
+            repository_root=tmp_path / "repository",
+            checkpoint_store=VerificationCheckpointStore(tmp_path / "checkpoints"),
+        )
+
+    assert result == expected
+
+    parallel_verifier.assert_not_called()
+    resume_verifier.assert_not_called()
+
+
+@pytest.mark.parametrize("mode", ["parallel", "resumable"])
+@pytest.mark.parametrize(
+    "failure_kind",
+    ["failed_report", "missing_report"],
+)
+def test_optimized_evidence_failure_blocks_readiness(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    mode: Literal["parallel", "resumable"],
+    failure_kind: str,
+) -> None:
+    journal = Mock(spec=ExecutionJournal)
+
+    monkeypatch.setattr(
+        gates,
+        "_assess_recorded_primary_journal",
+        Mock(
+            return_value=(
+                gates.IntegrityAssessment(),
+                readiness(),
+            )
+        ),
+    )
+
+    reports = (
+        (
+            replace(
+                evidence_report(),
+                integrity_passed=False,
+                physical_passed=False,
+                issues=("injected_failure",),
+            ),
+        )
+        if failure_kind == "failed_report"
+        else ()
+    )
+
+    monkeypatch.setattr(
+        parallel,
+        "verify_combined_population_parallel",
+        Mock(return_value=reports),
+    )
+
+    monkeypatch.setattr(
+        resume,
+        "verify_population_resumable",
+        Mock(return_value=Mock(reports=reports)),
+    )
+
+    monkeypatch.setattr(
+        aggregation,
+        "assess_journal",
+        Mock(return_value=[]),
+    )
+
+    monkeypatch.setattr(
+        gates,
+        "evaluate_readiness",
+        Mock(return_value=blocked_readiness()),
+    )
+
+    if mode == "parallel":
+        integrity, result = gates.assess_primary_journal(
+            journal,
+            [scenario()],
+            verification_mode=mode,
+        )
+
+    else:
+        integrity, result = gates.assess_primary_journal(
+            journal,
+            [scenario()],
+            verification_mode=mode,
+            repository_root=tmp_path / "repository",
+            checkpoint_store=VerificationCheckpointStore(tmp_path / "checkpoints"),
+        )
+
+    assert integrity.accounting_violations == 1
+
+    assert not result.runtime_integrity_passed
+    assert not result.restricted_collection_candidate
+    assert not result.unrestricted_collection_supported
+    assert result.supported_initial_strata == ()
+    assert result.supported_recovery_regimes == ()
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        CheckpointError("Injected checkpoint corruption"),
+        FingerprintError("Injected fingerprint mismatch"),
+        RuntimeError("Injected worker failure"),
+        OSError("Injected storage failure"),
+        KeyboardInterrupt(),
+    ],
+)
+def test_resumable_errors_never_return_authorization(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    error: BaseException,
+) -> None:
+    journal = Mock(spec=ExecutionJournal)
+
+    monkeypatch.setattr(
+        gates,
+        "_assess_recorded_primary_journal",
+        Mock(
+            return_value=(
+                gates.IntegrityAssessment(),
+                readiness(),
+            )
+        ),
+    )
+
+    monkeypatch.setattr(
+        resume,
+        "verify_population_resumable",
+        Mock(side_effect=error),
+    )
+
+    with pytest.raises(type(error)):
+        gates.assess_primary_journal(
+            journal,
+            [scenario()],
+            verification_mode="resumable",
+            repository_root=tmp_path / "repository",
+            checkpoint_store=VerificationCheckpointStore(tmp_path / "checkpoints"),
+        )
+
+
+def test_legacy_rejects_multiple_workers() -> None:
+    with pytest.raises(
+        ValueError,
+        match="Legacy verification requires one worker",
+    ):
+        gates.assess_primary_journal(
+            Mock(spec=ExecutionJournal),
+            [scenario()],
+            workers=2,
+        )
+
+
+def test_resumable_requires_explicit_configuration() -> None:
+    with pytest.raises(
+        ValueError,
+        match="requires repository and checkpoint store",
+    ):
+        gates.assess_primary_journal(
+            Mock(spec=ExecutionJournal),
+            [scenario()],
+            verification_mode="resumable",
+        )
+
+
+def test_parallel_rejects_checkpoint_options() -> None:
+    with pytest.raises(
+        ValueError,
+        match="Checkpoint options require resumable",
+    ):
+        gates.assess_primary_journal(
+            Mock(spec=ExecutionJournal),
+            [scenario()],
+            verification_mode="parallel",
+            force_reconstruction=True,
+        )
+
+
+def test_legacy_rejects_parallel_callback() -> None:
+    with pytest.raises(
+        ValueError,
+        match="Parallel progress requires parallel",
+    ):
+        gates.assess_primary_journal(
+            Mock(spec=ExecutionJournal),
+            [scenario()],
+            parallel_progress=Mock(),
+        )
+
+
+def test_parallel_rejects_resume_callback() -> None:
+    with pytest.raises(
+        ValueError,
+        match="Resume progress requires resumable",
+    ):
+        gates.assess_primary_journal(
+            Mock(spec=ExecutionJournal),
+            [scenario()],
+            verification_mode="parallel",
+            resume_progress=Mock(),
         )
