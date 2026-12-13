@@ -487,6 +487,49 @@ def verify_physical_execution(
     )
 
 
+def verify_combined_report(
+    journal: ExecutionJournal,
+    structural: ExecutionIntegrityReport,
+) -> CombinedEvidenceReport:
+    """Preserve combined verification failure semantics."""
+    try:
+        report = verify_physical_execution(
+            journal,
+            structural,
+        )
+
+    except (
+        ValueError,
+        TypeError,
+        KeyError,
+        IndexError,
+        OSError,
+        OverflowError,
+        AttributeError,
+    ) as error:
+        report = CombinedEvidenceReport(
+            execution_id=structural.execution_id,
+            outcome=structural.outcome,
+            structural_passed=structural.integrity_passed,
+            physical_passed=False,
+            integrity_passed=False,
+            interval_files=structural.interval_files,
+            reconstructed_boundaries=0,
+            timing_checks=0,
+            actuator_checks=0,
+            frozen_hold_checks=0,
+            handoff_boundary_verified=False,
+            recovery_peaks_verified=False,
+            reset_telemetry_independently_verified=False,
+            issues=(
+                *structural.issues,
+                f"{type(error).__name__}:{error}",
+            ),
+        )
+
+    return report
+
+
 def verify_combined_population(
     journal: ExecutionJournal,
     scenarios: Sequence[Scenario],
@@ -499,42 +542,7 @@ def verify_combined_population(
     reports = []
 
     for structural in structural_reports:
-        try:
-            report = verify_physical_execution(
-                journal,
-                structural,
-            )
-
-        except (
-            ValueError,
-            TypeError,
-            KeyError,
-            IndexError,
-            OSError,
-            OverflowError,
-            AttributeError,
-        ) as error:
-            report = CombinedEvidenceReport(
-                execution_id=structural.execution_id,
-                outcome=structural.outcome,
-                structural_passed=structural.integrity_passed,
-                physical_passed=False,
-                integrity_passed=False,
-                interval_files=structural.interval_files,
-                reconstructed_boundaries=0,
-                timing_checks=0,
-                actuator_checks=0,
-                frozen_hold_checks=0,
-                handoff_boundary_verified=False,
-                recovery_peaks_verified=False,
-                reset_telemetry_independently_verified=False,
-                issues=(
-                    *structural.issues,
-                    f"{type(error).__name__}:{error}",
-                ),
-            )
-
-        reports.append(report)
+        reports.append(verify_combined_report(journal, structural))
 
     return tuple(reports)
 
