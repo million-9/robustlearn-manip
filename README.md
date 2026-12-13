@@ -1001,3 +1001,82 @@ and incremental integration over isolated policy demonstrations.
 The objective is to develop a manipulation system whose behaviour
 can be understood, evaluated, improved and eventually deployed
 within a validated robotics architecture.
+
+## Week 14 — V2 learning and execution contract
+
+Issue #139 establishes a versioned simulation-side learning and
+execution interface for the orientation-aware 45 mm insertion task.
+
+The historical V1 task, frozen dataset, Behaviour Cloning checkpoints
+and reported benchmark results remain separate and unchanged.
+
+### V2 implementation
+
+| Component | Contract |
+|---|---|
+| Learner observation | O33, float32 |
+| Joint action | Seven-dimensional absolute or residual target |
+| Physics timestep | 2 ms |
+| Policy interval | 160 ms |
+| Command interpolation | 100 ms |
+| Insertion objective | 45 mm |
+| Maximum insertion depth | 50 mm |
+| Orientation tolerance | 0.5 degrees |
+| Required qualified dwell | 160 ms |
+| Episode horizon | 24 s |
+
+The V2 learner observation includes current joint positions and
+velocities, relative peg-fixture position, sampled wrist wrench,
+square-symmetry orientation error and previous arm targets.
+
+Privileged simulator contact information remains expert-only.
+
+The monitored runtime distinguishes post-integration kinematics
+from original cached transition measurements, binds actuator
+configuration to execution boundaries, validates requested actions
+and monitors sampled depth, wrist force, unintended contact and
+termination conditions independently of expert screening.
+
+Geometric arrival alone is not sufficient for success. The peg must
+also satisfy orientation and continuous settling requirements.
+
+### Development validation
+
+| Validation | Result |
+|---|---:|
+| Standard development executions | 12/12 |
+| Selected loaded-contact recovery executions | 4/4 |
+| Combined development physics intervals | 98510 |
+| Current V2 unit tests | 187/187 |
+| Current permanent simulation integration tests | 4/4 |
+| Production mypy | 77 files passed |
+
+The 16 development executions precede actuator-context binding.
+The four permanent integration tests validate the current
+actuator-bound implementation using self-contained repository code.
+
+These are controlled development results, not a prospective
+estimate of recovery robustness.
+
+No V2 demonstration dataset, BC model or DAgger model has been
+trained as part of issue #139.
+
+Hardware sensing, timing, calibration and safety validation remain
+outstanding.
+
+### V2 documentation
+
+- [Technical learning and execution contract](docs/week14_v2_learning_contract.md)
+- [Machine-readable contract definitions](docs/week14_v2_contracts.json)
+- [Experimental and validation evidence](docs/week14_v2_learning_evidence.json)
+- [Recovery expert acceptance](docs/week14_recovery_expert_acceptance.md)
+
+The historical recovery-expert evidence manifest has also been
+reconciled with the retained issue #133 final validation logs.
+
+### Subsequent work
+
+- #140: prospective recovery validation.
+- #141: collect and freeze a V2 demonstration dataset.
+- #142: train and evaluate a matched V2 Behaviour Cloning baseline.
+- Subsequent issues: DAgger execution, aggregation and iterative training.

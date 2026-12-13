@@ -1,0 +1,282 @@
+{
+  "actions": {
+    "absolute": {
+      "contract": {
+        "absolute_target": "seven_arm_actuator_position_targets",
+        "action_version": "v2_joint_target_action_1",
+        "dimension": 7,
+        "execution": "external_monitored_runtime",
+        "implicit_clipping": false,
+        "joint_order": "panda_arm_joint_order",
+        "mode": "absolute",
+        "normalization": "external_training_only_contract",
+        "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+        "physical_conversion_dtype": "float64",
+        "previous_target_is_residual_reference": false,
+        "residual_reference": null,
+        "schema_version": 1,
+        "unit": "rad"
+      },
+      "sha256": "ab1404e79fe8e0d1d7811e249e5c53dc30a07b63215b21e5034ccca28227f810"
+    },
+    "residual": {
+      "contract": {
+        "absolute_target": "seven_arm_actuator_position_targets",
+        "action_version": "v2_joint_target_action_1",
+        "dimension": 7,
+        "execution": "external_monitored_runtime",
+        "implicit_clipping": false,
+        "joint_order": "panda_arm_joint_order",
+        "mode": "residual",
+        "normalization": "external_training_only_contract",
+        "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+        "physical_conversion_dtype": "float64",
+        "previous_target_is_residual_reference": false,
+        "residual_reference": "canonical_observation_joint_positions_0_to_6",
+        "schema_version": 1,
+        "unit": "rad"
+      },
+      "sha256": "6f0a746e9220a5088ae35194416304aa765d802054adc3856bae3ffba9d80e40"
+    }
+  },
+  "actuator_context": {
+    "contract": {
+      "actuator_context_version": "v2_actuator_context_1",
+      "arm_actuator_dimension": 7,
+      "arm_bounds": "derived_using_ordered_arm_mapping",
+      "arm_mapping": "ordered_panda_arm_actuator_ids",
+      "bounds": "inclusive_full_actuator_command_limits",
+      "configuration_fingerprint": "canonical_json_sha256",
+      "full_actuator_dimension": 8,
+      "implicit_clipping": false,
+      "schema_version": 1
+    },
+    "sha256": "4cc3a455151f0e75059272a518dfbe887931b24e843bf90357eb1781df70c067"
+  },
+  "execution": {
+    "contract": {
+      "action_contract_sha256": {
+        "absolute": "ab1404e79fe8e0d1d7811e249e5c53dc30a07b63215b21e5034ccca28227f810",
+        "residual": "6f0a746e9220a5088ae35194416304aa765d802054adc3856bae3ffba9d80e40"
+      },
+      "actuator_context_contract_sha256": "4cc3a455151f0e75059272a518dfbe887931b24e843bf90357eb1781df70c067",
+      "arrival_interrupts_policy_schedule": true,
+      "boundary_actuator_context": "immutable_full_configuration",
+      "execution_exception": "invalidate_and_require_reset",
+      "execution_version": "v2_monitored_execution_3",
+      "hardware_safety_validated": false,
+      "implicit_clipping": false,
+      "interpolation": "historical_validated_command_scheduler",
+      "interpolation_steps": 50,
+      "invalid_action": "reject_and_invalidate",
+      "invalid_boundary_capture": "exclude_from_valid_transitions",
+      "invalidation_boundary": "withdraw_current_observation",
+      "maximum_episode_steps": 12000,
+      "monitoring": "every_physics_boundary_including_reset",
+      "non_arm_actuators": "preserve_previous_command",
+      "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+      "physics_accounting": "observed_simulator_time_advancement",
+      "physics_steps_per_policy_update": 80,
+      "recorded_command_validation": "before_monitor_evaluation",
+      "schedule_start": "last_applied_full_actuator_command",
+      "schema_version": 1,
+      "stale_observation": "reject_and_invalidate",
+      "task_profile_sha256": "538e3ae76077a7ed9eef38a131b00f6713bb30be804913dcf0b341d15caffeb5",
+      "telemetry_contract_sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e",
+      "terminal_hold": "last_applied_full_command_at_arrival",
+      "termination_contract_sha256": "c8e45abe72984be5cf4ac4a9d586da00d604450ab4ce5d4a9898b4a0ae91829e",
+      "training_label_acceptance": false,
+      "unexpected_time_advancement": "explicit_accounting_uncertainty"
+    },
+    "sha256": "9ce10b81435ca1fc5a44fefa3ca908253346bf1e29b2b530d24d9a4c3182ee5e"
+  },
+  "expert": {
+    "contract": {
+      "action_contract_sha256": {
+        "absolute": "ab1404e79fe8e0d1d7811e249e5c53dc30a07b63215b21e5034ccca28227f810",
+        "residual": "6f0a746e9220a5088ae35194416304aa765d802054adc3856bae3ffba9d80e40"
+      },
+      "actuator_configuration_binding": "exact_boundary_correspondence",
+      "actuator_context_contract_sha256": "4cc3a455151f0e75059272a518dfbe887931b24e843bf90357eb1781df70c067",
+      "candidate_semantics": "structural_not_physical_acceptance",
+      "compatibility_representation": "P6_residual_position_only",
+      "execution_contract_sha256": "9ce10b81435ca1fc5a44fefa3ca908253346bf1e29b2b530d24d9a4c3182ee5e",
+      "expert_algorithm": "historical_screened_recovery_expert",
+      "expert_configuration": {
+        "alignment_tolerance_m": 0.0003,
+        "axial_recovery_force_n": 10.0,
+        "damping": 0.05,
+        "insertion_lateral_step_m": 0.0002,
+        "insertion_step_m": 0.001,
+        "lateral_recovery_force_n": 5.0,
+        "lateral_step_m": 0.001,
+        "maximum_angular_step_rad": 0.03490658503988659,
+        "maximum_joint_step_rad": 0.03,
+        "maximum_tracking_error_rad": 0.03,
+        "orientation_tolerance_rad": 0.008726646259971648,
+        "retreat_clearance_m": 0.003,
+        "retreat_lateral_threshold_m": 0.0008,
+        "retreat_orientation_threshold_rad": 0.017453292519943295,
+        "retreat_step_m": 0.001
+      },
+      "expert_label_version": "v2_screened_expert_candidate_3",
+      "expert_state_source": "same_detached_execution_boundary",
+      "implicit_clipping": false,
+      "label_actuator_context_sha256": true,
+      "live_simulator_access": false,
+      "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+      "privileged_contact_information": "expert_only",
+      "query_phase": "approach_only",
+      "schema_version": 1,
+      "screening_configuration": {
+        "loaded_contact_threshold_n": 0.01,
+        "maximum_loaded_depth_m": 0.015,
+        "maximum_loaded_lateral_error_m": 0.0015,
+        "maximum_peg_normal_load_n": 25.0
+      },
+      "task_profile_sha256": "538e3ae76077a7ed9eef38a131b00f6713bb30be804913dcf0b341d15caffeb5",
+      "telemetry_contract_sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e",
+      "termination_contract_sha256": "c8e45abe72984be5cf4ac4a9d586da00d604450ab4ce5d4a9898b4a0ae91829e",
+      "training_label_acceptance": false
+    },
+    "sha256": "f8713852c2d27c1953e6743a1d2e867e9a47e7270cc465ae9efaf575ea41aba1"
+  },
+  "observation": {
+    "contract": {
+      "detached_timestamp_validation": true,
+      "detached_values": "exact_float32_roundtrip",
+      "dimension": 33,
+      "dtype": "float32",
+      "features": [
+        {
+          "name": "current_joint_position",
+          "source": "current_integrated_state",
+          "start": 0,
+          "stop": 7,
+          "unit": "rad"
+        },
+        {
+          "name": "current_joint_velocity",
+          "source": "current_integrated_state",
+          "start": 7,
+          "stop": 14,
+          "unit": "rad/s"
+        },
+        {
+          "frame": "world",
+          "name": "receptacle_center_minus_peg_tip",
+          "source": "current_kinematics",
+          "start": 14,
+          "stop": 17,
+          "unit": "m"
+        },
+        {
+          "frame": "world",
+          "name": "sampled_wrist_force",
+          "source": "original_transition_telemetry",
+          "start": 17,
+          "stop": 20,
+          "unit": "N"
+        },
+        {
+          "frame": "world",
+          "name": "sampled_wrist_torque",
+          "source": "original_transition_telemetry",
+          "start": 20,
+          "stop": 23,
+          "unit": "Nm"
+        },
+        {
+          "convention": "robustlearn.dagger_recovery_expert.square_peg_orientation_correction",
+          "frame": "world",
+          "name": "square_peg_orientation_error",
+          "source": "current_kinematics",
+          "start": 23,
+          "stop": 26,
+          "symmetry": "nearest_fourfold_equivalent_rotation",
+          "unit": "rad"
+        },
+        {
+          "name": "previous_arm_targets",
+          "source": "last_applied_arm_actuator_controls",
+          "start": 26,
+          "stop": 33,
+          "unit": "rad"
+        }
+      ],
+      "hardware_availability_validated": false,
+      "observation_version": "v2_o33_2",
+      "privileged_contact_features": false,
+      "reset_wrench_source": "reset_forward_initialization",
+      "sampling_semantics": "dual_source_not_simultaneous",
+      "schema_version": 1,
+      "telemetry_contract_sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e",
+      "tracking_error": "previous_targets_minus_current_joint_positions"
+    },
+    "sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206"
+  },
+  "telemetry": {
+    "contract": {
+      "command_source": "last_applied_actuator_controls",
+      "contact_source": "original_cached_transition_contacts",
+      "integrator": "implicitfast",
+      "joint_state_source": "current_integrated_qpos_qvel",
+      "kinematic_source": "post_integration_scratch_kinematics_compos",
+      "measurement_timestamp_semantics": "transition_evaluation_configuration_not_hardware_timestamp",
+      "physics_timestep_s": 0.002,
+      "reset_source": "reset_forward_initialization",
+      "sampling_semantics": "explicit_dual_source_not_simultaneous",
+      "schema_version": 1,
+      "scratch_dynamics_recomputation": false,
+      "telemetry_version": "v2_dual_source_telemetry_1",
+      "transition_joint_source": "cached_pre_integration_sensors",
+      "wrench_rotation_source": "original_cached_wrist_rotation",
+      "wrench_source": "original_cached_transition_sensordata"
+    },
+    "sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e"
+  },
+  "termination": {
+    "contract": {
+      "base_task_profile_sha256": "538e3ae76077a7ed9eef38a131b00f6713bb30be804913dcf0b341d15caffeb5",
+      "dwell_counting": "elapsed_physics_intervals",
+      "hardware_safety_validated": false,
+      "monitoring_scope": "sampled_simulation_boundaries",
+      "observation_contract_sha256": "a911b6429e78f8bceec37d43167ecb64cea8cc1aff4f502f7fb8822efc9fe206",
+      "physics_timestep_s": 0.002,
+      "qualification_loss": "terminate_failure",
+      "schema_version": 1,
+      "stop_precedence": [
+        "invalid_state",
+        "excessive_depth",
+        "force_limit",
+        "unintended_loaded_contact",
+        "lateral_failure",
+        "orientation_unqualified_arrival",
+        "qualified_arrival_lost",
+        "success",
+        "episode_horizon",
+        "terminal_hold_budget"
+      ],
+      "success_precedes_timeout": true,
+      "telemetry_contract_sha256": "00f3d4c159ec288bd79ffc22aa185571ca08af58e90e803426abf577f91bcd3e",
+      "terminal_hold": "preserve_last_applied_full_command",
+      "termination_version": "v2_orientation_settled_termination_1",
+      "thresholds": {
+        "dwell_steps": 80,
+        "failure_lateral_error_m": 0.0022,
+        "loaded_contact_threshold_n": 0.01,
+        "maximum_angular_speed_rad_s": 0.008726646259971648,
+        "maximum_depth_m": 0.05,
+        "maximum_episode_steps": 12000,
+        "maximum_hold_steps": 500,
+        "maximum_linear_speed_m_s": 0.0005,
+        "maximum_wrist_force_n": 50.0,
+        "orientation_tolerance_rad": 0.008726646259971648,
+        "success_lateral_tolerance_m": 0.001,
+        "target_depth_m": 0.045
+      },
+      "velocity_threshold_loss": "reset_dwell"
+    },
+    "sha256": "c8e45abe72984be5cf4ac4a9d586da00d604450ab4ce5d4a9898b4a0ae91829e"
+  }
+}

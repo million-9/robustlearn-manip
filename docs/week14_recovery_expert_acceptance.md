@@ -406,7 +406,7 @@ The CI type-checking configuration has not been weakened.
 Production source fingerprints were unchanged by the
 test-typing corrections.
 
-Final validation must be repeated before committing.
+The preceding results describe intermediate development validation. Final pre-commit validation was subsequently completed; see the historical validation reconciliation below.
 
 ## 13. Acceptance assessment
 
@@ -525,3 +525,42 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run --locked pytest \
 These results establish deterministic integration feasibility.
 They do not establish arbitrary learner-state recoverability,
 settled insertion, hardware precision or independent safety.
+## Historical validation reconciliation — issue #139
+
+The original issue #133 acceptance manifest was generated before
+the final physical integration tests and documentation updates
+were fully reconciled with its validation metadata.
+
+Issue #133 was subsequently merged through PR #138.
+
+The retained final pre-commit validation logs establish:
+
+| Validation | Final historical result |
+|---|---|
+| Ruff | Passed |
+| Full pytest | 1505 passed |
+| Skipped tests | 3 |
+| Warnings | 4 |
+| Recovery unit regressions | 122 passed |
+| Added physical integration regressions | 3 passed |
+| Production mypy | 70 source files passed |
+| Issue-specific strict mypy | 11 source and test files passed |
+
+The earlier result of 1502 passing tests is retained as an
+intermediate development result.
+
+The issue #133 evidence manifest previously contained a stale
+acceptance-document SHA256 fingerprint and incorrectly reported
+final validation as pending.
+
+Issue #139 corrects that metadata using the retained historical
+validation logs. It does not rerun or reinterpret the original
+recovery experiments, alter their thresholds, or attribute the
+historical results to the newer V2 learning contract.
+
+The corrected manifest records the previous document and manifest
+fingerprints together with the historical validation-log
+fingerprints.
+
+Historical V1 datasets, checkpoints, benchmark semantics and
+production implementation remain unchanged.

@@ -1,5 +1,5 @@
 {
-  "acceptance_document_sha256": "cd6bf7dc631c8d64f08d2819979acf9e68290e4dfb96c2a145ec66a1f0299fa1",
+  "acceptance_document_sha256": "759116d1b1c8759ca81b7e78acd0add4dd23399eca076142c2d68c8de2e9a442",
   "artifact_root": "robustlearn-artifacts/experiments/week14/issue133",
   "base_commit": "8e4d14d7e1e3cc8e5a42667e8fd767e5fa8aad67",
   "experimental_artifact_inventory": {
@@ -729,6 +729,18 @@
     }
   ],
   "frozen_dataset_sha256_reference": "eb28d409db76e18c6a8e6f6f0ccb49429f0271d4bf8a6f16881637ae0dd5db3f",
+  "historical_documentation_reconciliation": {
+    "correction_basis": "retained_final_precommit_validation_logs",
+    "correction_issue": 139,
+    "historical_experiment_results_modified": false,
+    "historical_validation_repeated": false,
+    "original_issue": 133,
+    "original_merged_pr": 138,
+    "previous_actual_document_sha256": "7539bdb16bee48068beef06bebec966cbfd726da13f15505d225e191a92a71df",
+    "previous_manifest_sha256": "ae7a31533d9a580af0eb6be5b7f21a7a91690308503e0bb3cc50a07176720781",
+    "previous_recorded_document_sha256": "cd6bf7dc631c8d64f08d2819979acf9e68290e4dfb96c2a145ec66a1f0299fa1",
+    "previous_status": "development_acceptance_pending_final_validation"
+  },
   "historical_tracked_file_sha256": {
     "docs/bc_collision_case_study.json": "be626ac916b9e805e4a945d17585d3e0da11dafe37e0bd935247ff8ffe1bc45c",
     "docs/bc_robustness_protocol.json": "3ef6f39eebae803ffaedeff8d3e23fc521a6b186573d077fbc7da5a67bd2a93c",
@@ -926,7 +938,7 @@
     "robustlearn/dagger_recovery_state.py": "7b7227ff94c22040c14ca10d969649339362f78683361f153f92d4c040e85fef",
     "robustlearn/task_profiles.py": "98751b89561b837bf1d2945edf58dc99de06f89ec4ca83a3a8cec275d912a2af"
   },
-  "status": "development_acceptance_pending_final_validation",
+  "status": "development_acceptance_final_local_validation_completed",
   "task_profiles": {
     "v1": {
       "configuration": {
@@ -979,7 +991,26 @@
     "tests/unit/test_task_profiles.py": "dd99fa509add4f64681973a422ff94bca2dcbc429e547b85ecb2041d818e927d"
   },
   "validation": {
-    "final_validation_pending": true,
+    "final_precommit_validation": {
+      "full_pytest": {
+        "passed": 1505,
+        "skipped": 3,
+        "warnings": 4
+      },
+      "historical_artifact_directory": "/home/mohamed-musthafa/robustlearn-artifacts/experiments/week14/issue133/final-precommit-validation-oX8eMN",
+      "issue_specific_mypy_files": 11,
+      "log_sha256": {
+        "mypy-issue133.txt": "049f51b850512be193c74d3fbb731e25fbc6374a66560d8ec0d6569d79c88ea6",
+        "mypy-production.txt": "678fe31f7c301580d40b75d6f71bcd76bd575618a9bdc72484a136988d5fd034",
+        "pytest.txt": "151a5f5b67badf9153d78563f5a4c7493bfdbaa038455d00f1244dd3476dd73f",
+        "ruff.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "physical_integration_tests": 3,
+      "production_mypy_files": 70,
+      "recovery_unit_tests": 122,
+      "ruff_passed": true
+    },
+    "final_validation_pending": false,
     "full_pytest_before_typing_corrections": {
       "passed": 1502,
       "skipped": 3,
