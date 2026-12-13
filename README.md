@@ -1080,3 +1080,59 @@ reconciled with the retained issue #133 final validation logs.
 - #141: collect and freeze a V2 demonstration dataset.
 - #142: train and evaluate a matched V2 Behaviour Cloning baseline.
 - Subsequent issues: DAgger execution, aggregation and iterative training.
+
+
+## Week 14 — Prospective recovery validation
+
+Issue #140 completes the frozen prospective V2 recovery study.
+
+### Experimental evidence
+
+| Population | Result |
+|---|---|
+| Initial-state expert | 60/60 strict successes |
+| Controlled recovery | 34/34 eligible recoveries succeed |
+| Historical learner diagnostics | 15/16 eligible recoveries succeed |
+| Guarded counterfactual recovery | 9/25 strict successes |
+| Primary execution integrity | 220/220 verified |
+
+The study covers 180 distinct primary physical scenarios and
+1,423,265 verified physics boundaries, including exact diagnostic
+replays and guarded recovery.
+
+Controlled recovery generates valid handoffs in only 45 of 100
+planned executions. Loaded recovery therefore remains insufficiently
+validated despite strong conditional recovery performance.
+
+Eight excluded historical learner states reach the diagnostic
+wrist-force guard. Nine excluded states recover successfully under
+the separate guarded procedure. These findings do not authorize
+relaxing the production screening threshold.
+
+### Collection readiness
+
+- Restricted go: all six tested initial-state perturbation strata.
+- Restricted go: controlled unloaded recovery initiation.
+- Insufficient evidence: loaded shallow and intermediate recovery.
+- Retain exclusion: loaded deep and very-deep recovery.
+- No-go: unrestricted recovery-label collection.
+
+A supported ordinary insertion demonstration may progress through
+loaded contact states. The recovery restriction concerns recovery
+initiation from unsupported handoffs.
+
+The next steps are restricted V2 dataset collection, matched V2
+behaviour-cloning training and prospective validation of actual V2
+learner-visited recovery before DAgger collection.
+
+Historical checkpoint experiments remain diagnostic-only.
+No hardware validation, universal recoverability or unrestricted
+DAgger readiness is claimed.
+
+### Prospective acceptance evidence
+
+- [Scientific acceptance report](docs/week14_prospective_recovery_acceptance.md)
+- [Machine-readable evidence](docs/week14_prospective_recovery_evidence.json)
+- [Deterministic acceptance regressions](tests/integration/test_week14_prospective_recovery_acceptance.py)
+
+The complete raw experiment journals remain external to Git.
