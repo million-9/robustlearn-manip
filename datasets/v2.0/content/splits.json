@@ -1,0 +1,4583 @@
+{
+  "assignment_unit": "episode",
+  "cross_split_pairs_checked": 28481,
+  "dataset_accepted": false,
+  "evaluation_scope": "heldout_within_distribution",
+  "original_isolation_contract_passed": true,
+  "original_split_proposal_sha256": "5be9e022bd9750dc5ebcf8acb36787ffcec50b71da83ab982f953716b084cae3",
+  "out_of_distribution_generalization_claimed": false,
+  "pilot_population_overlap": false,
+  "plan_sha256": "f5168c9cbc532223c0254154514b706446e0759e64c0b5a9351374799cdc85f8",
+  "production_summary_sha256": "4b006ece038b9bc80bd749263dfd55235b8e0dec6b2a9551c5d4c3ec856794fc",
+  "protected_population_overlap": false,
+  "protected_registry_counts": {
+    "issue140_primary": 180,
+    "issue140_reserved": 180,
+    "week13_heldout": 1001
+  },
+  "proximity_audit_sha256": "84127faf0e4635da9653bc1174ca36a8f1551d75e6f68124775ab9a97dea0464",
+  "rotation_atol_rad": 1e-09,
+  "split_frozen": true,
+  "split_protocol_sha256": "f2a88dcfb8ea04031a9896d8211fa39f6ab8a4ffa155059cb0d911353ab80c07",
+  "split_reassigned": false,
+  "splits": {
+    "test": [
+      {
+        "candidate_count": 69,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120279,
+        "physical_offsets": [
+          0.0011532485069548205,
+          -0.000155890804306004,
+          -0.12815688796220268
+        ],
+        "scenario_id": "v2-production-challenging_combined-029",
+        "source_manifest_sha256": "241d71ff8024fed27f9b47fe786430538583bcbd5a1b09828a31c3cdd64c788c"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120294,
+        "physical_offsets": [
+          0.001109414901822467,
+          -0.00040777236494317186,
+          0.12446244710496748
+        ],
+        "scenario_id": "v2-production-challenging_combined-044",
+        "source_manifest_sha256": "c11b3ad2ba2efe42a9fffd40c4bb1b7c0d1c5b64051ef72e2607757b54a8aa26"
+      },
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120268,
+        "physical_offsets": [
+          0.0009937142903607462,
+          0.0006065213010187378,
+          0.10266638089377489
+        ],
+        "scenario_id": "v2-production-challenging_combined-018",
+        "source_manifest_sha256": "d718f9f7da6d6dcbde64198a48eeb4dc02156d884dc57b61ebd8e6bbca332b2d"
+      },
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120286,
+        "physical_offsets": [
+          0.00010252507904716397,
+          -0.0008758145812698108,
+          -0.13291931028539258
+        ],
+        "scenario_id": "v2-production-challenging_combined-036",
+        "source_manifest_sha256": "f3c85d13d3846a957ba895feef385f1a8da3de730d14bf1510cb2f3b8b8f5d74"
+      },
+      {
+        "candidate_count": 71,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120257,
+        "physical_offsets": [
+          0.0010664965328190034,
+          0.0003159059176758715,
+          0.16584570772777035
+        ],
+        "scenario_id": "v2-production-challenging_combined-007",
+        "source_manifest_sha256": "103ebed5da0cfe74fef9d10c1226863c7be309e02624c31182a29d1ff6577375"
+      },
+      {
+        "candidate_count": 71,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120295,
+        "physical_offsets": [
+          0.0006946500646442464,
+          0.00030872162190304325,
+          -0.1723833882428841
+        ],
+        "scenario_id": "v2-production-challenging_combined-045",
+        "source_manifest_sha256": "fa07e58feaabe68b3c451574e595feaaa86a9cd85eaf02cd1cbe9d92480e44e7"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120282,
+        "physical_offsets": [
+          -0.0009473620056861131,
+          -0.0004748620964602994,
+          -0.16740087375019802
+        ],
+        "scenario_id": "v2-production-challenging_combined-032",
+        "source_manifest_sha256": "b9548d33ed2b1e3bf74ea0e9afcd96acd82a3b80e17fe11f0b5b9a4ed946a2e7"
+      },
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120277,
+        "physical_offsets": [
+          -0.0005329603909584498,
+          0.0007202008220316858,
+          -0.1084726278067929
+        ],
+        "scenario_id": "v2-production-challenging_combined-027",
+        "source_manifest_sha256": "893ebf8dc3d71697e8977b75749135a827a13043465eb639bcd178f385b5230f"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120121,
+        "physical_offsets": [
+          0.001066524614649269,
+          0.001253340060697282,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-021",
+        "source_manifest_sha256": "f1ed6d6a4033df606d03f8c4b11eadda827c8276140b3a050ddd4cf65595a346"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120115,
+        "physical_offsets": [
+          -0.0015367372423712156,
+          6.258704475870717e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-015",
+        "source_manifest_sha256": "e91426c1db2bef9b54c659449b7b54e586f3ede2ae50a5ee78619bac761c4a7d"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120129,
+        "physical_offsets": [
+          0.0017163474754844058,
+          0.00033186840403742084,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-029",
+        "source_manifest_sha256": "25c415db4d7cb99f1b3648edbbf5bb488fea6baa8175efe31d9f4a7d91ed6c9a"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120100,
+        "physical_offsets": [
+          0.001389850156121952,
+          -0.0009150151750387782,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-000",
+        "source_manifest_sha256": "82336584dfd66bf2c300c0453aac0dcc8c9ecba175049339c6ad9f21b0d5e7e7"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120131,
+        "physical_offsets": [
+          -0.001522902735670501,
+          -6.75151790605868e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-031",
+        "source_manifest_sha256": "0318c7508ebaed47a90727f4fdc5098f063e0de87db5bf6cd9fc6a63b7684a3a"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120132,
+        "physical_offsets": [
+          -0.0011217459175361924,
+          0.001408551814696071,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-032",
+        "source_manifest_sha256": "ccefa5048017e2ba5712f01b20a8b843197f82454e11d62613ec492fbd58d12f"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120125,
+        "physical_offsets": [
+          0.000783759320055009,
+          0.0014726616380143472,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-025",
+        "source_manifest_sha256": "a3dbcf65358ca8b1bf052f28dfe0c3aa27cc57e50db7b73802165b416c5a9410"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120223,
+        "physical_offsets": [
+          -0.00030738548994329077,
+          0.000681295274361123,
+          -0.0746662665736101
+        ],
+        "scenario_id": "v2-production-moderate_combined-023",
+        "source_manifest_sha256": "bfbfd7ec701b1949c4b84a7df6c425737bfae27724128429f9619c13a448eadd"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120242,
+        "physical_offsets": [
+          0.00047988563265771896,
+          -0.0007286814000577613,
+          -0.07186368886008947
+        ],
+        "scenario_id": "v2-production-moderate_combined-042",
+        "source_manifest_sha256": "0f0b0ea717caf2506304b56470e9b7f8ce1ebea17760bd2b0e0b19c6476e7789"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120246,
+        "physical_offsets": [
+          -0.0002002158763038923,
+          0.00014862477870136801,
+          -0.03551470632348632
+        ],
+        "scenario_id": "v2-production-moderate_combined-046",
+        "source_manifest_sha256": "160796e28a824fa6dd6b344dc52523e637ca05d58eb47a4bbbf759519d6a847f"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120218,
+        "physical_offsets": [
+          0.0002041143108791985,
+          0.0007136155065636434,
+          -0.07249327138288898
+        ],
+        "scenario_id": "v2-production-moderate_combined-018",
+        "source_manifest_sha256": "fc517a2d915687eec5fdc6dcdad7d742434038dbb5f2afbd7bf68388aef7efe2"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120237,
+        "physical_offsets": [
+          0.00028472991011691093,
+          4.4826975816339605e-05,
+          0.051525504646545636
+        ],
+        "scenario_id": "v2-production-moderate_combined-037",
+        "source_manifest_sha256": "f3d1264f92fc8f39b02179e21cd4d1865672685b2e76fb8c5de5d4a1462b4934"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120229,
+        "physical_offsets": [
+          -0.00039108404820752346,
+          -0.00012392050454584013,
+          0.07061064175159097
+        ],
+        "scenario_id": "v2-production-moderate_combined-029",
+        "source_manifest_sha256": "8855c98da8c42a58ee0e3df42cdcfe52e20e4363a33cc600f38af41f5bc79a22"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120206,
+        "physical_offsets": [
+          -0.0005897618584274616,
+          -0.0006390758323040459,
+          0.06717166349356442
+        ],
+        "scenario_id": "v2-production-moderate_combined-006",
+        "source_manifest_sha256": "305c062c5fc8f27402f398c8fbbfc2e5506fe08a99a64d0bcde874b07544c91b"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120069,
+        "physical_offsets": [
+          -0.00014627873143245802,
+          -0.0008942523973336083,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-019",
+        "source_manifest_sha256": "4b4325ce7982612d3fb7991bb7ed2b2d74d43ce666afa775bea288b49527716a"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120052,
+        "physical_offsets": [
+          -0.00021721695775331004,
+          -0.0008482303641779192,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-002",
+        "source_manifest_sha256": "0e7df311d8afd37c8351896842fab4c91990851a347211b79ee82adf3a50bc33"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120056,
+        "physical_offsets": [
+          -0.0007003613249408381,
+          0.0002476675795097408,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-006",
+        "source_manifest_sha256": "82f7016ead5e35382f64d818b8e724dd5f208c0d1171f7127acab332f7093c15"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120071,
+        "physical_offsets": [
+          -0.0006715540838867274,
+          -0.00028029884928410984,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-021",
+        "source_manifest_sha256": "f54623e7c44eed3ead268c0427cb73fb03181776522d2139c0d206de4cd187bc"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120058,
+        "physical_offsets": [
+          0.0003865902931533716,
+          -0.000496100065741889,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-008",
+        "source_manifest_sha256": "cfed3e6f46d386b4e8c4ccc73523c5087a61eddc41fd9303c3526cb3d6558601"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120075,
+        "physical_offsets": [
+          -0.00038350076194400913,
+          0.00021366782929139647,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-025",
+        "source_manifest_sha256": "93c200670bcd1a584aebd330f3807c71f54d00b03e1fbcd2a84a96e4c99802f4"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120062,
+        "physical_offsets": [
+          0.000249898328081492,
+          -0.0005264888502547924,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-012",
+        "source_manifest_sha256": "155d02a49013fff8ab7b34e51a8cc3d6b002ffb7450aace0224154f42610371d"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120074,
+        "physical_offsets": [
+          -0.0005837900121449009,
+          -0.0005498800465986598,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-024",
+        "source_manifest_sha256": "5ab894f6ae6b7fb531539785c5d5785414e55d4a3db8120dc4603570a2e22570"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120034,
+        "physical_offsets": [
+          0.00017770634541199737,
+          -4.7660587624933075e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-034",
+        "source_manifest_sha256": "a6dee4f888e9e8def54d23d33ef7a67fca3cf14ba6d81dc5ccdccd87b45f9c5e"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120047,
+        "physical_offsets": [
+          0.00021834427676077454,
+          -0.00021026424627831292,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-047",
+        "source_manifest_sha256": "78b485125c1fd3a665e0c81b0f847f47c3880687d9ea13e3174ebe90badaa6d5"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120016,
+        "physical_offsets": [
+          0.00010598729008494834,
+          -0.0002066183349040464,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-016",
+        "source_manifest_sha256": "c487b45e2a6ed5d78e038b2829c8ffe1dc59c4f21d48ce2e233215abf3242bc2"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120042,
+        "physical_offsets": [
+          -4.351286629255275e-05,
+          -0.00015733628743708222,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-042",
+        "source_manifest_sha256": "ec4a619c49d960dd6a8098629a3542509afadf6628da93a101d8863720289761"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120027,
+        "physical_offsets": [
+          1.2199516366621617e-07,
+          -2.700631649591329e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-027",
+        "source_manifest_sha256": "63b6166b3fef6bf12b95b240000bc829adf7206c0f17bafde8aaa3d67097e60d"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120021,
+        "physical_offsets": [
+          -0.0001380967961457301,
+          -8.491308407793357e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-021",
+        "source_manifest_sha256": "381cb8a271f075f830978351acfdf046a6ce331fc63adef46c194a1c1b6de0a2"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120046,
+        "physical_offsets": [
+          0.0001350017747415288,
+          0.00022824108936119332,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-046",
+        "source_manifest_sha256": "996aeabbad9a0c4689aad5fe64a577dc3a90679f648cebece7a9cd43f0e3025c"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120165,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.03550680451057663
+        ],
+        "scenario_id": "v2-production-rotation-015",
+        "source_manifest_sha256": "fa200a6d52e95dfc3174c1571ffd9ffa6d9bc734cdf7af713a1128801c943201"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120182,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.053891951299574116
+        ],
+        "scenario_id": "v2-production-rotation-032",
+        "source_manifest_sha256": "e62cbdc03058613e91c613249e9148d5f3613426704cfea47d0e1887e7ec9952"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120176,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.0760386831107915
+        ],
+        "scenario_id": "v2-production-rotation-026",
+        "source_manifest_sha256": "08bf16b247d4fc6bd4d3d163eb558cab3664f0f44802dd19cbad43c1b8ded736"
+      },
+      {
+        "candidate_count": 71,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120163,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.1730543814198305
+        ],
+        "scenario_id": "v2-production-rotation-013",
+        "source_manifest_sha256": "f1d40204a703b1096865ed53c7522e96673338f53da23b9c6422df1cfa582127"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120188,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.11297395865906283
+        ],
+        "scenario_id": "v2-production-rotation-038",
+        "source_manifest_sha256": "76d2c46d56d0a8728d1a6c90ce636488f159937c4ec5d5f247d208ac6b864513"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120171,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.05735161091731077
+        ],
+        "scenario_id": "v2-production-rotation-021",
+        "source_manifest_sha256": "718cccc3a9f78ea46f8c9af8102b0b1b96121e23a11742d7ab1898b0108271f4"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120181,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.1529114551708842
+        ],
+        "scenario_id": "v2-production-rotation-031",
+        "source_manifest_sha256": "37396673d2c5d66cb917df0271135a7554ead6254d1763588efc9c56cf0acbfd"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120151,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.05780167219954074
+        ],
+        "scenario_id": "v2-production-rotation-001",
+        "source_manifest_sha256": "449d9794cc792536ec0a2530872116144b07e4b69ddb1bbdd42978d34732bf9f"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120341,
+        "physical_offsets": [
+          0.0008210046166176061,
+          -0.0002025480621573534,
+          -0.13976606915014575
+        ],
+        "scenario_id": "v2-production-unloaded_approach-041",
+        "source_manifest_sha256": "0cfc4d281668d21f07233fe4e849a5e51e4b15d79b624058cef9f1e97bf1187d"
+      },
+      {
+        "candidate_count": 58,
+        "condition": "challenging_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120332,
+        "physical_offsets": [
+          0.0015758737771332906,
+          0.0003123412979764668,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-032",
+        "source_manifest_sha256": "8037fc70ea1b40bd6dcff865c05dfdff207049834a7ee5932fe4b245b2fe46fb"
+      },
+      {
+        "candidate_count": 58,
+        "condition": "moderate_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120334,
+        "physical_offsets": [
+          7.599699173107112e-05,
+          -0.0001317499890887906,
+          -0.02106508100728344
+        ],
+        "scenario_id": "v2-production-unloaded_approach-034",
+        "source_manifest_sha256": "94cc11cc5c24fc463cdb567f8a63e35f7e9bb4b7ec1ffe766963fff6052155e8"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "moderate_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120319,
+        "physical_offsets": [
+          1.7526453332365917e-05,
+          -0.00024058283011871079,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-019",
+        "source_manifest_sha256": "d3ed42ee47c91c38207ddcbf00895900abf6885ac487d781234aec0046e12514"
+      },
+      {
+        "candidate_count": 57,
+        "condition": "moderate_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120325,
+        "physical_offsets": [
+          0.0008350568772611962,
+          -0.000838461387300294,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-025",
+        "source_manifest_sha256": "bcf656e682102753ae1aa6c96d4043c3a4e51989964863f96f18c0563b9443fd"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "near_nominal_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120306,
+        "physical_offsets": [
+          0.00016350037684529175,
+          0.00020968010363655822,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-006",
+        "source_manifest_sha256": "c87f9adcfaa7b628f7fb0bd98e6dc813a11e3e63b8bbc0242594b4882ef7df85"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "rotation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120309,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.15195226220070324
+        ],
+        "scenario_id": "v2-production-unloaded_approach-009",
+        "source_manifest_sha256": "f5f8962222acb58672581d5492c73d9313f7332ae691292970ea67cc544907e7"
+      }
+    ],
+    "train": [
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120267,
+        "physical_offsets": [
+          -7.408371776682872e-06,
+          -0.0011492486177691382,
+          -0.1329759774237344
+        ],
+        "scenario_id": "v2-production-challenging_combined-017",
+        "source_manifest_sha256": "20904ccf44412b8c3fa07965a6d185ff524985a51fe798153b9c0946c876c06d"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120258,
+        "physical_offsets": [
+          -0.001310981616919882,
+          0.000645947996643328,
+          -0.09156127399218239
+        ],
+        "scenario_id": "v2-production-challenging_combined-008",
+        "source_manifest_sha256": "58da18e49d5a28a672b0ce617c85de5506d25c20712ea8a02249bc7ccfa3b4f9"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120262,
+        "physical_offsets": [
+          -0.0009086400875915878,
+          0.00019693487351981446,
+          0.11163487787119247
+        ],
+        "scenario_id": "v2-production-challenging_combined-012",
+        "source_manifest_sha256": "1495fd2a55f1ddcbc332f76881de2b178269c4d452226b3b5374ad9c2efa03eb"
+      },
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120256,
+        "physical_offsets": [
+          0.0007532365364876028,
+          0.00020837038161266374,
+          0.09233111657290075
+        ],
+        "scenario_id": "v2-production-challenging_combined-006",
+        "source_manifest_sha256": "ef786d00dbf6a675fd7a89a5dee0d3144caca5301644be98c54e17c597a0ab90"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120290,
+        "physical_offsets": [
+          -0.0006629674661938006,
+          -0.0006541839207751362,
+          -0.12144623898213604
+        ],
+        "scenario_id": "v2-production-challenging_combined-040",
+        "source_manifest_sha256": "db1b1f5d7ede3ac356954d58241457ca7169b18541c1aa01b025937dab681fd1"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120272,
+        "physical_offsets": [
+          0.0007157005052580795,
+          0.0005070448424526058,
+          -0.12284878658819408
+        ],
+        "scenario_id": "v2-production-challenging_combined-022",
+        "source_manifest_sha256": "539977ca6160ac2368022daa18d293369376228f1124cbcb64237f78c63f2084"
+      },
+      {
+        "candidate_count": 71,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120255,
+        "physical_offsets": [
+          0.00037360051261050816,
+          -0.0006888527538141461,
+          0.14350206002355012
+        ],
+        "scenario_id": "v2-production-challenging_combined-005",
+        "source_manifest_sha256": "7729f5d11f277a228458398c2223878b1742d7ae52cbe163e48a334e59b5c90a"
+      },
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120273,
+        "physical_offsets": [
+          -0.001038717745731411,
+          0.0001277244232827033,
+          0.1145392189144435
+        ],
+        "scenario_id": "v2-production-challenging_combined-023",
+        "source_manifest_sha256": "02b3c9b29b783aae4005de00f2771aa928415e9fa6f12226d7a2d1dc3f341bc4"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120291,
+        "physical_offsets": [
+          0.0005436459075935093,
+          -0.0008173340525872843,
+          -0.09124565436111687
+        ],
+        "scenario_id": "v2-production-challenging_combined-041",
+        "source_manifest_sha256": "4f6ecf4a6e8872a76a44d77bb088d228d887e4a7dbd36e3b42658924d388f0cc"
+      },
+      {
+        "candidate_count": 72,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120253,
+        "physical_offsets": [
+          0.0013370435169725368,
+          0.00016333813810757959,
+          0.1583517108645037
+        ],
+        "scenario_id": "v2-production-challenging_combined-003",
+        "source_manifest_sha256": "f2a5017d52c522fc9f8293976d151e0fae9588f8f0ed360361bb1271fef05975"
+      },
+      {
+        "candidate_count": 72,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120274,
+        "physical_offsets": [
+          -0.0009333325243489323,
+          0.0006498525015597214,
+          -0.16440282524190303
+        ],
+        "scenario_id": "v2-production-challenging_combined-024",
+        "source_manifest_sha256": "cad686233b54f1e045424f544597f661beb92e7139efc8fb81c72a13e89ae87f"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120287,
+        "physical_offsets": [
+          -0.0008761571328357768,
+          0.0011585973945414574,
+          0.15713576779938526
+        ],
+        "scenario_id": "v2-production-challenging_combined-037",
+        "source_manifest_sha256": "44a7f3c83f0ae0877dbfef605ec2cbe249bc0a63ae89b9d3bb1c7086d22065d7"
+      },
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120265,
+        "physical_offsets": [
+          -0.0010382272258231094,
+          -0.0001465036903397627,
+          -0.11943284506380993
+        ],
+        "scenario_id": "v2-production-challenging_combined-015",
+        "source_manifest_sha256": "6424829c4012cdb7f3f8912eceb6f8734d6495335996d50c28fdfcfb4bde405d"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120283,
+        "physical_offsets": [
+          0.0009746589573978367,
+          -0.0010185820675195397,
+          -0.13927587303465602
+        ],
+        "scenario_id": "v2-production-challenging_combined-033",
+        "source_manifest_sha256": "5056d874d0836f82b7b42ed4c08ac6e1120ca4569702da62494a515a867dd50a"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120266,
+        "physical_offsets": [
+          0.0006918538016966151,
+          0.0005706122270882315,
+          -0.12609610786356848
+        ],
+        "scenario_id": "v2-production-challenging_combined-016",
+        "source_manifest_sha256": "75ebcd26323bc56eab6aa3c6c27ceb8e0d286458608a41501bd20d1104b1a934"
+      },
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120264,
+        "physical_offsets": [
+          4.1364530751249854e-05,
+          -0.001161977421657181,
+          -0.1289281887261061
+        ],
+        "scenario_id": "v2-production-challenging_combined-014",
+        "source_manifest_sha256": "03ef2607b410db3849e97df56ecf0fdab94cb56426b5877b30c7beb45243e959"
+      },
+      {
+        "candidate_count": 71,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120299,
+        "physical_offsets": [
+          -0.0009439257679858123,
+          0.0003858017590889991,
+          -0.1686471258864211
+        ],
+        "scenario_id": "v2-production-challenging_combined-049",
+        "source_manifest_sha256": "dcaa2c64115516f4bc410e8ee70e16ffbf473c1550ccbb342b4606749161da35"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120270,
+        "physical_offsets": [
+          -0.001459931355388923,
+          -8.890888439215346e-05,
+          0.15078218516384903
+        ],
+        "scenario_id": "v2-production-challenging_combined-020",
+        "source_manifest_sha256": "f1f108c3d6581cb78ee9e3e28c8febc64e720fc519db0db318b4d15962f099c5"
+      },
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120296,
+        "physical_offsets": [
+          -0.0011211627259689796,
+          0.00013459496407197747,
+          0.11423618705694331
+        ],
+        "scenario_id": "v2-production-challenging_combined-046",
+        "source_manifest_sha256": "bf0f9707be29cd9c05fb4a9dad8a4682990c6815775f42d632a8d3fa45e4587b"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120269,
+        "physical_offsets": [
+          -7.393089798109103e-05,
+          -0.0010666972836445004,
+          -0.14618244147401452
+        ],
+        "scenario_id": "v2-production-challenging_combined-019",
+        "source_manifest_sha256": "bde5ce5ea948996a2bef5d863f2c0738bdb7631b15908473f1999c6a52a7a4a7"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120288,
+        "physical_offsets": [
+          0.0001641554644964811,
+          -0.00088850757712725,
+          0.11350059357251703
+        ],
+        "scenario_id": "v2-production-challenging_combined-038",
+        "source_manifest_sha256": "b5c9a3a813ab3855bd81ebb9fa7d80c1f391c690dedfcb0c64bec9595202ab77"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120297,
+        "physical_offsets": [
+          -0.0008007627651659502,
+          -0.001223494620846067,
+          0.1285830720755332
+        ],
+        "scenario_id": "v2-production-challenging_combined-047",
+        "source_manifest_sha256": "3ccb6c02bbd9bd30a5bce6585d2da5d2a68c427d1f3a2bbe44f23792543f2d8a"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120281,
+        "physical_offsets": [
+          -0.00028968017767241726,
+          -0.0011354873534417302,
+          -0.16235808354572176
+        ],
+        "scenario_id": "v2-production-challenging_combined-031",
+        "source_manifest_sha256": "bbf841c0a991ccc1a5e263b50b49d74362e6fbffe3fdbf4f57105f07228bfab9"
+      },
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120278,
+        "physical_offsets": [
+          0.0008867390601116574,
+          0.0006681729364503065,
+          0.11289629524675364
+        ],
+        "scenario_id": "v2-production-challenging_combined-028",
+        "source_manifest_sha256": "e0abe4a1f09d038435a1d3ce3998169f801890e1749e99f3c82510860dbc8aa1"
+      },
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120289,
+        "physical_offsets": [
+          -0.0012955790120875155,
+          0.0006306156499398515,
+          0.10654031840837952
+        ],
+        "scenario_id": "v2-production-challenging_combined-039",
+        "source_manifest_sha256": "63ab0585221a8ed287348717e7cfd8ecf49c1d773c0ac217c73a516d5e08e6c1"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120260,
+        "physical_offsets": [
+          -0.0010559864399351593,
+          2.8991964575981165e-05,
+          0.09178735223846583
+        ],
+        "scenario_id": "v2-production-challenging_combined-010",
+        "source_manifest_sha256": "fb22ac79f935453369a442a5f3bb8a5b706eb7443a04c76f58898c9a68fc6e95"
+      },
+      {
+        "candidate_count": 71,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120292,
+        "physical_offsets": [
+          0.0012297536953139677,
+          0.00021503984673572715,
+          0.17320138756012976
+        ],
+        "scenario_id": "v2-production-challenging_combined-042",
+        "source_manifest_sha256": "8df4614d3ad3d8854345c04e3287b382e0ad8ead7c6417413ff181d6dbfd1467"
+      },
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120285,
+        "physical_offsets": [
+          0.001243528824962856,
+          0.0001528369012334199,
+          0.10895168399877535
+        ],
+        "scenario_id": "v2-production-challenging_combined-035",
+        "source_manifest_sha256": "9af4ccd83fd5c959193717bea3f0e706f1f08a96e3db4901135e2e234d26c9b9"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120254,
+        "physical_offsets": [
+          -0.00111084159901908,
+          0.0006439362285431823,
+          -0.13781905581587026
+        ],
+        "scenario_id": "v2-production-challenging_combined-004",
+        "source_manifest_sha256": "946a95a415b410f58168545cebbd4664b328c92908af0ac26bc07942bdd56ee2"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120298,
+        "physical_offsets": [
+          -0.0005280663347403601,
+          -0.000534305337793204,
+          -0.08943085641600058
+        ],
+        "scenario_id": "v2-production-challenging_combined-048",
+        "source_manifest_sha256": "2baae501e28604cf6471d2b7e7239883d507aa182bf699465d4bb6cca29aa70a"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120280,
+        "physical_offsets": [
+          -0.0008408008492663151,
+          -0.000765346807616613,
+          0.140178912588984
+        ],
+        "scenario_id": "v2-production-challenging_combined-030",
+        "source_manifest_sha256": "3aff9a3a57c7bb01668e7b48ed41ce8e368403e7e85f0cea7512ec5f172e7bee"
+      },
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120271,
+        "physical_offsets": [
+          -0.001161947627238036,
+          -5.284145828218795e-06,
+          0.11301197861601493
+        ],
+        "scenario_id": "v2-production-challenging_combined-021",
+        "source_manifest_sha256": "c2c1377e151b7100425183fcb8e5ff5c83d7c3c39e5f408215b56a78eb804a1f"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120261,
+        "physical_offsets": [
+          -0.0004397082542499361,
+          0.000912976205520962,
+          0.08944224750334297
+        ],
+        "scenario_id": "v2-production-challenging_combined-011",
+        "source_manifest_sha256": "e751facbc1c67f6ee76628816cc1dbb6bbf82ef29f449cb65c8bd426edce7cab"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120252,
+        "physical_offsets": [
+          0.0004164994668820447,
+          0.0010974269099868308,
+          -0.13226519291665256
+        ],
+        "scenario_id": "v2-production-challenging_combined-002",
+        "source_manifest_sha256": "752f9b8e0135b5be5e2cd177c9716ab7cc50199af3c0d12623e5be134d0c601a"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120259,
+        "physical_offsets": [
+          -0.0007349114745191112,
+          0.00023229651479021463,
+          -0.13309218163292516
+        ],
+        "scenario_id": "v2-production-challenging_combined-009",
+        "source_manifest_sha256": "25d9590292f2ae6c12029c1f3405bba16017b990a75d8d649df2e526d10f2384"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120114,
+        "physical_offsets": [
+          0.0013510342215457432,
+          -0.0006596767819900688,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-014",
+        "source_manifest_sha256": "b7fb25dba1324c12131bdc95782ef58320ab7ebc99f89b9ed45f158d7d3e11db"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120112,
+        "physical_offsets": [
+          -0.00044710792779367563,
+          0.0019106683005592998,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-012",
+        "source_manifest_sha256": "94b02ec603ff3f6a0c0de2ded8bc7a4b64b80ac6e0247937ca863ad859c0eb9d"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120133,
+        "physical_offsets": [
+          -0.001521543556323966,
+          -0.0005982245927840148,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-033",
+        "source_manifest_sha256": "b320e3f6f4146b407f33d9f8e464099e1461d092205fb8ff04ac9920e33b4660"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120107,
+        "physical_offsets": [
+          0.0005934297822561557,
+          0.0018854953481841495,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-007",
+        "source_manifest_sha256": "40a6d8a01eb35f7dbaf74dc9dbe312548a7be773fcc95889a7f2d5f666aa27f9"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120119,
+        "physical_offsets": [
+          0.001391645841016231,
+          -0.0009510031265794394,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-019",
+        "source_manifest_sha256": "77d38d96a62d015e8eefd67fa44635e856df240124fa42a7a474a83e27785bbe"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120143,
+        "physical_offsets": [
+          0.0006938467323791594,
+          0.0017923988150119821,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-043",
+        "source_manifest_sha256": "c0ac1de99c0a4d731ba76b7f59df63f4a7035b9f826a8b8fa84e971ac65fad93"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120105,
+        "physical_offsets": [
+          0.0017994604969476915,
+          0.00041247355947453854,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-005",
+        "source_manifest_sha256": "7915bb566b829c94112ecc85d21ae837c200458e98a0927de2505b28b62aec76"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120142,
+        "physical_offsets": [
+          -0.00027758123747445275,
+          0.0017905640642966211,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-042",
+        "source_manifest_sha256": "cc539cd3021e5c19c4786ae9d045850c46e287838c714aad2f9fcb80c87d7667"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120110,
+        "physical_offsets": [
+          0.0013767890114321573,
+          0.0013654305068903911,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-010",
+        "source_manifest_sha256": "e748d32d88e933d7997fc08e1cbc8f05cf53630b618ded832d5428ced87b1142"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120144,
+        "physical_offsets": [
+          -0.001297063745865972,
+          -0.0010353802527649555,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-044",
+        "source_manifest_sha256": "30025b61fd1d052dc7d8ba4d6459425136fec29c46df0a04c9373a1dde8ccfc3"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120108,
+        "physical_offsets": [
+          0.00185463441712551,
+          -0.0005057220768025928,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-008",
+        "source_manifest_sha256": "5cc6ff165b3b625cbd948638e2fa9e9ff70a6ae9f95f8c3161621a4717832a0f"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120145,
+        "physical_offsets": [
+          0.0013514590372869287,
+          -0.0006960571149500195,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-045",
+        "source_manifest_sha256": "0c2b6586fd966f75114718f51f75708eb64fa2922cba5c3ebe43574ba6425647"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120124,
+        "physical_offsets": [
+          -0.0015066782100596995,
+          -0.000176881416083192,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-024",
+        "source_manifest_sha256": "6f549e0d65e13dda9c3b0b9e53e2f6ee29813c82a597f4087ec2c5f82efe2c38"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120141,
+        "physical_offsets": [
+          -0.0010079629555502171,
+          -0.0015941313783871195,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-041",
+        "source_manifest_sha256": "906d21ce6b78eeeecbbe4410395ac8a7a5d688128f23cb2856fe0af3b45bcbcc"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120139,
+        "physical_offsets": [
+          -0.0014541542202131605,
+          0.0005009241536410277,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-039",
+        "source_manifest_sha256": "53f88638572ddd5628ac8aef14a5fbeda33d1bdab7376e283e5d78daf53f10b7"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120146,
+        "physical_offsets": [
+          0.0018678063939311152,
+          -0.0005603594206908533,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-046",
+        "source_manifest_sha256": "dd85df651bc81e1de27a541d79455ca967c21b94fe70ec82f2757575690055a4"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120103,
+        "physical_offsets": [
+          -0.0012953314319654994,
+          -0.0008032204091510392,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-003",
+        "source_manifest_sha256": "29e17083fa9cb48ccd171ea89f5e1615cda0909b9999ebe5182c95885f365ffb"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120120,
+        "physical_offsets": [
+          -0.0014683561130869461,
+          -0.0006373754852819878,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-020",
+        "source_manifest_sha256": "40f21310f220e98896ed8744c1cce56b5789d20dd18926a3d6a4cfff452354c0"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120109,
+        "physical_offsets": [
+          -0.0007042786549083881,
+          -0.0013268373112208503,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-009",
+        "source_manifest_sha256": "2bd4f3496bc45cff7627bcf8ab21df0e48bd00f0552d9a727ed33a8786713d1e"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120123,
+        "physical_offsets": [
+          -0.0007996351754004247,
+          -0.0014481379640586102,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-023",
+        "source_manifest_sha256": "d57093a7213f46ba54e6145ce225a0299e564a2ce24e077b78c3157948821c64"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120138,
+        "physical_offsets": [
+          0.0004424264707856167,
+          -0.0017994970171934096,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-038",
+        "source_manifest_sha256": "cf9709f243e6fb71814f71a2fad0302cce554e84d020ad98ae6105d9ac25620c"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120102,
+        "physical_offsets": [
+          -0.0004364055193184416,
+          -0.0018685831148502177,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-002",
+        "source_manifest_sha256": "f1ea97dade1863d188b54df1598e9dcc051d796b765deeae00f8f4e4bc94e929"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120147,
+        "physical_offsets": [
+          -0.0005106294954918959,
+          -0.0017061994643614636,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-047",
+        "source_manifest_sha256": "2b3f1a656d14644bab27d973e657a3919b7d6c361c601f30da32046d95ea1b6b"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120126,
+        "physical_offsets": [
+          0.0018795725223546664,
+          0.0005645488174528218,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-026",
+        "source_manifest_sha256": "66b17604b9971a57aafee05d118bdc70b4fade1a1740ed3241d7e000c532d87d"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120116,
+        "physical_offsets": [
+          0.00015356897103639442,
+          0.0019252209085752513,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-016",
+        "source_manifest_sha256": "1f1a9c0fd06a3c3e7faf8b9e07f01770d58bc2d02d4641cc631cd855f7557488"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120117,
+        "physical_offsets": [
+          0.0006612635312344324,
+          -0.0016433673263662896,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-017",
+        "source_manifest_sha256": "7ad2e9b92832a4b44aa7c2100cbc308d42d2ecd3766492f590bb2b929d472acf"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120118,
+        "physical_offsets": [
+          0.00041761414673653906,
+          0.0018596545673597459,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-018",
+        "source_manifest_sha256": "f2cc4541f075d9cac3663c4fc88ce60bb6ec601a583102c7cbd7ca2f83542954"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120149,
+        "physical_offsets": [
+          -0.001775000612080935,
+          -0.00029811312822311986,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-049",
+        "source_manifest_sha256": "40d1fb7d4b74ff753adb66d472ec3b3259ab424ad77997aaac76a18374d18d21"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120137,
+        "physical_offsets": [
+          0.0009382940059148638,
+          0.0014299011615800585,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-037",
+        "source_manifest_sha256": "ebda898cb50416af5b839ceb4cfdc760efd142a5d7fd422d6d1de12c7f6f1c57"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120111,
+        "physical_offsets": [
+          -0.001195231529146166,
+          0.00113685911288035,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-011",
+        "source_manifest_sha256": "e32af77e238968d2224447c9f1d61a7ebc5b73d31b4277267cff1eb97375e10d"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120134,
+        "physical_offsets": [
+          -0.0013229754062726409,
+          -0.0009101434213453171,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-034",
+        "source_manifest_sha256": "4757459d3d51dc932a7f57f26bdeed02c69967a50074871b374b236b055037c4"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120104,
+        "physical_offsets": [
+          -0.0005665459509132243,
+          0.0018848079909365685,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-004",
+        "source_manifest_sha256": "975fe758df698e29b24a1272361213c628efbf996fd3eccfd4d1b6d104915b8e"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120135,
+        "physical_offsets": [
+          -0.001423841708344533,
+          0.0005533283449457429,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-035",
+        "source_manifest_sha256": "7b2e4e93c58f3ba36ff9f24fa39e1ab8a7c572f1592f77a028e7ed955e2a0c1c"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120136,
+        "physical_offsets": [
+          -0.0012602305699390805,
+          -0.0010270452898179564,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-036",
+        "source_manifest_sha256": "36f36829788182c29654b294ca130493620288fdcc99fe7f6096c5e94e72d793"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120148,
+        "physical_offsets": [
+          -0.00018536264346777858,
+          0.0016408821055587622,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-048",
+        "source_manifest_sha256": "b793d941820c8445baa2e80570067269b38dbe59278a520850685b2a829b90c5"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120202,
+        "physical_offsets": [
+          0.0003517594789346724,
+          0.0006952544578717461,
+          0.040197936000110936
+        ],
+        "scenario_id": "v2-production-moderate_combined-002",
+        "source_manifest_sha256": "24885855493871431868f88cba52e49399821a63b3d01986aff7e8e9e173b60b"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120244,
+        "physical_offsets": [
+          -0.0006822399488551638,
+          0.000607576174655227,
+          -0.07573467407161869
+        ],
+        "scenario_id": "v2-production-moderate_combined-044",
+        "source_manifest_sha256": "d59e5f5bc58cb58e75df9b5cb75a6226603788060a98a638c3953832b4254cc0"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120222,
+        "physical_offsets": [
+          -0.0003308776522333578,
+          0.00021899779598820164,
+          -0.029145473844094723
+        ],
+        "scenario_id": "v2-production-moderate_combined-022",
+        "source_manifest_sha256": "0571f12707276895f124c49544dd5524320aee7b2d5a97af50f7713ef00f9313"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120210,
+        "physical_offsets": [
+          0.0002700624862302717,
+          1.1704292182248524e-05,
+          -0.03191769682178499
+        ],
+        "scenario_id": "v2-production-moderate_combined-010",
+        "source_manifest_sha256": "9adacbd3740cc7bfb333593966a20c360b44845a654791de032aa5a089023b52"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120201,
+        "physical_offsets": [
+          -0.0004921993727653138,
+          -0.00020165033624558687,
+          -0.05789983429924039
+        ],
+        "scenario_id": "v2-production-moderate_combined-001",
+        "source_manifest_sha256": "9294a1d9fcc64443f23ef099819a0acbb3938a25cc783c97aa00ce0bc6bf7d29"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120220,
+        "physical_offsets": [
+          0.00037188790657871856,
+          0.0005645041429589029,
+          -0.08157987060499562
+        ],
+        "scenario_id": "v2-production-moderate_combined-020",
+        "source_manifest_sha256": "b49a9a577cae24f5f87fc6e1eaa4729dffd07ca73f3da147ca7f878ab4474795"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120239,
+        "physical_offsets": [
+          -0.0004062276877736544,
+          8.302643413880893e-05,
+          0.07245468706938292
+        ],
+        "scenario_id": "v2-production-moderate_combined-039",
+        "source_manifest_sha256": "40f95f27e1c9a723c3d9147a054825edf8ed98a9aaa4a570ef7e7a31506850ff"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120241,
+        "physical_offsets": [
+          -0.00046382310242462936,
+          -0.00016454096860169377,
+          0.06844027871880194
+        ],
+        "scenario_id": "v2-production-moderate_combined-041",
+        "source_manifest_sha256": "b908a3a6d63abe1a270c3ead0ab9f5985c77c6d786ea6506ab388e552c1cee68"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120225,
+        "physical_offsets": [
+          0.000264678951188697,
+          0.0005525310141165727,
+          -0.04241893900009077
+        ],
+        "scenario_id": "v2-production-moderate_combined-025",
+        "source_manifest_sha256": "470a36c5bb361fba41f4721020c57cad64e55b2197a6973ed733c68145044283"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120205,
+        "physical_offsets": [
+          -0.000737299629576533,
+          0.0006140381866599166,
+          -0.044200909379820075
+        ],
+        "scenario_id": "v2-production-moderate_combined-005",
+        "source_manifest_sha256": "4d33f202bce8b5ff7284dca4a993c39b14322de88078be8e4d9d24459da30d2f"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120227,
+        "physical_offsets": [
+          -0.0003217688222517268,
+          0.00010230926563279828,
+          0.06544752562280126
+        ],
+        "scenario_id": "v2-production-moderate_combined-027",
+        "source_manifest_sha256": "0e19c50b1ae3db006a2630b0de863811cb7accc726f69f37868d09e0f7e0597c"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120236,
+        "physical_offsets": [
+          -0.00034770192116509685,
+          -0.00023193169392502302,
+          -0.0534820669381181
+        ],
+        "scenario_id": "v2-production-moderate_combined-036",
+        "source_manifest_sha256": "63dd421f47b930b8fe9f82df024c107c61c565b99c3eee2da413ee6a942fd94b"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120248,
+        "physical_offsets": [
+          -5.8845693330736e-05,
+          -8.570862286522585e-05,
+          0.038100248238478025
+        ],
+        "scenario_id": "v2-production-moderate_combined-048",
+        "source_manifest_sha256": "2743070c9166ec83eccf4c529019b6ecdd35adb492371293f6bcd2d8136d3ac8"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120249,
+        "physical_offsets": [
+          0.0004510529582945624,
+          -0.0007323710902948666,
+          -0.059158766718588246
+        ],
+        "scenario_id": "v2-production-moderate_combined-049",
+        "source_manifest_sha256": "beabb9c42f95b1116744dd21403cf34461e6eafbdc4c119e9ed4f3a3364e525b"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120219,
+        "physical_offsets": [
+          0.00048603666658966,
+          -0.0005669825688673729,
+          -0.045317858992714184
+        ],
+        "scenario_id": "v2-production-moderate_combined-019",
+        "source_manifest_sha256": "524b54683eb63e3c4041d113574f1c349b5647194693b5666de85efab164a241"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120203,
+        "physical_offsets": [
+          0.00028683482753767155,
+          4.847027300015341e-05,
+          0.06163219370992814
+        ],
+        "scenario_id": "v2-production-moderate_combined-003",
+        "source_manifest_sha256": "8ede74f501fb63270921baa55219af3811fd9ab9f4bb45e10481e22266dcfcdb"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120247,
+        "physical_offsets": [
+          0.00034799148884259766,
+          0.0007385777016934913,
+          -0.07420600010911776
+        ],
+        "scenario_id": "v2-production-moderate_combined-047",
+        "source_manifest_sha256": "2778596b9a0b8a22a2153ae708363008e75cf674dd94ef7381f292cc1f5c0659"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120231,
+        "physical_offsets": [
+          0.0006617734421270267,
+          -0.00031948530786939783,
+          0.055285809422570116
+        ],
+        "scenario_id": "v2-production-moderate_combined-031",
+        "source_manifest_sha256": "022b499fe023e8bb61dc1a160609a9dedb8cdd3ea322a56a18449bd8c75067a7"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120234,
+        "physical_offsets": [
+          0.000491339934027829,
+          -0.0006531021296218178,
+          0.030872996829002908
+        ],
+        "scenario_id": "v2-production-moderate_combined-034",
+        "source_manifest_sha256": "29d59a16f37cfeeea75e532898436cf963d4a368f41168b424d5b430281ee469"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120204,
+        "physical_offsets": [
+          -0.0002794133385533116,
+          0.0006678694704719604,
+          -0.06993705004049802
+        ],
+        "scenario_id": "v2-production-moderate_combined-004",
+        "source_manifest_sha256": "367b54851f4b5ed419015a7062e15c8b67567eebbb049a9d6373b7bc7c6577dd"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120200,
+        "physical_offsets": [
+          0.0004446998146605298,
+          -3.3199604087053632e-06,
+          0.0279825230715494
+        ],
+        "scenario_id": "v2-production-moderate_combined-000",
+        "source_manifest_sha256": "5b3e1cc2b1ccb0d586cd463f0181f4aa3363a308fafcd1876e57a4058059d9ae"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120207,
+        "physical_offsets": [
+          -0.0007321760212809179,
+          0.00027445691754549636,
+          0.05468229908391321
+        ],
+        "scenario_id": "v2-production-moderate_combined-007",
+        "source_manifest_sha256": "1daf4071d687c4c2a5598ac14c9ac94e3790fe4d2d7bc5001512beaf12a632e3"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120235,
+        "physical_offsets": [
+          -0.00038836337170167814,
+          0.0004363824504485707,
+          0.0312467503790646
+        ],
+        "scenario_id": "v2-production-moderate_combined-035",
+        "source_manifest_sha256": "d112fd1cf5268f204b98862c8e1d57e335cc25db3201bbd458169cd45e758777"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120213,
+        "physical_offsets": [
+          1.232916935474664e-05,
+          -0.0005407696551483455,
+          0.07149353191669554
+        ],
+        "scenario_id": "v2-production-moderate_combined-013",
+        "source_manifest_sha256": "bade83d37ea06cc85b940e356096be4a31726e2f884fe3eb015e7ac8221eac39"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120212,
+        "physical_offsets": [
+          -0.00021293325951913372,
+          0.0003753637218611833,
+          -0.050509664294860604
+        ],
+        "scenario_id": "v2-production-moderate_combined-012",
+        "source_manifest_sha256": "d5f504eca287c6ed53f3c2b64743acbac96d30eb1c8e0bfb88449c096e7a8a22"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120245,
+        "physical_offsets": [
+          0.00048101424427855733,
+          0.000598225556225659,
+          0.03894846327053584
+        ],
+        "scenario_id": "v2-production-moderate_combined-045",
+        "source_manifest_sha256": "4da91dddc5c527ff45800b4e89eebaf109dace880548337cfc047145abb5c164"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120233,
+        "physical_offsets": [
+          -0.0003767304599521038,
+          0.00043054850122861634,
+          0.05219231201425552
+        ],
+        "scenario_id": "v2-production-moderate_combined-033",
+        "source_manifest_sha256": "ed7134718f1df8a5f70ec39ae08609553e325ad8533c50f223e32d5dc64014ae"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120230,
+        "physical_offsets": [
+          0.0003595937554370884,
+          0.000552505929493529,
+          -0.06299260346521153
+        ],
+        "scenario_id": "v2-production-moderate_combined-030",
+        "source_manifest_sha256": "33cf2bade3bcc70c69d07d86c06defe9925fc6af7cf02fadaaf2fa650a7ca259"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120209,
+        "physical_offsets": [
+          0.00035262947203547833,
+          0.0007406003331105553,
+          -0.03410494161168085
+        ],
+        "scenario_id": "v2-production-moderate_combined-009",
+        "source_manifest_sha256": "650665b67f4668ddec9b47163ecc1a90b9fd098213c7760006fba38a969a1d89"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120215,
+        "physical_offsets": [
+          -0.000614190694830669,
+          -0.0006282984121361256,
+          0.06868076548775563
+        ],
+        "scenario_id": "v2-production-moderate_combined-015",
+        "source_manifest_sha256": "8b16b1e354a0566e9321277deb97a6e0f1775a858c844f4fdeeca8a392edee32"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120221,
+        "physical_offsets": [
+          -0.0005207640975904115,
+          -0.0005810803765423642,
+          0.043513041664455326
+        ],
+        "scenario_id": "v2-production-moderate_combined-021",
+        "source_manifest_sha256": "33c04168aef229c0ba4ba4c2cd34e49cd41b2b36ae83dfae517ce97ae486f6fe"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120216,
+        "physical_offsets": [
+          0.0003025585827124437,
+          2.61122787097609e-05,
+          0.07692206771505007
+        ],
+        "scenario_id": "v2-production-moderate_combined-016",
+        "source_manifest_sha256": "a6a8747e87a3e633d78ba59b81018e14db887849fcc10a3ccfa8b67bbf15c0b9"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120217,
+        "physical_offsets": [
+          0.00032237487332717756,
+          0.0007107807945172459,
+          0.027911088324155637
+        ],
+        "scenario_id": "v2-production-moderate_combined-017",
+        "source_manifest_sha256": "7b323fe33f82ed41c706ee2b87c77344563fba71ce39de01a9392a278f9870af"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120240,
+        "physical_offsets": [
+          -0.0007217054001364438,
+          0.0005656638055266496,
+          -0.028068888814915684
+        ],
+        "scenario_id": "v2-production-moderate_combined-040",
+        "source_manifest_sha256": "55166a03bd0620d7e71173d38725c479606f2b1b614f1986ad8a66a95bfce6db"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120208,
+        "physical_offsets": [
+          -0.0003468740699813154,
+          0.0005105558674115694,
+          -0.03858701127669311
+        ],
+        "scenario_id": "v2-production-moderate_combined-008",
+        "source_manifest_sha256": "8e6cf5bfad1fa4104f7b214d3861c835795c87d930b1ac5f6be7a6e855cf86fb"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120051,
+        "physical_offsets": [
+          0.0006627046615646363,
+          0.0003287238128121691,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-001",
+        "source_manifest_sha256": "0ec5aed745655ce3437daccb9622abdaf0117ed829a8aadf1d0471d23eb6d06a"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120080,
+        "physical_offsets": [
+          0.0005209807289859472,
+          0.0002514712316495863,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-030",
+        "source_manifest_sha256": "b7188dbf6825f8f20574d23f9b1216d9e941a7c24cb6f91f2a80880d83916b4f"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120086,
+        "physical_offsets": [
+          0.0006352134956902006,
+          0.00016960397826954864,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-036",
+        "source_manifest_sha256": "204331362ad76aa88d02115d090784bd06add93693723217e8a21a9b6b4599e9"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120073,
+        "physical_offsets": [
+          -0.00097892467071812,
+          -0.0004927578500138181,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-023",
+        "source_manifest_sha256": "bcc106b9f61fc9da684ddd56780540afda70a7180590aad5716585502c513559"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120093,
+        "physical_offsets": [
+          -0.0005439184027463046,
+          -0.0009102959513945817,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-043",
+        "source_manifest_sha256": "bb159c22fb67e773fbe450de55983c84466d82cd1a9404dfa009aac49d9b2c1c"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120055,
+        "physical_offsets": [
+          0.0005273227005671427,
+          -7.123152803666045e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-005",
+        "source_manifest_sha256": "3c0bbb638575d44917294517b9a94a7de867597a7dc8131efac00058be92039f"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120094,
+        "physical_offsets": [
+          0.0006609469003492773,
+          -0.0007081286285656168,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-044",
+        "source_manifest_sha256": "573b093b4707fb3c373cc841ab6725fdd155336e36a1b197a11a403708ef1ce5"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120088,
+        "physical_offsets": [
+          0.0009607995303317018,
+          0.0001478654898399523,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-038",
+        "source_manifest_sha256": "ef2952aaa76c9f2bc25fec5c924c10dad1c9506710b511416f6bc19a4affd424"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120087,
+        "physical_offsets": [
+          3.851140206425491e-06,
+          -0.00029013337590698017,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-037",
+        "source_manifest_sha256": "6a23b7099e5afc0d3749128abd05f29ba284681c7c1526fc93150af85c003c31"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120085,
+        "physical_offsets": [
+          -0.0009959483159441603,
+          0.0009051981508790769,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-035",
+        "source_manifest_sha256": "2914e43ff5e26c4d44f4e8c8ae4c6c6f100d078eb15dcd3e7e5ff26372ca94d3"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120050,
+        "physical_offsets": [
+          3.548275879862277e-06,
+          -0.0005388082440403374,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-000",
+        "source_manifest_sha256": "4aee2000b3c160381b67912f88cb47b91fa2d8a0e0ae356a2b5c2844feddec47"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120067,
+        "physical_offsets": [
+          -0.0007806953196610735,
+          -0.00045446556179391416,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-017",
+        "source_manifest_sha256": "58f168e233a4443a3286fd96e575afcd101de12c513ef6962cd349534b5faa93"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120076,
+        "physical_offsets": [
+          0.0008697147597233955,
+          -0.0007262582100307851,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-026",
+        "source_manifest_sha256": "7423baf051867f9d3b16a6ca0b440700b47f72158d06e504b7a8b79b9bc27ab0"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120059,
+        "physical_offsets": [
+          0.000439359859993767,
+          0.0008663647912467542,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-009",
+        "source_manifest_sha256": "c6a176a7b024a202793dec885f0eeef1cab700bdebe70df290b26819c895e3b6"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120095,
+        "physical_offsets": [
+          -0.00021320575054003556,
+          -0.00048487072678638215,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-045",
+        "source_manifest_sha256": "53d2077b16164e75f61a096801b89088bfc9c32ce3093c6ffd1bb0b2125a45ad"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120079,
+        "physical_offsets": [
+          -0.0006261123940441515,
+          -0.0005075075193039786,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-029",
+        "source_manifest_sha256": "0cfb0e8d6d1b49bbcbaedd83f74b002f45ecbc5b0ccbccccd22b758cbc004509"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120090,
+        "physical_offsets": [
+          0.0005737299148695697,
+          0.0009973916183000924,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-040",
+        "source_manifest_sha256": "f79d8e5a2440e742695fc416866a390cdd2285fa6ffa3c5e0d389c3e304b5c5e"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120089,
+        "physical_offsets": [
+          0.0004041640715296577,
+          0.0004388409435344754,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-039",
+        "source_manifest_sha256": "0bb2d0bf3d92f2a36e22935d88198a122bad73d4394b6c9767dc35d4c8c8ba76"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120077,
+        "physical_offsets": [
+          8.40400393066472e-05,
+          -0.0007290973347065426,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-027",
+        "source_manifest_sha256": "deabbd08756a6f450cc299f1cb7fe8498151083d7df11464c4e57c8284527485"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120053,
+        "physical_offsets": [
+          0.0006665978104151984,
+          0.0006999252403909178,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-003",
+        "source_manifest_sha256": "a7e7a52c7d7cbe73575539e2549acc394de3bc028eb253ff013048ef60acf321"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120068,
+        "physical_offsets": [
+          -3.974759817226283e-05,
+          -0.00035819795427049497,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-018",
+        "source_manifest_sha256": "5c1ca1eab96782d5818e8573bc177c0f19f0579e2fb8cc4e7d97f92e0305d530"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120060,
+        "physical_offsets": [
+          0.0006106791430255431,
+          0.0006621813634490291,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-010",
+        "source_manifest_sha256": "45169bdf8b8a508f9e58feb02bda7e8c27cee5e5c2b8c64426432ae3e365f5e7"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120081,
+        "physical_offsets": [
+          -0.0001593253655064943,
+          0.0005418416018183052,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-031",
+        "source_manifest_sha256": "360d4394df9d1f0bc9b01cd9dd54e81a0a70782bbdb6d9d3d69d04060b1b938f"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120057,
+        "physical_offsets": [
+          0.0008368290589298971,
+          -0.0002562836956169068,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-007",
+        "source_manifest_sha256": "aca370388fa39e2373c186e26360a16ae6123ac7736b0d7ab890c9da5aed5a37"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120063,
+        "physical_offsets": [
+          -0.0005185088939922606,
+          -0.0005711523653044959,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-013",
+        "source_manifest_sha256": "f56eb8a9ff52bfd1b68b7f433b36d77f8b60bedea734305278a8e93ecbb5453b"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120084,
+        "physical_offsets": [
+          -0.0008761873964020906,
+          0.0009374630629956525,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-034",
+        "source_manifest_sha256": "a39766df6c03a11d89771d2b795d34ab07e6ce09f64cdf8503acae8d6e789e28"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120098,
+        "physical_offsets": [
+          0.00036140656744161745,
+          0.0008687580667323864,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-048",
+        "source_manifest_sha256": "d39f0dce1c469e3d6e18697398f04ac271c409f65b1e84fb8d1cc523b53f337d"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120078,
+        "physical_offsets": [
+          0.0002723400865169497,
+          0.00039001608914333765,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-028",
+        "source_manifest_sha256": "e5f794b47a1667fa36399005998d1199d959468dc7eda84c7c5de9c260f852a2"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120061,
+        "physical_offsets": [
+          0.00045151973695405924,
+          0.00011187136282027658,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-011",
+        "source_manifest_sha256": "72e43715948d34e8f8970cddd9432f59f9d79d78f51590badc8b955eb30ce843"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120097,
+        "physical_offsets": [
+          0.0008822049024406575,
+          -0.000796225729164334,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-047",
+        "source_manifest_sha256": "d631e018182b97a08becc5e8e8a14302d80e99f16f71eaca5b492f62b9eeb959"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120072,
+        "physical_offsets": [
+          0.00025695951197190017,
+          -0.0009549091697696419,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-022",
+        "source_manifest_sha256": "5f5867e3624af3a3e74dc6418960721578f1bc58ba3b701d5684a1712119e4ff"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120083,
+        "physical_offsets": [
+          -0.0008779787093387806,
+          -0.0004636565652114173,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-033",
+        "source_manifest_sha256": "50d4a2ee4ec4a0b31615ad0a9e8e1d087132ef6ecf8fe07ccc24c1663a524f56"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120082,
+        "physical_offsets": [
+          0.00027017190511474535,
+          -0.0008793515539349524,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-032",
+        "source_manifest_sha256": "e8d95149aac99e6b4f2755b387140a213f2277a9652e581263e73515c7f35ff8"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120099,
+        "physical_offsets": [
+          0.0004693856172534104,
+          -9.698774688394931e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-049",
+        "source_manifest_sha256": "adca5257cb7fa68528432baab4549c9f152fd874499cb716d4620bb36e20c11e"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120066,
+        "physical_offsets": [
+          0.00021576973017550902,
+          -0.0004775081766486979,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-016",
+        "source_manifest_sha256": "341db5a1acf855def02741a4ab3517cdcc45d93e3041bb7064ec9c8b38491327"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120005,
+        "physical_offsets": [
+          0.0002043870813024397,
+          -0.00017678326040851682,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-005",
+        "source_manifest_sha256": "4f9a81275815c3e6d3e1119e01030e1fa01f5755ffd1750fbb1e596254ab3c0c"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120030,
+        "physical_offsets": [
+          8.180073547208561e-05,
+          9.97973136712514e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-030",
+        "source_manifest_sha256": "a4375e7792e0ebece6d62e67b56af77676b331eb4406b0b424c5a7d765313306"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120020,
+        "physical_offsets": [
+          -0.00020986833323773462,
+          -0.00024099058360840437,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-020",
+        "source_manifest_sha256": "62193add019b50e786f0f6ba66274d9dfbf1875a86271a5766fdca077294cfcf"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120049,
+        "physical_offsets": [
+          0.00013719493368870409,
+          6.879464470332686e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-049",
+        "source_manifest_sha256": "609bbe7b5d9591502e85b68ae627c76a078a1125010c3945ac37aa8c134b8cc4"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120009,
+        "physical_offsets": [
+          0.0002469642088350867,
+          -7.972182873368101e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-009",
+        "source_manifest_sha256": "ca8c346ebe92764f333abab07fbe14beaa44481b9a8826697bfbd81d86a4d806"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120011,
+        "physical_offsets": [
+          0.00019348616980621231,
+          -4.553377128062498e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-011",
+        "source_manifest_sha256": "96aa8ba82aa75b25f8c2d48f687509b12453e97915a7ebeddbe2478883ae46ae"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120003,
+        "physical_offsets": [
+          0.00016143823528069463,
+          9.488381678372885e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-003",
+        "source_manifest_sha256": "675e39a843cb637f61748ab935c5cfb5186443aa5435c4dffb9368d5140bc6e4"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120022,
+        "physical_offsets": [
+          0.00021394353489630734,
+          -2.104854642137339e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-022",
+        "source_manifest_sha256": "f5e4d01d704b0a54e65f9d3e80b0e5a961d2594338040904603d9f48d76f1dd4"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120014,
+        "physical_offsets": [
+          -0.00012460088501034316,
+          0.00013949072813011022,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-014",
+        "source_manifest_sha256": "a209fc16c456b6b3b524d37e5d152b3575986d7c837c6a674554ca6df2691063"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120006,
+        "physical_offsets": [
+          3.620484442562954e-05,
+          0.00022725720652296293,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-006",
+        "source_manifest_sha256": "7c4fb9a00abcf4962e496d7837f1a17399dd32dea7e62d00b1ea0968b8ed0031"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120018,
+        "physical_offsets": [
+          -0.00013643196478134358,
+          -0.00022973790893626107,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-018",
+        "source_manifest_sha256": "60fc900241a3f37d7b192c1507b625fc94d474aeb459ed7d1190131e8436ff2f"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120007,
+        "physical_offsets": [
+          6.826455423758953e-05,
+          -0.0001426189301360522,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-007",
+        "source_manifest_sha256": "2f65a366bd15cf1d93ec5a9be2e98a510eefce7da5572d18fd41d93c6a68de2a"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120041,
+        "physical_offsets": [
+          0.00021758631247104998,
+          0.0002474421104227437,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-041",
+        "source_manifest_sha256": "37f3ff4f4c9f1b80496b9522699f2d7f479b569a9786050aec20ecb70103cba9"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120044,
+        "physical_offsets": [
+          0.00022623515978954914,
+          -0.00019763962889500757,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-044",
+        "source_manifest_sha256": "f5eb7cddd0226fe753d806c618bac8db3d6e346ea399cf74f47ce4f892645218"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120019,
+        "physical_offsets": [
+          0.00021700303193725694,
+          -0.00024963993804052044,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-019",
+        "source_manifest_sha256": "74d583ace9b3952519a4e8b709978fa10a4af5ae56ae8e4eacc9f2ffb8fbc9e7"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120010,
+        "physical_offsets": [
+          4.068267694074142e-05,
+          0.00010626692686682162,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-010",
+        "source_manifest_sha256": "4e283f7f8d01ae06ac912d2358ad6ad8c0975766783498e44c649302567e3903"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120025,
+        "physical_offsets": [
+          6.143137228767332e-05,
+          -0.00013277456843847335,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-025",
+        "source_manifest_sha256": "f8a1c43be771fcb27ac186416774ff6226830cad4cc0dabe5886a2169ac9af01"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120015,
+        "physical_offsets": [
+          -0.00021270903007475746,
+          0.00015648050459320887,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-015",
+        "source_manifest_sha256": "558bd442105cb032c45633f7acd2098517a77492da55f0d23be4d39dce467b83"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120002,
+        "physical_offsets": [
+          6.105695861696785e-05,
+          0.0001975919821668433,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-002",
+        "source_manifest_sha256": "058fe4a0abe2ac98b694f976bae7852f7f57c9e2ba5cad1906900a8882e842ad"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120036,
+        "physical_offsets": [
+          -0.00011962841622549297,
+          7.733987007138815e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-036",
+        "source_manifest_sha256": "e6bf8e6f1a5bed041aad94394a2074472d3baf36c5383ffbf8430584f6cc7058"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120033,
+        "physical_offsets": [
+          -0.00011876071014266227,
+          -0.00020934087399398482,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-033",
+        "source_manifest_sha256": "f6b973f5054f960d477807c8bd131a354b3bc4863cd80cbb3b5f00b9df1b375d"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120008,
+        "physical_offsets": [
+          -3.2170527259859185e-05,
+          4.4221787786014586e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-008",
+        "source_manifest_sha256": "3f76929b001bc60da7c9601f398d8830df1ce0c2ca5ea8138c798eb0a252780d"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120004,
+        "physical_offsets": [
+          0.00012571748753777113,
+          0.00020776645803369188,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-004",
+        "source_manifest_sha256": "8f474ba951531b03e9ecc860dee4be3cc4f634a763dd114695f7a39e223d65d3"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120039,
+        "physical_offsets": [
+          -0.0002268189830933815,
+          9.214287656016476e-06,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-039",
+        "source_manifest_sha256": "8431e48548e0b10076c7c03b0b76a3310acdd5961cd210c593beb793d189083b"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120035,
+        "physical_offsets": [
+          6.582524371502617e-05,
+          0.00022157840165750803,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-035",
+        "source_manifest_sha256": "9576973b467037558da1fdcacc8ea8201c0c43e63741550dd106ee3a130821b5"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120000,
+        "physical_offsets": [
+          -4.5694382366081655e-05,
+          -4.835245665081155e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-000",
+        "source_manifest_sha256": "c93643ef4d14cff0d4c1114af83ebf849276750b789e8feebaa9da45b19f10e1"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120028,
+        "physical_offsets": [
+          0.00013389593349053485,
+          -0.00024334809630886827,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-028",
+        "source_manifest_sha256": "f2bcb3ac44d0a21c56e2c00c75ba04f98cb149c85f96a2a2e26c4dbc1f3b69e2"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120045,
+        "physical_offsets": [
+          -9.149592449465236e-06,
+          0.00010571082374746251,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-045",
+        "source_manifest_sha256": "4cb32f96439485b7a0946eff15beb99ee446d43f20097318006630e4484e4811"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120048,
+        "physical_offsets": [
+          6.681468815905014e-05,
+          0.00018541845976778278,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-048",
+        "source_manifest_sha256": "b89472420b3a10fdf9790c6367678a8a121778330c19b04e6b84329da6d797e5"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120017,
+        "physical_offsets": [
+          9.994112542114302e-05,
+          0.00023070319826183633,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-017",
+        "source_manifest_sha256": "7874abc72f0fdb3be8a1927bbeb897f1fe42c9bb1f974be5319b441ea1c18b2c"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120024,
+        "physical_offsets": [
+          -5.1837104026416115e-05,
+          -0.000177746343864121,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-024",
+        "source_manifest_sha256": "d44a54ce5e7c45cc01d033650c03c5a8ba25d303e5d78ffcd6c6c69ec1e0869b"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120032,
+        "physical_offsets": [
+          7.902003830749244e-05,
+          -0.00014525474692431706,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-032",
+        "source_manifest_sha256": "89f7435b0cd3e6183fa1dbe13f2d1f11b7188bab35eb2d3783ced4fc74689531"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120026,
+        "physical_offsets": [
+          -0.0001905213063595401,
+          9.252792217267916e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-026",
+        "source_manifest_sha256": "32c807b8cadb65b8382574bc3efb8fcb518d504c0bf7f2b9418cde258283568a"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120023,
+        "physical_offsets": [
+          -0.00016065596404773075,
+          3.112275519762066e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-023",
+        "source_manifest_sha256": "8571521f20b6857b84d8f2993a8cd8c10658820a56d8979a1d068e0de5794d4f"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120001,
+        "physical_offsets": [
+          -0.00023933283202292948,
+          -0.00018322019524613143,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-001",
+        "source_manifest_sha256": "9d0f883de714057f6975beaeb6dd3d055346ebcc291b85695774d314756a8704"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120156,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.03552833990788209
+        ],
+        "scenario_id": "v2-production-rotation-006",
+        "source_manifest_sha256": "812c5f56962ca6e60c6e783edfae3b95af647869e6108382013ee89cd63c6afc"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120185,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.10942639296016263
+        ],
+        "scenario_id": "v2-production-rotation-035",
+        "source_manifest_sha256": "1d2dc64003aef1e7719afa6c1ba51d04cb22c5a681f9e3b39a771ebdda0dbb22"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120180,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.044948080310529256
+        ],
+        "scenario_id": "v2-production-rotation-030",
+        "source_manifest_sha256": "0ae98a856f4af0dc12aab779be6fbf915bdd7ba48e8298f03e8525c8a677e8e8"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120153,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.1461072390139997
+        ],
+        "scenario_id": "v2-production-rotation-003",
+        "source_manifest_sha256": "fdf3284f1845448cfebc7c586f87dad97567f56f1f6f695cd47443dd0d453681"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120172,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.07541220346207614
+        ],
+        "scenario_id": "v2-production-rotation-022",
+        "source_manifest_sha256": "49ccc401fd442940b1b54be82efd5d757f8e2624af29a7fac91d832f5c8cac9a"
+      },
+      {
+        "candidate_count": 71,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120155,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.1668015916590508
+        ],
+        "scenario_id": "v2-production-rotation-005",
+        "source_manifest_sha256": "b14606119b23c83448cc8ac50283f420b6c11080d1124192e270438f19c57a5b"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120150,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.10278954588368594
+        ],
+        "scenario_id": "v2-production-rotation-000",
+        "source_manifest_sha256": "1e09d50cc3037375b68ece565f33685bf2c3ef549a1ccf27dd50a8e1dbe89d50"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120178,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.08997693496475935
+        ],
+        "scenario_id": "v2-production-rotation-028",
+        "source_manifest_sha256": "997f4f326c23db13681f720100c57107d9203fe1ccb7a0b66b79cf306f9b025f"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120190,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.0934163533971643
+        ],
+        "scenario_id": "v2-production-rotation-040",
+        "source_manifest_sha256": "4408e07f6df85619e46278d140b572b1204de2e19f4108fc98358423b0d16945"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120194,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.134565905369688
+        ],
+        "scenario_id": "v2-production-rotation-044",
+        "source_manifest_sha256": "083e8a6ccaf7d9fddde63e914c24a64ad3491b311b176daa82f893429c3ac3de"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120184,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.07234308024793579
+        ],
+        "scenario_id": "v2-production-rotation-034",
+        "source_manifest_sha256": "6e78023bddc00bee2ba487865064e3c0fdae6a6c8b0b57b7678600394f9d6cfb"
+      },
+      {
+        "candidate_count": 71,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120157,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.16558717294144248
+        ],
+        "scenario_id": "v2-production-rotation-007",
+        "source_manifest_sha256": "eff2b50882512180b4a38ae464ca930ef6e8963dd4eea72677d063e10dd83d9c"
+      },
+      {
+        "candidate_count": 71,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120152,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.16493133258074294
+        ],
+        "scenario_id": "v2-production-rotation-002",
+        "source_manifest_sha256": "9b9643799aa429873a24e5c00368778cf0f879402b6027ced7613d718a7a612a"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120164,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.05971409078634338
+        ],
+        "scenario_id": "v2-production-rotation-014",
+        "source_manifest_sha256": "9b6101ba816b277a937e89c92c8432509cfcd4c5e35724edb81de2b41c90b913"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120177,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.05258984683025856
+        ],
+        "scenario_id": "v2-production-rotation-027",
+        "source_manifest_sha256": "66d0ea49f993bb0c529abbac0e16fd3a0a82bb48ec418190d1dddde83e020d04"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120195,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.1499656756480356
+        ],
+        "scenario_id": "v2-production-rotation-045",
+        "source_manifest_sha256": "07c1185b0931c7ed81140973ec884cb323d1a0eeeda2bf53d1719ff5c5d1a361"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120167,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.14726589500713028
+        ],
+        "scenario_id": "v2-production-rotation-017",
+        "source_manifest_sha256": "1fbba8053cebc53a9056b8747060be6fd4112a901462104d46f3e87677b9b608"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120174,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.06605853540145608
+        ],
+        "scenario_id": "v2-production-rotation-024",
+        "source_manifest_sha256": "22582c02da98d886dcf392d877af4ccb9bef5af54e8a516162651020b0eb629d"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120191,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.06783263950719016
+        ],
+        "scenario_id": "v2-production-rotation-041",
+        "source_manifest_sha256": "39b12bd46a573569307b0d1473fbd59f09e4d764921343cda8da663514a6d20f"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120154,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.08071453849628743
+        ],
+        "scenario_id": "v2-production-rotation-004",
+        "source_manifest_sha256": "e8cde8cf8ebdaa75c2498cd1c6f0d9d588022a11292915310a3e46913130dd11"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120175,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.04129714091981164
+        ],
+        "scenario_id": "v2-production-rotation-025",
+        "source_manifest_sha256": "154e79e4d43c6fa0ab59380939d1310bc055d0c44c193e0b3cde7db3c13c4147"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120192,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.1443654861561383
+        ],
+        "scenario_id": "v2-production-rotation-042",
+        "source_manifest_sha256": "1b4e1e9db79d897c35177ea3aaba0c5bb34c8b20d92728812953e65a3a9cfca6"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120159,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.15114439332009458
+        ],
+        "scenario_id": "v2-production-rotation-009",
+        "source_manifest_sha256": "fd09aab70dfd43a84a8080d40f835296be30dd6d3f2995c7c2149b75c6cf8b05"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120189,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.05523161985129138
+        ],
+        "scenario_id": "v2-production-rotation-039",
+        "source_manifest_sha256": "eab79f4b3a98695a1e5721a09b49ba0caf2386351c0b2763b70a045a000af6bf"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120161,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.05421410131477613
+        ],
+        "scenario_id": "v2-production-rotation-011",
+        "source_manifest_sha256": "7699ac230e23ecba8f5af1d6e68a5261c1db110d9443d3877217b22b64cbd4cf"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120162,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.10044647547079882
+        ],
+        "scenario_id": "v2-production-rotation-012",
+        "source_manifest_sha256": "014d9b21993a9e296bc9ecfe68b07221c41da1a10445c05179c86374fbf85c18"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120158,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.14019137443764915
+        ],
+        "scenario_id": "v2-production-rotation-008",
+        "source_manifest_sha256": "2a6a635de4518cbd09e713d4bfda8a6827155a7dc53d3624138532333eeb4776"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120173,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.15274818914800622
+        ],
+        "scenario_id": "v2-production-rotation-023",
+        "source_manifest_sha256": "6eeee95227822fd94242d3856c05af4398971670ffde1a95cb993ae330bf1e39"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120193,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.12322504987265495
+        ],
+        "scenario_id": "v2-production-rotation-043",
+        "source_manifest_sha256": "7b667fed83d0d539978eda487947247414bc44fd32957713eae029d467fa7e0b"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120186,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.13564355953876314
+        ],
+        "scenario_id": "v2-production-rotation-036",
+        "source_manifest_sha256": "7b4b271b449cfcb1391e0b76150291301c4b47896ac31d78b455796011a0050c"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120170,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.08104121431975599
+        ],
+        "scenario_id": "v2-production-rotation-020",
+        "source_manifest_sha256": "75d241ce3b27cc175e83db7df646beb3d5cbf370a9344fb64cf6d298149481b3"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120168,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.08215856005657957
+        ],
+        "scenario_id": "v2-production-rotation-018",
+        "source_manifest_sha256": "b6cace5d13db29fbd6f6001643c09908c2f7de2d8cf4d41633fbce3cf050d5c7"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120187,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.11302640167940174
+        ],
+        "scenario_id": "v2-production-rotation-037",
+        "source_manifest_sha256": "cbc45b44f1529f87a9ea40e46f3724c3b2e0d36168443b1cd0fede4bd7fc068b"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120166,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.06884598910275824
+        ],
+        "scenario_id": "v2-production-rotation-016",
+        "source_manifest_sha256": "27c9e62ebd08d8bb6e1be4a24bc75a5b1571db8ce1ce4dadeae7892aec58fc07"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120197,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.06545241898944267
+        ],
+        "scenario_id": "v2-production-rotation-047",
+        "source_manifest_sha256": "412dc9d0ce04f570c78312cb0b8da16a8a8c49038c6f6bdb5d4d1ad362654b98"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120329,
+        "physical_offsets": [
+          0.00040643751254113914,
+          -0.0010060234638760153,
+          0.1636914926989137
+        ],
+        "scenario_id": "v2-production-unloaded_approach-029",
+        "source_manifest_sha256": "3abbbaa8f721283e31369d58c903f51ca40f37b682397fc11fad799c532e3ee4"
+      },
+      {
+        "candidate_count": 61,
+        "condition": "challenging_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120305,
+        "physical_offsets": [
+          -4.4570689446686206e-05,
+          -0.0010789934464832535,
+          0.11131546775350493
+        ],
+        "scenario_id": "v2-production-unloaded_approach-005",
+        "source_manifest_sha256": "ddb34313ae584de334cf2172ff61a3d8026905c01c47e5c4d9d2ddf9ec4d13b3"
+      },
+      {
+        "candidate_count": 61,
+        "condition": "challenging_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120335,
+        "physical_offsets": [
+          0.0002008089047417525,
+          -0.0013930809784457538,
+          0.09541359858847231
+        ],
+        "scenario_id": "v2-production-unloaded_approach-035",
+        "source_manifest_sha256": "14eec0eda969afe9f8301c1a48e4e157f6aff4d76e84f7182a875debdd536735"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120323,
+        "physical_offsets": [
+          -0.0011442301128101275,
+          0.0009661725826781254,
+          0.17283680389121667
+        ],
+        "scenario_id": "v2-production-unloaded_approach-023",
+        "source_manifest_sha256": "72c2650379337328ce56ff3ede812967277d00c85248d097cb4719f1f103fc07"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "challenging_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120311,
+        "physical_offsets": [
+          -0.0011760890529534638,
+          -0.0003098919968452933,
+          -0.14600761053706665
+        ],
+        "scenario_id": "v2-production-unloaded_approach-011",
+        "source_manifest_sha256": "47482b7f7e899aa211063edd086fe924b429117c15ca86b7c31ab901423b4aa5"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "challenging_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120338,
+        "physical_offsets": [
+          -0.0011703944452179165,
+          -0.0011487336666190346,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-038",
+        "source_manifest_sha256": "3058eede2b9ee8fdee13ef5a22a429c9e86fd88e7e2a7a8ede74334207df63ea"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "challenging_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120326,
+        "physical_offsets": [
+          -0.00017744254334828196,
+          -0.0017283534443851803,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-026",
+        "source_manifest_sha256": "0e6ba10f2657abbebc19d83664e13a9afb777a3995001b72291140d4d0eedc45"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "challenging_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120320,
+        "physical_offsets": [
+          -0.0014884366574500995,
+          -0.0004303670257917449,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-020",
+        "source_manifest_sha256": "d60211eda8eab8ea15977e93f4e9101112dd1e6fc712d2468536c097683e2ac9"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "challenging_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120302,
+        "physical_offsets": [
+          -0.0010135578106255515,
+          0.0012857451198958385,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-002",
+        "source_manifest_sha256": "8cb21be1a32233b6a9c64a1292ac2c6d04546b517bfa18834fc190aeb444b309"
+      },
+      {
+        "candidate_count": 58,
+        "condition": "challenging_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120344,
+        "physical_offsets": [
+          0.0008586271985978201,
+          0.0013621618443561388,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-044",
+        "source_manifest_sha256": "ab214a1f75a40e508d26a0fe9f07686dfa08a783bcbbdd764d3a32ee770b5929"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "challenging_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120308,
+        "physical_offsets": [
+          -0.0015643038236568191,
+          0.0009819353399696412,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-008",
+        "source_manifest_sha256": "4dd52aa311a26ac485203c0fa77511a43148cbd2a61e38ee8c2fa0be57770576"
+      },
+      {
+        "candidate_count": 59,
+        "condition": "moderate_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120304,
+        "physical_offsets": [
+          0.0002248055959678055,
+          0.0006904880856048606,
+          -0.055754473645797095
+        ],
+        "scenario_id": "v2-production-unloaded_approach-004",
+        "source_manifest_sha256": "02e9d33efda3e0eeae8178e829fb1179dec860d7382e43f1170f0f46c5e1fe6a"
+      },
+      {
+        "candidate_count": 58,
+        "condition": "moderate_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120310,
+        "physical_offsets": [
+          0.0006867537648256755,
+          -7.492264049786487e-05,
+          0.022907516402768197
+        ],
+        "scenario_id": "v2-production-unloaded_approach-010",
+        "source_manifest_sha256": "77a1c915ccc9e717c303afa8715352449ce21cdfa33fc6b4e0ccb04be7060472"
+      },
+      {
+        "candidate_count": 58,
+        "condition": "moderate_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120322,
+        "physical_offsets": [
+          -0.0005443848521886681,
+          -0.0007467654357608687,
+          -0.03381843736279808
+        ],
+        "scenario_id": "v2-production-unloaded_approach-022",
+        "source_manifest_sha256": "70cb419245b2ec3e7322c7ffb7e88fc4615226d731c40d5160e84f600a0517f5"
+      },
+      {
+        "candidate_count": 60,
+        "condition": "moderate_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120346,
+        "physical_offsets": [
+          0.0005391108075544391,
+          0.0006407512031524466,
+          0.07113341747255796
+        ],
+        "scenario_id": "v2-production-unloaded_approach-046",
+        "source_manifest_sha256": "e018ed303a1c27fe01c374642ddf7c8d9718ae205ff3693387ac9226761357d8"
+      },
+      {
+        "candidate_count": 59,
+        "condition": "moderate_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120316,
+        "physical_offsets": [
+          0.000284343725128046,
+          -0.0003530143005351205,
+          0.0506512393890908
+        ],
+        "scenario_id": "v2-production-unloaded_approach-016",
+        "source_manifest_sha256": "d97fa47fe253d77ae9a732b1ce4b29d44766b2ca2315dfe56e8cfde48358df9f"
+      },
+      {
+        "candidate_count": 60,
+        "condition": "moderate_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120328,
+        "physical_offsets": [
+          -0.0004503411692745688,
+          0.0003958211875070331,
+          0.0773984290134145
+        ],
+        "scenario_id": "v2-production-unloaded_approach-028",
+        "source_manifest_sha256": "d94aa6762ebe56b367224cc098b9f0d5e9269127a8a3afa18ac028bdeb092253"
+      },
+      {
+        "candidate_count": 57,
+        "condition": "moderate_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120343,
+        "physical_offsets": [
+          0.0007230582837095662,
+          -0.0009757213927114801,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-043",
+        "source_manifest_sha256": "62e8d42b58ed4306a1bb906c1df1e33065c45dcf51addf71c77cd380669be52b"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "moderate_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120337,
+        "physical_offsets": [
+          6.839099286361336e-05,
+          0.00048785351346836234,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-037",
+        "source_manifest_sha256": "cd1ed8761a5d724b072ba85d44bac5de9b8221e298445a18357bc2ee4e7b4773"
+      },
+      {
+        "candidate_count": 57,
+        "condition": "moderate_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120349,
+        "physical_offsets": [
+          0.0004123732292687422,
+          -0.0005539942334987879,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-049",
+        "source_manifest_sha256": "278c0a1daa39432bf87a298b0099be8eee69179d0e28dc12db0345b84c71de0e"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "moderate_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120331,
+        "physical_offsets": [
+          -0.00035207553994858506,
+          -0.0006340730328234492,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-031",
+        "source_manifest_sha256": "bb2fffa4a6dcb7e831bfc2f4dc92aad22fdb04bf3436dcfa91a7b125a60a2027"
+      },
+      {
+        "candidate_count": 57,
+        "condition": "moderate_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120313,
+        "physical_offsets": [
+          -0.00021771843866207454,
+          0.000848354503791554,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-013",
+        "source_manifest_sha256": "f9577936957a51402286e1cca826482ea45a5f5d5637803d99de9b1c01710dee"
+      },
+      {
+        "candidate_count": 57,
+        "condition": "moderate_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120307,
+        "physical_offsets": [
+          -0.0009680014069128753,
+          -0.000546849328131566,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-007",
+        "source_manifest_sha256": "6e97383c56a8dbd403b03bc48e115868c9247f8a4eb98824a164ea0bdc2bbf7c"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "near_nominal_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120324,
+        "physical_offsets": [
+          2.8964844627615057e-05,
+          -0.00024344326261681388,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-024",
+        "source_manifest_sha256": "4b87b9c9454b81a07844f6c59acb476386921acfb08976fbc2b391ba2827ebd6"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "near_nominal_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120348,
+        "physical_offsets": [
+          0.00023747376123269595,
+          -0.0002396456432450318,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-048",
+        "source_manifest_sha256": "4677558d64d5b8133182afefb0bd860e8f5321bbd906d119a5073dbe3d29f3d0"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "near_nominal_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120318,
+        "physical_offsets": [
+          -0.00010678129702604877,
+          -0.00012338790498314344,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-018",
+        "source_manifest_sha256": "199a9638dc478fbaeb4852cec84817b08a431ca27907c13b62500f0cc3d3c8fa"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "near_nominal_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120336,
+        "physical_offsets": [
+          5.77637873774219e-05,
+          0.00018292252321062014,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-036",
+        "source_manifest_sha256": "24f9d382c58d47be5dcbf9155b5a975f6443554f25b339a07d88d7725e901bea"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "near_nominal_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120312,
+        "physical_offsets": [
+          -4.347023827252377e-05,
+          0.0001721884301668348,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-012",
+        "source_manifest_sha256": "bb77b3f2d88f6c28253c406c52255936986c38e61205679fec027a87b390a2de"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "near_nominal_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120300,
+        "physical_offsets": [
+          0.00022228353130409218,
+          -0.00019061533070115476,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-000",
+        "source_manifest_sha256": "fb8de439265d989355414c6d074194e5abbb469b0f4ccd9778f7270b9ee3bdd9"
+      },
+      {
+        "candidate_count": 62,
+        "condition": "rotation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120303,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.13215010240693623
+        ],
+        "scenario_id": "v2-production-unloaded_approach-003",
+        "source_manifest_sha256": "8b31c48502160c673bbb925645b9393f59500d80f485ce11a8857569e6ce7e11"
+      },
+      {
+        "candidate_count": 61,
+        "condition": "rotation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120327,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.10411085085822434
+        ],
+        "scenario_id": "v2-production-unloaded_approach-027",
+        "source_manifest_sha256": "12785352c1e449fdb53bd7c711b0d60f5f18bc0ba08cd1edf4b685f2723a2e64"
+      },
+      {
+        "candidate_count": 58,
+        "condition": "rotation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120321,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.04592301381001353
+        ],
+        "scenario_id": "v2-production-unloaded_approach-021",
+        "source_manifest_sha256": "08525ff57f04c08cb2488556de64597dc2c169b4aa00ae7f64f2fad39d398c61"
+      },
+      {
+        "candidate_count": 62,
+        "condition": "rotation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120339,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.11561734910027026
+        ],
+        "scenario_id": "v2-production-unloaded_approach-039",
+        "source_manifest_sha256": "dc18978f8c2f6f0f7d21f1713ffec2f7c0b108aa18bb0b5b048f084212d4b38c"
+      },
+      {
+        "candidate_count": 60,
+        "condition": "rotation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120345,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.08417033896954199
+        ],
+        "scenario_id": "v2-production-unloaded_approach-045",
+        "source_manifest_sha256": "e247b25c503d0ea0816f4810410690894fc1d09434de83e9495524c4622d3436"
+      },
+      {
+        "candidate_count": 59,
+        "condition": "rotation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120315,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.05407004333700328
+        ],
+        "scenario_id": "v2-production-unloaded_approach-015",
+        "source_manifest_sha256": "c2375c0c7512de05d2460e9ace68cd9992ec09d4822783556deb9e9cf7ce6cb4"
+      }
+    ],
+    "validation": [
+      {
+        "candidate_count": 67,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120276,
+        "physical_offsets": [
+          -0.0007106704322369348,
+          0.0012201960404552665,
+          0.09013718653115514
+        ],
+        "scenario_id": "v2-production-challenging_combined-026",
+        "source_manifest_sha256": "cc063d5d335bb12ccc495ec5f5d50edba38eae78c80945286fa31d57d81c4b1d"
+      },
+      {
+        "candidate_count": 68,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120275,
+        "physical_offsets": [
+          -0.0007664991797979942,
+          -0.0008819393619153196,
+          0.09411088618092801
+        ],
+        "scenario_id": "v2-production-challenging_combined-025",
+        "source_manifest_sha256": "171b187ba5018c7ea0bf8ead4b9a5d4cd6d9f363dd489e8fe9227a8e6242ac7d"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120250,
+        "physical_offsets": [
+          0.00028227821810763174,
+          0.0008064452354222528,
+          -0.104305216223667
+        ],
+        "scenario_id": "v2-production-challenging_combined-000",
+        "source_manifest_sha256": "80f32488c57791c78fc2f741cbf8927918ebb08c34c97d9aa958739ba9582c7c"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120263,
+        "physical_offsets": [
+          0.0004068043153537065,
+          -0.0009366128104656831,
+          -0.11905723918433822
+        ],
+        "scenario_id": "v2-production-challenging_combined-013",
+        "source_manifest_sha256": "dd45fcc08effc531473b3dbffad095e8778714b2cc1123b38248c08622406e1b"
+      },
+      {
+        "candidate_count": 72,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120251,
+        "physical_offsets": [
+          -0.00036973048322054905,
+          0.0011387209822951298,
+          -0.16452381018651044
+        ],
+        "scenario_id": "v2-production-challenging_combined-001",
+        "source_manifest_sha256": "eac9e3322d63c7b15126c6e679430adeabde505b90c23c3d96d18848996cf174"
+      },
+      {
+        "candidate_count": 72,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120284,
+        "physical_offsets": [
+          0.0013909062353500284,
+          -3.9222090475190394e-05,
+          0.1689823357938409
+        ],
+        "scenario_id": "v2-production-challenging_combined-034",
+        "source_manifest_sha256": "133bf0a015a96c996d3f35405541e170bfaac68da7035a64744aa788a2321b9a"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "challenging_combined",
+        "domain": "challenging_combined",
+        "environment_seed": 14120293,
+        "physical_offsets": [
+          0.0010695484057953826,
+          -0.0006023541969460608,
+          -0.15290071619785875
+        ],
+        "scenario_id": "v2-production-challenging_combined-043",
+        "source_manifest_sha256": "306e4bc53ce3826e4a793c3972b9ae98fd28b989a3715cf1c7b18befd891d478"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120140,
+        "physical_offsets": [
+          0.00046957661397945715,
+          -0.0017672415802722106,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-040",
+        "source_manifest_sha256": "6faaef87fe771ad882f79c9977bbdff174e9e2bccd4a3a7efa9c2b7fffae82f3"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120122,
+        "physical_offsets": [
+          -0.00017652067879539625,
+          0.0016583850047474503,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-022",
+        "source_manifest_sha256": "33cc50e05e3c04416424ab4c82db2863cbba1ded7d00768d6f0c7a31708c4331"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120127,
+        "physical_offsets": [
+          0.0011758401903648019,
+          -0.0010923824849845525,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-027",
+        "source_manifest_sha256": "4398795bbe572d69e6591e0f1a374c77846b3b33711b01c0e148d8f4ee1e22f5"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120130,
+        "physical_offsets": [
+          -0.0015488427344009376,
+          -0.0008521299407814965,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-030",
+        "source_manifest_sha256": "1ed89a92cdd2c3520ec652424722381d403be55da19bfaef389634abda031d54"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120106,
+        "physical_offsets": [
+          -0.001246088980602213,
+          0.0009012245930142719,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-006",
+        "source_manifest_sha256": "92ec5e9781ca24dcf899b80cc9530b8bee03c70c1ec116e947a0c276b23fa70d"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120101,
+        "physical_offsets": [
+          0.00023598790664463247,
+          -0.001547589637294141,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-001",
+        "source_manifest_sha256": "ab72a0329b714349d305240ab3f46918de9569aa273419c9fc3c97ac8668fa81"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120113,
+        "physical_offsets": [
+          -0.0017768799941766862,
+          -0.00024452511428668346,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-013",
+        "source_manifest_sha256": "26e88b7ddd39f5aa51078431c4bbcf63d24f886994e9d3960ad69a3204197346"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_translation",
+        "domain": "challenging_translation",
+        "environment_seed": 14120128,
+        "physical_offsets": [
+          0.001015169646422608,
+          -0.0011644792485881153,
+          0.0
+        ],
+        "scenario_id": "v2-production-challenging_translation-028",
+        "source_manifest_sha256": "271e8d11b3602fcd037f07ebfe75d7dad5a3e1bc21a6eb79cb76da9750e43a0a"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120232,
+        "physical_offsets": [
+          0.0005892405966434039,
+          0.0005356582728975514,
+          0.034322033101916304
+        ],
+        "scenario_id": "v2-production-moderate_combined-032",
+        "source_manifest_sha256": "fe141025c39ed8da80b7e82a2f4ed34513bd51514fac14222fe4924d2f0ecd75"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120243,
+        "physical_offsets": [
+          0.0002450657045020637,
+          0.00040553850786974256,
+          0.043532721359590514
+        ],
+        "scenario_id": "v2-production-moderate_combined-043",
+        "source_manifest_sha256": "48f0b6391dea0e1f919d145b538d7561e72bb593f10173c1e15c2cc4e2e46adc"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120211,
+        "physical_offsets": [
+          0.0003942871219425417,
+          -5.377233281873969e-05,
+          0.07618931273086127
+        ],
+        "scenario_id": "v2-production-moderate_combined-011",
+        "source_manifest_sha256": "100bc3c2233a498498e69946557ffd36c892ba534667dfd5d2176f29dc931b85"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120226,
+        "physical_offsets": [
+          -0.0006385176777361555,
+          0.00028838155189599645,
+          -0.029123795013494776
+        ],
+        "scenario_id": "v2-production-moderate_combined-026",
+        "source_manifest_sha256": "e3a64d0d1fc32ea0dbf49593d094775704d677aa5e759b1b749f05e4494cc6a5"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120238,
+        "physical_offsets": [
+          0.0003306318629821424,
+          0.0007381547910476523,
+          0.07512744679220941
+        ],
+        "scenario_id": "v2-production-moderate_combined-038",
+        "source_manifest_sha256": "cf68f8466f9e65bb371abe2171021d13abd5d4c033b599dbe61eb24ab77d533c"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120224,
+        "physical_offsets": [
+          -7.9073956189997e-05,
+          -0.00036212756143334834,
+          0.05905343283901218
+        ],
+        "scenario_id": "v2-production-moderate_combined-024",
+        "source_manifest_sha256": "fab567b6d63c03fa666790f1d51111a1eaf40460415c1cdab7a659bef1a98edb"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120214,
+        "physical_offsets": [
+          -0.00042881801018683583,
+          -0.0005640708544029162,
+          -0.06481935598753735
+        ],
+        "scenario_id": "v2-production-moderate_combined-014",
+        "source_manifest_sha256": "d3743743f6c7fb68d795e52772933ab45efeb354c087e03b1d762879d7b4b724"
+      },
+      {
+        "candidate_count": 67,
+        "condition": "moderate_combined",
+        "domain": "moderate_combined",
+        "environment_seed": 14120228,
+        "physical_offsets": [
+          -2.1222343222615687e-05,
+          -0.0007407803592501805,
+          0.08663524660121182
+        ],
+        "scenario_id": "v2-production-moderate_combined-028",
+        "source_manifest_sha256": "23179840fac0801f82c2c29c81a8f0bf698ed5e654b575dee2c667795461c55a"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120091,
+        "physical_offsets": [
+          0.0008105819592624341,
+          -0.0008239712690598489,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-041",
+        "source_manifest_sha256": "9486b84c4b98e120a2be77b9b5e617e4372af22dc6024ac617aa6c91daeeee6c"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120065,
+        "physical_offsets": [
+          0.0002678540602312784,
+          0.00019434996711990252,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-015",
+        "source_manifest_sha256": "90bb40bb794e403c56be13afee99a16c92ecfdc416d7e0b48776c49d49e1bffe"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120064,
+        "physical_offsets": [
+          0.0005653054254114393,
+          -0.0005481584842605015,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-014",
+        "source_manifest_sha256": "a9a475ae1d9bc6ab3a579e28b10504ea497cff093fa924b1fc94902d9450480e"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120070,
+        "physical_offsets": [
+          -0.00037383547421325394,
+          0.0008311701759554147,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-020",
+        "source_manifest_sha256": "9531f1fa3b95fa592954240feca4a6f2df8c25ed3fa0d1e42a522a33c222f8cc"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120054,
+        "physical_offsets": [
+          -0.0001271385933934797,
+          0.0008668796791881427,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-004",
+        "source_manifest_sha256": "224eb07a0491a85fb6d9c444a54213a563574c16c16211bcf7e7ede00d6710d0"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120096,
+        "physical_offsets": [
+          -0.0005804104135111142,
+          -0.000824793705016053,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-046",
+        "source_manifest_sha256": "b3ac146c824a00363a1fe77b51699256e7706f1cb1a0ad9f05930f3d9d0f4a51"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "moderate_translation",
+        "domain": "moderate_translation",
+        "environment_seed": 14120092,
+        "physical_offsets": [
+          0.0003033680261579181,
+          0.000590938466139823,
+          0.0
+        ],
+        "scenario_id": "v2-production-moderate_translation-042",
+        "source_manifest_sha256": "20ffd71cfddac21f46743ac371bd45492edf79a690325ea025381e00f2a70bb0"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120038,
+        "physical_offsets": [
+          6.09431651685571e-05,
+          -0.0001566423547145728,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-038",
+        "source_manifest_sha256": "6761dd764d47bac8a7e18d30b6452228974828ac80ed154b61025d63058c3282"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120013,
+        "physical_offsets": [
+          5.410217561079955e-06,
+          1.37038167524923e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-013",
+        "source_manifest_sha256": "390c9a231c679538b8b450d6ce12719405dbfb51714404638e72dc85db23492b"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120031,
+        "physical_offsets": [
+          -7.56242006525656e-05,
+          7.229772001730698e-06,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-031",
+        "source_manifest_sha256": "dc104a0254314262b9e8ea4984cb9b48d1cd5228a6c406aef81f17db414859a8"
+      },
+      {
+        "candidate_count": 64,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120040,
+        "physical_offsets": [
+          0.000229975688116116,
+          0.00019794144341732183,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-040",
+        "source_manifest_sha256": "12b18011be47700c5bca4e9df7045dbb46e4cbb6f39ddd898c1e399693130bbf"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120043,
+        "physical_offsets": [
+          -0.00019864620152116225,
+          -0.00010092137804285285,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-043",
+        "source_manifest_sha256": "0c6ed755b924ba4566e1f40c52603f23911e996805f4376d67023290bb688f67"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120037,
+        "physical_offsets": [
+          -0.00016296550430736312,
+          -9.931733561208884e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-037",
+        "source_manifest_sha256": "40aaf6a73696e8ea11ffcd3228cb3f5ece43f6c88a862badb2b8caf634e7699d"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120012,
+        "physical_offsets": [
+          -0.0002145924399699332,
+          9.211146880763049e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-012",
+        "source_manifest_sha256": "294eaa3a8b0b494975238384db7f24bc1dfab1a89987a6b87c9ca27b1dca4873"
+      },
+      {
+        "candidate_count": 63,
+        "condition": "near_nominal_translation",
+        "domain": "near_nominal_translation",
+        "environment_seed": 14120029,
+        "physical_offsets": [
+          8.51048058605523e-05,
+          -2.0882504537520115e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-near_nominal_translation-029",
+        "source_manifest_sha256": "987c18b7a47cd1e6f7ffa24065c645d1a4ddbced43536ed48d27aa574c5327b1"
+      },
+      {
+        "candidate_count": 71,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120196,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.15807841389115324
+        ],
+        "scenario_id": "v2-production-rotation-046",
+        "source_manifest_sha256": "180774563094bda8153ea5e1e848ccdf68520dd602b884f50c80ef807b9e2c64"
+      },
+      {
+        "candidate_count": 69,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120183,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.14566285753044272
+        ],
+        "scenario_id": "v2-production-rotation-033",
+        "source_manifest_sha256": "e3e43c51d0689dea1febb2f8ab2ea59a43cf5562dfb28392999bf3cadad3f44f"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120179,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.08594309036866431
+        ],
+        "scenario_id": "v2-production-rotation-029",
+        "source_manifest_sha256": "7025d1e53c343f7021d64cc71bcd50dbba5892aa03204af44605f680dfb32496"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120198,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.08570251233048724
+        ],
+        "scenario_id": "v2-production-rotation-048",
+        "source_manifest_sha256": "b39accf1a9f23930146cf3fe3456b45eb15266fc4fe107d91e7cdf219d174192"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120199,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.1531681465766891
+        ],
+        "scenario_id": "v2-production-rotation-049",
+        "source_manifest_sha256": "a2e6e03f81c6e175d2971efe93d6804827d255b1f748c9dbbee119ded74ce79e"
+      },
+      {
+        "candidate_count": 66,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120169,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.07468852601529326
+        ],
+        "scenario_id": "v2-production-rotation-019",
+        "source_manifest_sha256": "a8767632015221b0d21776472a294e5426bf125dd8027d65703fd21c08472439"
+      },
+      {
+        "candidate_count": 70,
+        "condition": "rotation",
+        "domain": "rotation",
+        "environment_seed": 14120160,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          -0.14092162830541066
+        ],
+        "scenario_id": "v2-production-rotation-010",
+        "source_manifest_sha256": "40361c2bfef8fcfaed14ee4f424576e625f95b2e8dba6310e8035ac3b5cb23bb"
+      },
+      {
+        "candidate_count": 62,
+        "condition": "challenging_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120317,
+        "physical_offsets": [
+          0.001004829088559059,
+          0.00016945180258100373,
+          0.10585795514588406
+        ],
+        "scenario_id": "v2-production-unloaded_approach-017",
+        "source_manifest_sha256": "89dd2602871daeab19307a4358b303eaaa78c974d77c84c131d2daf74e90fbfe"
+      },
+      {
+        "candidate_count": 65,
+        "condition": "challenging_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120347,
+        "physical_offsets": [
+          -0.0009040628474528918,
+          -0.000751356391824442,
+          0.16395610829010873
+        ],
+        "scenario_id": "v2-production-unloaded_approach-047",
+        "source_manifest_sha256": "6507fa0d9a7e9a9e92e819411bf15cd6042758b706b826b62265bbb6a46318dd"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "challenging_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120314,
+        "physical_offsets": [
+          -0.001199178372125276,
+          -0.0012420949671584718,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-014",
+        "source_manifest_sha256": "d9042da3bf36b9116359273576959c6566c9c8028f88aaeb40cc9a60b3242491"
+      },
+      {
+        "candidate_count": 60,
+        "condition": "moderate_combined",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120340,
+        "physical_offsets": [
+          -4.4258706629787706e-05,
+          -6.1373891405665845e-06,
+          0.08349572578808033
+        ],
+        "scenario_id": "v2-production-unloaded_approach-040",
+        "source_manifest_sha256": "0f10279c750de02e4691d8b7c27a431de26db661cb5fb40cfa354bbd00cbf0f9"
+      },
+      {
+        "candidate_count": 57,
+        "condition": "moderate_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120301,
+        "physical_offsets": [
+          -6.213247826287647e-05,
+          -0.0007996965759673738,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-001",
+        "source_manifest_sha256": "5b4b5f5d41bf15947753b4f2713f2cad68aa2ebd493a151d28759668e0b53e3d"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "near_nominal_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120330,
+        "physical_offsets": [
+          -1.844831772172039e-05,
+          -2.472565087444694e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-030",
+        "source_manifest_sha256": "7e3c4a2f0b1cb76c1bb5c2497f1950c56133f11fffd9f028831173fe2b0dc7dd"
+      },
+      {
+        "candidate_count": 56,
+        "condition": "near_nominal_translation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120342,
+        "physical_offsets": [
+          -4.859780633680499e-05,
+          -3.1741830804252685e-05,
+          0.0
+        ],
+        "scenario_id": "v2-production-unloaded_approach-042",
+        "source_manifest_sha256": "4dbcf197bd534a8d8cb53e0a87d9fad1cb1561cf4312d3ddd4c763bb1cc20708"
+      },
+      {
+        "candidate_count": 58,
+        "condition": "rotation",
+        "domain": "unloaded_approach",
+        "environment_seed": 14120333,
+        "physical_offsets": [
+          0.0,
+          0.0,
+          0.03909236979753898
+        ],
+        "scenario_id": "v2-production-unloaded_approach-033",
+        "source_manifest_sha256": "d45668501eca5385420157633d3426158d49990b5d1ea9345ab63f8e52095860"
+      }
+    ]
+  },
+  "status": "frozen_episode_assignment",
+  "translation_atol_m": 1e-09
+}

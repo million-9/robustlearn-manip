@@ -1,0 +1,41 @@
+{
+  "decision": "restricted_scientific_qualification_for_export",
+  "demonstration_contract_sha256": "4f16d7fb967d4ee5217b6c0b957964655dba7ed47ff229978c616ad108e75226",
+  "domain_strict_successes": {
+    "challenging_combined": 50,
+    "challenging_translation": 50,
+    "moderate_combined": 50,
+    "moderate_translation": 50,
+    "near_nominal_translation": 50,
+    "rotation": 50,
+    "unloaded_approach": 50
+  },
+  "evaluation_scope": "heldout_within_distribution",
+  "exact_historical_nominal_excluded": true,
+  "export_preparation_authorized": true,
+  "final_dataset_acceptance": false,
+  "fresh_near_nominal_included": true,
+  "frozen_split_sha256": "4abb7186a699758f5b8024d75bb04e797f12e1419f2ad37d477af0d6194c9467",
+  "hardware_validation_established": false,
+  "learner_generalization_established": false,
+  "loaded_contact_training_supported": false,
+  "model_training_authorized": false,
+  "official_episodes": 350,
+  "production_plan_sha256": "f5168c9cbc532223c0254154514b706446e0759e64c0b5a9351374799cdc85f8",
+  "scientific_quality_scope": "supported_simulation_domains_only",
+  "source_reports": {
+    "independent_verification": "0151cf8f3ca203b2bec79921d94a014267b6b2d1b48c34f6f6ccca1dbcc57c34",
+    "production_collection": "8b92e06a5338a0e3e9608102ad2bfa5d40e455f52807b30dc4e52eb752cdc8cc",
+    "scientific_suitability": "7a2035d0a45d65b3e5a4573e5a1935f2daba81b86276385341c3c77aa7e7ca37",
+    "supported_recovery_decision": "7aceed0bd8e097b5568af4d7e67e2cf37dace2148f6b5f99a6c54d7115531a1c"
+  },
+  "unloaded_recovery_conditions": {
+    "challenging_combined": 8,
+    "challenging_translation": 8,
+    "moderate_combined": 8,
+    "moderate_translation": 9,
+    "near_nominal_translation": 9,
+    "rotation": 8
+  },
+  "verified_candidates": 22569
+}

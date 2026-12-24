@@ -1,0 +1,53 @@
+{
+  "official_episodes": 350,
+  "independently_reverified_episodes": 350,
+  "strict_successes": 350,
+  "verified_candidates": 22569,
+  "generation_physics_steps": 30240,
+  "recovery_physics_steps": 1864408,
+  "total_physics_steps": 1894648,
+  "unique_physical_reset_configurations": 350,
+  "episodes_by_domain": {
+    "near_nominal_translation": 50,
+    "moderate_translation": 50,
+    "challenging_translation": 50,
+    "rotation": 50,
+    "moderate_combined": 50,
+    "challenging_combined": 50,
+    "unloaded_approach": 50
+  },
+  "candidates_by_domain": {
+    "near_nominal_translation": 3157,
+    "moderate_translation": 3199,
+    "challenging_translation": 3215,
+    "rotation": 3360,
+    "moderate_combined": 3264,
+    "challenging_combined": 3448,
+    "unloaded_approach": 2926
+  },
+  "distinct_worker_processes": 6,
+  "detailed_verification_reports_serialized": 350,
+  "verification_report_fields": [
+    "candidates",
+    "dataset_accepted",
+    "final_depth_m",
+    "final_dwell_steps",
+    "final_orientation_error_rad",
+    "frozen_hold_checks",
+    "generation_steps",
+    "independently_verified_candidates",
+    "integrity_passed",
+    "outcome",
+    "queries",
+    "reconstructed_physics_steps",
+    "recovery_steps",
+    "scenario_id",
+    "verified_files"
+  ],
+  "elapsed_seconds": 151.25807334900128,
+  "independent_full_population_verification_passed": true,
+  "new_simulation_episodes": 0,
+  "new_simulator_physics_steps": 0,
+  "scientific_quality_acceptance": false,
+  "dataset_accepted": false
+}
