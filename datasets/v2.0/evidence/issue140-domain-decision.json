@@ -1,0 +1,102 @@
+{
+  "actual_v2_learner_validation_pending": true,
+  "complete_primary_population": true,
+  "dagger_learner_visited_collection_ready": false,
+  "diagnostic_training_labels_accepted": 0,
+  "distinct_primary_physical_scenarios": 180,
+  "hardware_validation_established": false,
+  "historical_policy_diagnostics_only": true,
+  "initial_state_demonstration_collection": {
+    "decision": "restricted_go",
+    "requires_separate_dataset_acceptance": true,
+    "scope": [
+      "challenging_combined",
+      "challenging_translation",
+      "moderate_combined",
+      "moderate_translation",
+      "near_nominal_translation",
+      "rotation"
+    ]
+  },
+  "issue": 140,
+  "loaded_deep_recovery_collection": {
+    "decision": "retain_exclusion",
+    "diagnostic_executions": 14,
+    "diagnostic_strict_successes": 9
+  },
+  "loaded_intermediate_recovery_collection": {
+    "decision": "not_supported",
+    "eligible_attempts": 8,
+    "historical_eligible_attempts": 2,
+    "historical_strict_successes": 1,
+    "reason": "insufficient_prospective_eligible_attempts",
+    "strict_successes": 8
+  },
+  "loaded_shallow_recovery_collection": {
+    "decision": "not_supported",
+    "eligible_attempts": 6,
+    "reason": "insufficient_prospective_eligible_attempts",
+    "strict_successes": 6
+  },
+  "loaded_very_deep_recovery_collection": {
+    "decision": "retain_exclusion",
+    "diagnostic_executions": 11,
+    "diagnostic_strict_successes": 0,
+    "unassessed_candidates": 1
+  },
+  "new_simulator_physics_steps": 0,
+  "primary_integrity_passed": true,
+  "primary_population": {
+    "completed": 220,
+    "incomplete": 0,
+    "not_started": 0,
+    "outcomes": {
+      "generator_command_rejected": 51,
+      "no_handoff": 33,
+      "screening_excluded": 26,
+      "strict_success": 109,
+      "timeout": 1
+    },
+    "planned_total": 220
+  },
+  "production_screen_threshold_change_authorized": false,
+  "protocol_sha256": "bfa1b06f8b80eb51bef95df83d8b59e1e87e51b2530936d786f40caa15c15c04",
+  "recovery_expert_configuration_change_authorized": false,
+  "reserved_confirmatory_executions": 0,
+  "restricted_collection_candidate": true,
+  "screening_assessment": {
+    "assessable_excluded_candidates": 25,
+    "assessable_false_exclusion_fraction": 0.36,
+    "assessable_false_exclusions": 9,
+    "diagnostic_and_production_contracts_differ": true,
+    "eligible_failure_fraction": 0.02,
+    "eligible_primary_failures": 1,
+    "eligible_primary_recoveries": 50,
+    "eligible_primary_successes": 49,
+    "excluded_primary_candidates": 26,
+    "population_classifier_error_rates_established": false,
+    "unassessed_excluded_candidates": 1
+  },
+  "supplement_sha256": "79b3511a3cb5f28c4e0d9368d89ed5ae5a0dbd809e290b76ce2002513652e753",
+  "supported_controlled_recovery_regimes": [
+    "unloaded_approach"
+  ],
+  "supported_initial_strata": [
+    "challenging_combined",
+    "challenging_translation",
+    "moderate_combined",
+    "moderate_translation",
+    "near_nominal_translation",
+    "rotation"
+  ],
+  "total_verified_boundaries": 1423265,
+  "universal_recoverability_established": false,
+  "unloaded_recovery_collection": {
+    "decision": "restricted_go",
+    "requires_separate_dataset_acceptance": true,
+    "scope": [
+      "unloaded_approach"
+    ]
+  },
+  "unrestricted_collection_supported": false
+}

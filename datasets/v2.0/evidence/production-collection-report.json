@@ -1,0 +1,44 @@
+{
+  "official_attempts": 350,
+  "strict_successes": 350,
+  "strict_success_rate": 1.0,
+  "outcomes": {
+    "strict_success": 350
+  },
+  "domain_attempts": {
+    "near_nominal_translation": 50,
+    "moderate_translation": 50,
+    "challenging_translation": 50,
+    "rotation": 50,
+    "moderate_combined": 50,
+    "challenging_combined": 50,
+    "unloaded_approach": 50
+  },
+  "domain_strict_successes": {
+    "near_nominal_translation": 50,
+    "moderate_translation": 50,
+    "challenging_translation": 50,
+    "rotation": 50,
+    "moderate_combined": 50,
+    "challenging_combined": 50,
+    "unloaded_approach": 50
+  },
+  "unloaded_recovery_strict_successes": {
+    "near_nominal_translation": 9,
+    "moderate_translation": 9,
+    "challenging_translation": 8,
+    "rotation": 8,
+    "moderate_combined": 8,
+    "challenging_combined": 8
+  },
+  "independently_verified_candidates": 22569,
+  "strict_success_episode_candidates": 22569,
+  "generation_physics_steps": 30240,
+  "recovery_physics_steps": 1864408,
+  "total_physics_steps": 1894648,
+  "elapsed_seconds": 1020.583286531999,
+  "collection_complete": true,
+  "preliminary_episode_coverage_passed": true,
+  "scientific_quality_acceptance": false,
+  "dataset_accepted": false
+}
